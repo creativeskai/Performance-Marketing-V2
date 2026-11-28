@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T20:56:01.000Z",
+  "generatedAt": "2026-11-28T22:50:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38236,8 +38236,8 @@
     {
       "id": "AL-4028",
       "module": "anomaly",
-      "title": "Narrow-audience signal on 3 ad sets this pass",
-      "detail": "ads_insights_anomaly_signal: WARM_T1_HOT_ATC_IC_30D (120256667271360159, audience ~1100-1300), WARM_T2_CONSIDER_PDP_90D (120256667271960159, audience ~17500-20700), WARM_T4_XSell_Purchasers180D (120256667272700159, audience ~1200-1500) flagged active_delivery_narrow_audience this pass (WARM_T3 not flagged this pass). WARM_T1 is newly flagged since the last pass (was previously only WARM_T2/WARM_T4) -- audience-size estimates near this threshold move pass to pass. Same deliberate engagement-tier (WARM T1-T4) segmentation flagged repeatedly in prior passes (see AL-4005 anomaly-root-cause); reconfirmed 2026-11-28T14:52:08.000Z, no action needed (by-design narrow retargeting tiers).",
+      "title": "Narrow-audience signal on 2 ad sets this pass",
+      "detail": "ads_insights_anomaly_signal: WARM_T2_CONSIDER_PDP_90D (120256667271960159, audience ~17700-20800), WARM_T4_XSell_Purchasers180D (120256667272700159, audience ~1200-1500) flagged active_delivery_narrow_audience this pass (WARM_T1/WARM_T3 not flagged this pass -- audience-size estimates near this threshold move pass to pass, as noted previously). Same deliberate engagement-tier (WARM T1-T4) segmentation flagged repeatedly in prior passes (see AL-4005 anomaly-root-cause); reconfirmed 2026-11-28T22:50:00.000Z, no action needed (by-design narrow retargeting tiers).",
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-11-26T06:51:22.000Z"
@@ -38318,7 +38318,7 @@
       "id": "AL-4037",
       "module": "age-gender-auto-shift",
       "title": "Sneakers_BOF_v2_Placement_Split_12Oct: 45-54 male cell underperforms at meaningful spend",
-      "detail": "last_30d age/gender breakdown on campaign 120256322972180159: the 45-54 male cell shows purchase_roas 1.157x on Rs2,243.03 spend (2 purchases), well below every other age/gender cell on this campaign (18-24 male 6.14x/Rs17,265; 25-34 male 7.12x/Rs34,953; 35-44 male 4.29x/Rs10,014). This is a campaign-level breakdown; the campaign has 5 active ad sets (WARM_T1-T4 engagement tiers + BOF2_FeedStories) and the breakdown doesn't attribute the spend to one of them, so this is informational only -- not written as a proposal since a targeting edit needs a specific ad set, not a campaign. A human reviewing the dashboard can narrow this down by ad set before deciding whether to exclude 45-54 males.",
+      "detail": "last_30d age/gender breakdown on campaign 120256322972180159: the 45-54 male cell shows purchase_roas 1.117x on Rs2,324.96 spend (2 purchases), well below every other age/gender cell on this campaign (18-24 male 6.107x/Rs18,663.97; 25-34 male 7.270x/Rs36,595.81; 35-44 male 4.008x/Rs10,509.30). This is a campaign-level breakdown; the campaign has 5 active ad sets (WARM_T1-T4 engagement tiers + BOF2_FeedStories) and the breakdown doesn't attribute the spend to one of them, so this is informational only -- not written as a proposal since a targeting edit needs a specific ad set, not a campaign. A human reviewing the dashboard can narrow this down by ad set before deciding whether to exclude 45-54 males. Reconfirmed 2026-11-28T22:50:00.000Z (numbers drifted slightly from the 2026-11-26 pull, same underlying pattern).",
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-11-26T06:51:22.000Z"
