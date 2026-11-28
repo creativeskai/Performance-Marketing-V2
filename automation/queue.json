@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T14:52:08.000Z",
+  "generatedAt": "2026-11-28T16:55:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -1670,7 +1670,7 @@
       "module": "device-targeting",
       "tier": "approval",
       "title": "Restrict Retargeting_Overall to Android -- iPhone ROAS less than half of Android's at meaningful spend",
-      "reasoning": "Retargeting_Overall ad set (120255851467360159) shows a persistent device-ROAS gap. Fresh last_30d impression_device breakdown 2026-11-26T06:51Z: android_smartphone 15.76x ROAS on Rs4,480.53 spend (28 purchases); iphone 1.95x ROAS on Rs3,188.49 spend (5 purchases) -- an ~8x gap at meaningful spend on both sides, consistent with every prior reconfirmation since this proposal was created.",
+      "reasoning": "Retargeting_Overall ad set (120255851467360159) shows a persistent device-ROAS gap. Fresh last_30d impression_device breakdown 2026-11-28T16:55:00.000Z: android_smartphone 21.55x ROAS on Rs3,222.89 spend (28 purchases); iphone 1.57x ROAS on Rs1,676.22 spend (1 purchase) -- the gap has widened further (previously 15.76x vs 1.95x on 2026-11-26) as the rolling 30d window moves past an earlier iPhone purchase cluster. Still a persistent, meaningful-spend gap consistent with every prior reconfirmation.",
       "actionSummary": "Adds \"user_os\":[\"Android\"] to the Retargeting_Overall ad set's targeting, restricting delivery to Android devices only and stopping spend on the lower-ROAS iPhone segment. Per Meta API behavior, this non-trivial targeting edit on a live ad set will force-pause it; it would need to be manually reactivated after approval.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1726,7 +1726,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs150/day from KAGE_TOF_LAL_Purchase_01Nov (1.81x/30d, 11.48x/7d) to Retargeting_Overall -- SEE AL-3972 before approving",
-      "reasoning": "KAGE_TOF_LAL_Purchase_01Nov (campaign 120256662646110159) vs Retargeting_Overall (campaign 120255851467340159). Fresh pull 2026-11-26T06:51Z: KAGE_TOF purchase_roas 1.676x on Rs6,597.35 last_30d (5 purchases), 7.432x on Rs1,380.51 last_7d (4 purchases). Retargeting_Overall purchase_roas 9.494x on Rs8,089.95 last_30d (33 purchases), 7.056x on Rs1,675.54 last_7d (5 purchases). The 30d gap (~5.6x) still exceeds the 1.5x threshold, but the 7d numbers are now close to parity (7.43x vs 7.06x) -- this has flipped between favoring each side across recent passes (see AL-3972 history). Recommend human judgment on timing before approving.",
+      "reasoning": "KAGE_TOF_LAL_Purchase_01Nov (campaign 120256662646110159) vs Retargeting_Overall (campaign 120255851467340159). Fresh pull 2026-11-28T16:55:00.000Z: KAGE_TOF purchase_roas 2.166x on Rs7,533.84 last_30d (7 purchases), 6.699x on Rs2,317.00 last_7d. Retargeting_Overall purchase_roas 10.862x on Rs7,285.05 last_30d (33 purchases), 9.436x on Rs1,780.76 last_7d. The 30d gap (~5.0x) still exceeds the 1.5x threshold; the 7d gap has reopened too (9.436x vs 6.699x, Retargeting_Overall back in the lead) after the near-parity seen on 2026-11-26 -- SEE AL-3972 before approving.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs235, and increases Retargeting_Overall campaign daily budget from Rs250 to Rs400, via two ads_update_entity calls (both campaign-level, CBO).",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1818,7 +1818,7 @@
       "module": "device-targeting",
       "tier": "approval",
       "title": "Restrict KAGE_TOF_LAL_Purchase_01Nov to Android -- iPhone has 0 purchases on meaningful spend",
-      "reasoning": "KAGE_LAL_Stack_Purch3_Video2_IGEng2 ad set (120256662648740159, under campaign KAGE_TOF_LAL_Purchase_01Nov / 120256662646110159) shows a stark device gap. last_30d impression_device breakdown (2026-11-26T06:51Z): android_smartphone 2.710x ROAS on Rs4,080.68 spend (5 purchases); iphone 0 attributed purchases on Rs2,451.96 spend (37% of the campaign's 30d spend) -- ROAS not available. This is the same pattern as A-081 (Retargeting_Overall) on a different active campaign.",
+      "reasoning": "KAGE_LAL_Stack_Purch3_Video2_IGEng2 ad set (120256662648740159, under campaign KAGE_TOF_LAL_Purchase_01Nov / 120256662646110159) shows a stark device gap. Fresh last_30d impression_device breakdown 2026-11-28T16:55:00.000Z: android_smartphone 3.42x ROAS on Rs4,775.02 spend (7 purchases); iphone still 0 attributed purchases on Rs2,692.62 spend (36% of the ad set's 30d spend) -- ROAS not available. Same pattern as A-081 (Retargeting_Overall) on a different active campaign, unchanged in direction from the 2026-11-26 pull.",
       "actionSummary": "Adds \"user_os\":[\"Android\"] to the KAGE_LAL_Stack_Purch3_Video2_IGEng2 ad set's targeting, restricting delivery to Android devices only. Per Meta API behavior, this non-trivial targeting edit on a live ad set will force-pause it; it would need to be manually reactivated after approval.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -38321,6 +38321,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-11-28T14:52:08.000Z"
+    },
+    {
+      "id": "AL-4040",
+      "module": "self-audit-check",
+      "title": "Past passes wrote a non-existent 'routine-run-notes' alert module; stopped this pass",
+      "detail": "KPI-to-trigger completeness check: AL-4026/4030/4034/4036 (2026-11-25/26) used module \"routine-run-notes\", which ROUTINE.md's anti-bloat correction explicitly says does not exist and should never be written (no unconditional per-pass run-summary alert). This pass does not repeat it -- no routine-run-notes alert was written, and no unconditional self-audit-check alert was written either (account healthy, no new breach, nothing else to flag). Leaving the 4 historical entries as-is since they're already in the log/alerts history; just flagging the drift so it isn't repeated going forward.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-11-28T16:55:00.000Z"
     }
   ],
   "log": [
