@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T06:50:00.000Z",
+  "generatedAt": "2026-11-29T08:52:16.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -31,10 +31,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 38,
-      "lotto_sport_india_active_ads": 162,
-      "scraped_at": "2026-11-29T06:50:00.000Z",
-      "note": "2026-11-29T06:50:00.000Z pass: Gully Labs 47 -> 38 (-19.1%), Lotto Sport India 161 -> 162 (+0.6%) vs the 2026-11-29T04:49:00.000Z scrape -- neither moved >=20%, no new alert."
+      "gully_labs_active_ads": 74,
+      "lotto_sport_india_active_ads": 233,
+      "scraped_at": "2026-11-29T08:52:16.000Z",
+      "note": "2026-11-29T08:52:16.000Z pass: Gully Labs 38 -> 74 (+94.7%), Lotto Sport India 162 -> 233 (+43.8%) vs the 2026-11-29T06:50:00.000Z scrape -- both moved >=20%, see AL-4042. Switched to page_id-filtered ads_library_search queries this pass (107479854297817 / 426015150606378) instead of keyword search_terms, which was pulling in unrelated pages (Nykaa Fashion, Porcellia, etc.) mentioning the brand name -- more precise going forward, but not a strictly apples-to-apples comparison with some earlier passes' recorded counts."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -38358,6 +38358,15 @@
       "severity": "medium",
       "dismissed": false,
       "createdAt": "2026-11-28T20:55:00.000Z"
+    },
+    {
+      "id": "AL-4042",
+      "module": "competitor-spike",
+      "title": "Both tracked competitors spike >=20% active-ad count this pass -- Gully Labs +94.7%, Lotto Sport India +43.8%",
+      "detail": "Rescrape via ads_library_search filtered to each brand's own page_id (more precise than a keyword search_terms query, which pulls in unrelated pages like Nykaa Fashion/Porcellia mentioning the brand name): Gully Labs (page_id 107479854297817) 38 -> 74 active ads (+94.7%); Lotto Sport India (page_id 426015150606378) 162 -> 233 active ads (+43.8%). Both exceed the 20% move threshold vs the last recorded scrape (2026-11-29T06:50Z). Note: this metric (Meta Ad Library's estimated_total_count) has swung by large margins pass-to-pass on this account before (e.g. +50.7%/+76.6% on 2026-11-26 followed by -48.9%/-28.0% on 2026-11-28) even without an obvious real-world driver, so treat the magnitude with some caution -- but the trigger condition as specified (>=20% move) is met, so this is surfaced per spec.",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-11-29T08:52:16.000Z"
     }
   ],
   "log": [
@@ -60839,6 +60848,90 @@
       },
       "tier": "auto",
       "executedAt": "2026-11-29T06:50:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hard-spend-circuit-breaker pre-check (safety infrastructure) -- ads_get_ad_entities (level=ad_account, date_preset=today) shows today's account spend at ₹2,781.51, well under settings.hard_spend_ceiling_inr (₹7,000, 39.7%). No new trip this pass. circuitBreaker remains in its existing tripped:true state from the 2026-10-10 breach (now ~50 days unresolved) -- per policy, never auto-resumed; A-063 (resume-after-circuit-breaker) remains pending for a human to review.",
+      "result": "success",
+      "previousState": {
+        "circuitBreaker_tripped": true,
+        "today_spend_inr": 2781.51
+      },
+      "detail": {
+        "amount_spent": {
+          "value": "2781.51",
+          "unit": "INR"
+        }
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T08:52:16.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "pixel-health / pixel-quality-gate check -- ads_get_dataset_quality on dataset 833131719490535: composite EMQ scores unchanged from last pass (Purchase 8.8, prepaid_purchase 8.8, cod_purchase 8.7, AddPaymentInfo 9.1, AddToCart/PageView/ViewContent/Search/SubscribedButtonClick 6.1, InitiateCheckout 6.7), all above settings.pixel_quality_min_match_rate (0.6). No ROAS-decision suppression this pass. Standing IPv4/IPv6 CAPI mismatch and client-IP-reuse diagnostics on PageView/ViewContent unchanged.",
+      "result": "success",
+      "previousState": {
+        "suppression_active": false
+      },
+      "detail": {
+        "scores": {
+          "Purchase": 8.8,
+          "prepaid_purchase": 8.8,
+          "cod_purchase": 8.7,
+          "AddPaymentInfo": 9.1,
+          "AddToCart": 6.1,
+          "PageView": 6.1,
+          "ViewContent": 6.1,
+          "Search": 6.1,
+          "SubscribedButtonClick": 6.1,
+          "InitiateCheckout": 6.7
+        }
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T08:52:16.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "purchaser-exclusion -- fresh direct targeting fetch on all 10 currently-active ad sets across the 5 currently-active campaigns (Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall): 9 already exclude 'Purchasers 180D' (120255823280550159) -- WARM_T3_RT_Viewers_NoBuyers, WARM_T2_CONSIDER_PDP_90D, WARM_T1_HOT_ATC_IC_30D, KAGE_LAL_Stack_Purch3_Video2_IGEng2, RT_Sneakers_Only_NoBuyers_27Oct, Caps_Only_11Oct, Black Friday, BOF2_FeedStories, Retargeting_Overall; 1 (WARM_T4_XSell_Purchasers180D, 120256667272700159) is the settings-exempt deliberate cross-sell ad set that includes it by design. No targeting mutation needed this pass.",
+      "result": "success",
+      "previousState": {
+        "compliant_adsets": 9,
+        "exempt_adsets": 1,
+        "noncompliant_adsets": 0
+      },
+      "detail": {
+        "checked_adset_count": 10
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T08:52:16.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "lookalike-refresh -- current baseline LAL4_Purchasers180D_15Nov (120256908273510159, ACTIVE, built 2026-11-15T10:48:17Z) is ~13.98 days old, still under settings.lookalike_refresh_days (14; crosses it ~2026-11-29T10:48Z, in ~2h). Source audience 'Purchasers 180D' (120255823280550159) re-checked via ads_get_custom_audience: still exactly 20 members (lower=upper=20), unchanged since 2026-09-15 -- no growth-based refresh trigger either. No rebuild this pass.",
+      "result": "success",
+      "previousState": {
+        "lookalike_age_days": 13.98,
+        "source_audience_size": 20
+      },
+      "detail": {
+        "audience_id": "120256908273510159",
+        "time_created": "2026-11-15T02:48:17-08:00"
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T08:52:16.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging -- checked all 24 distinct creative_ids across active ads on the 10 currently-active ad sets; all 24 already have a creativeTags entry. No new tagging needed. (Vision pass via Higgsfield remains skipped -- not attached this run; tags are text-derived only, per execution policy note E.)",
+      "result": "success",
+      "previousState": {
+        "untagged_count": 0
+      },
+      "detail": {
+        "checked_creative_count": 24
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T08:52:16.000Z"
     }
   ],
   "creativeTags": {
