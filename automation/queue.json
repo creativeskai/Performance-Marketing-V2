@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:50:08.000Z",
+  "generatedAt": "2026-11-29T20:52:20.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -32,9 +32,9 @@
     },
     "competitor_last_scrape": {
       "gully_labs_active_ads": 38,
-      "lotto_sport_india_active_ads": 153,
-      "scraped_at": "2026-11-29T18:50:08.000Z",
-      "note": "2026-11-29T18:50:08.000Z pass: Gully Labs 75 -> 38 (-49.3%); Lotto Sport India 195 -> 153 (-21.5%) vs the 2026-11-29T16:50:15.000Z scrape -- both >=20% (drop), see AL-4043."
+      "lotto_sport_india_active_ads": 154,
+      "scraped_at": "2026-11-29T20:52:20.000Z",
+      "note": "2026-11-29T20:52:20.000Z pass: Gully Labs 38 -> 38 (0%); Lotto Sport India 153 -> 154 (+0.65%) vs the 2026-11-29T18:50:08.000Z scrape -- neither >=20%."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -61250,6 +61250,97 @@
       "detail": null,
       "tier": "auto",
       "executedAt": "2026-11-29T18:50:08.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hard-spend-circuit-breaker pre-check (safety infrastructure) -- ads_get_ad_entities (level=ad_account, date_preset=today): today's account spend ₹530.99 against the ₹7,000 ceiling (settings.hard_spend_ceiling_inr). No new breach this pass. circuitBreaker remains tripped:true from the 2026-10-10T16:50:00.000Z trip (never auto-resumed, per policy) -- note the 5 currently-active campaigns (Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall) are distinct from the 5 campaigns paused at that original trip; this is pre-existing drift already surfaced in AL-4039 (2026-11-28), not new this pass.",
+      "result": "success",
+      "previousState": {
+        "circuitBreaker.tripped": true,
+        "today_spend_inr_prior_check": 61.39
+      },
+      "detail": {
+        "today_spend_inr": 530.99,
+        "ceiling_inr": 7000,
+        "active_campaign_count": 5
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T20:52:20.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "pixel-health / pixel-quality-gate check -- ads_get_dataset_quality on dataset 833131719490535: composite EMQ scores across tracked events (Purchase 8.7, cod_purchase 8.8, prepaid_purchase 8.8, AddToCart/PageView/ViewContent/SubscribedButtonClick/Search 6.1, InitiateCheckout 6.7, AddPaymentInfo 8.8) -- all at or above the settings.pixel_quality_min_match_rate (0.6 on the normalized 0-10 scale, i.e. >=6.0) gate. ROAS-driven modules NOT suppressed this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "min_score_seen": 6.1,
+        "threshold": 0.6
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T20:52:20.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "purchaser-exclusion -- fresh direct targeting fetch on all 10 currently-active ad sets across the 5 currently-active campaigns (Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall): all 9 non-exempt ad sets already exclude 'Purchasers 180D'; WARM_T4_XSell_Purchasers180D (120256667272700159) correctly skipped per settings.purchaser_exclusion_exempt_adset_ids (deliberate cross-sell inclusion). No targeting change needed this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "adsets_checked": 10,
+        "exempted": 1,
+        "violations_found": 0
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T20:52:20.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "lookalike-refresh -- current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE) was built earlier today (time_created 2026-11-29T10:49:22Z), well under the 14-day lookalike_refresh_days threshold. No refresh needed this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "audience_id": "120257136903750159",
+        "age_hours": 10
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T20:52:20.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging -- checked all 24 distinct creative_ids across the 30 active ads on the 10 currently-active ad sets against queue.json.creativeTags; all 24 already have entries (544 total entries in creativeTags). Nothing new to tag this pass. Higgsfield vision pass skipped (not attached this run) -- tagging is from ad primary-text/headline only, per policy.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "distinct_creatives_checked": 24,
+        "missing_tags": 0
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T20:52:20.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "competitor-rescrape -- ads_library_search (page_id-filtered) on Gully Labs (107479854297817) and Lotto Sport India (426015150606378): Gully Labs 38 -> 38 (0%); Lotto Sport India 153 -> 154 (+0.65%). Neither moved >=20% vs the 2026-11-29T18:50:08.000Z scrape -- no competitor-spike alert this pass.",
+      "result": "success",
+      "previousState": {
+        "gully_labs_active_ads": 38,
+        "lotto_sport_india_active_ads": 153
+      },
+      "detail": {
+        "gully_labs_active_ads": 38,
+        "lotto_sport_india_active_ads": 154
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T20:52:20.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "anomaly -- ads_insights_anomaly_signal: active_delivery_narrow_audience flagged on WARM_T1_HOT_ATC_IC_30D (120256667271360159), WARM_T2_CONSIDER_PDP_90D (120256667271960159), WARM_T4_XSell_Purchasers180D (120256667272700159) -- same deliberate narrow engagement-tier (WARM T1-T4) retargeting segmentation reconfirmed repeatedly since 2026-11-25 (see AL-4028/anomaly-root-cause AL-4005). No new alert this pass -- unchanged, by-design, no action needed.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "flagged_adsets": 3
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T20:52:20.000Z"
     }
   ],
   "creativeTags": {
