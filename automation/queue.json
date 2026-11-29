@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:48:00.000Z",
+  "generatedAt": "2026-11-29T04:49:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -31,10 +31,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 48,
-      "lotto_sport_india_active_ads": 157,
-      "scraped_at": "2026-11-29T00:49:00.000Z",
-      "note": "2026-11-29T00:49:00.000Z pass: both page-ID-scoped counts (107479854297817 / 426015150606378) unchanged since the 2026-11-28T20:55:00.000Z scrape (Gully Labs 48, Lotto Sport India 157) -- no >=20% move, no new alert."
+      "gully_labs_active_ads": 47,
+      "lotto_sport_india_active_ads": 161,
+      "scraped_at": "2026-11-29T04:49:00.000Z",
+      "note": "2026-11-29T04:49:00.000Z pass: Gully Labs 48 -> 47 (-2.1%), Lotto Sport India 157 -> 161 (+2.5%) vs the 2026-11-29T00:49:00.000Z scrape -- neither moved >=20%, no new alert."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -60678,6 +60678,89 @@
       },
       "tier": "auto",
       "executedAt": "2026-11-29T02:48:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hard-spend-circuit-breaker pre-check (safety infrastructure) -- ads_get_ad_entities (level=ad_account, date_preset=today) shows today's account spend at ₹1,057.87, well under settings.hard_spend_ceiling_inr (₹7,000, 15.1%). No new trip this pass. circuitBreaker remains in its existing tripped:true state from the 2026-10-10 breach (now ~50 days unresolved) -- per policy, never auto-resumed; A-063 (resume-after-circuit-breaker) remains pending for a human to review. Verified all 5 of the originally-paused campaigns (Sora_BOF_Test_5Oct, Tsuchi_BOF_Test_5Oct, Prospecting_JP_Purchase_5-9Oct, Caps + Kage_26 Sept, Sneakers_BOF_30Sep-5Oct) are still PAUSED -- no manual resume has occurred outside the automation.",
+      "result": "success",
+      "previousState": {
+        "today_spend_inr": 956.23
+      },
+      "detail": {
+        "today_spend_inr": 1057.87,
+        "ceiling_inr": 7000,
+        "pct_of_ceiling": 15.1
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T04:49:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "pixel-health / pixel-quality-gate check -- ads_get_dataset_quality on dataset 833131719490535: composite EMQ scores unchanged from last pass (Purchase 8.8, prepaid_purchase 8.8, cod_purchase 8.7, AddPaymentInfo 9.1, AddToCart/PageView/ViewContent/Search/SubscribedButtonClick 6.1, InitiateCheckout 6.8), all above settings.pixel_quality_min_match_rate (0.6). No ROAS-decision suppression this pass. PageView/ViewContent IPv4/IPv6 CAPI mismatch diagnostic still standing, unchanged.",
+      "result": "success",
+      "previousState": {},
+      "detail": {
+        "scores": {
+          "Purchase": 8.8,
+          "prepaid_purchase": 8.8,
+          "cod_purchase": 8.7,
+          "AddPaymentInfo": 9.1,
+          "AddToCart": 6.1,
+          "PageView": 6.1,
+          "ViewContent": 6.1,
+          "Search": 6.1,
+          "SubscribedButtonClick": 6.1,
+          "InitiateCheckout": 6.8
+        },
+        "threshold": 0.6,
+        "suppressed": false
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T04:49:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "purchaser-exclusion -- fresh direct targeting fetch on all 10 currently-active ad sets across the 5 currently-active campaigns (Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall): 9 already exclude 'Purchasers 180D' (120255823280550159), 1 (WARM_T4_XSell_Purchasers180D, 120256667272700159) is the settings-exempt deliberate cross-sell ad set that includes it by design. No targeting mutation needed this pass.",
+      "result": "success",
+      "previousState": {},
+      "detail": {
+        "active_adsets_checked": 10,
+        "compliant": 9,
+        "exempt": 1,
+        "mutations": 0
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T04:49:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "lookalike-refresh -- current baseline LAL4_Purchasers180D_15Nov (120256908273510159, ACTIVE, built 2026-11-15T10:48:17Z) is ~13.75 days old, still under settings.lookalike_refresh_days (14; crosses it ~2026-11-29T10:48Z, in ~6h). Source audience 'Purchasers 180D' (120255823280550159) re-checked via ads_get_custom_audience: still exactly 20 members (lower=upper=20), unchanged since 2026-09-15 -- no growth-based refresh trigger either. No rebuild this pass.",
+      "result": "success",
+      "previousState": {
+        "baseline_audience_id": "120256908273510159",
+        "baseline_age_days": "~13.67"
+      },
+      "detail": {
+        "baseline_audience_id": "120256908273510159",
+        "built_at": "2026-11-15T10:48:17Z",
+        "refresh_threshold_days": 14,
+        "source_audience_size": 20
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T04:49:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging -- checked all 24 distinct creative_ids across active ads on the 10 currently-active ad sets; all 24 already have a creativeTags entry. No new tagging needed. (Vision pass via Higgsfield remains skipped -- not attached this run; tags are text-derived only, per execution policy note E.)",
+      "result": "success",
+      "previousState": {},
+      "detail": {
+        "active_creatives_checked": 24,
+        "already_tagged": 24,
+        "newly_tagged": 0
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-29T04:49:00.000Z"
     }
   ],
   "creativeTags": {
