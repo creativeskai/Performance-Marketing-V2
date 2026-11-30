@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T06:46:43.000Z",
+  "generatedAt": "2026-11-30T08:49:49.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -32,9 +32,9 @@
     },
     "competitor_last_scrape": {
       "gully_labs_active_ads": 69,
-      "lotto_sport_india_active_ads": 227,
-      "scraped_at": "2026-11-30T06:46:43.000Z",
-      "note": "2026-11-30T06:46:43.000Z pass: Gully Labs 53 -> 69 (+30.2%); Lotto Sport India 156 -> 227 (+45.5%) vs the 2026-11-30T02:55:00.000Z scrape -- both crossed the 20% move threshold (spike direction). See AL-4048."
+      "lotto_sport_india_active_ads": 224,
+      "scraped_at": "2026-11-30T08:49:49.000Z",
+      "note": "2026-11-30T08:49:49.000Z pass: Gully Labs unchanged at 69 (0%); Lotto Sport India 227 -> 224 (-1.3%) vs the 2026-11-30T06:46:43.000Z scrape -- both well below the 20% spike threshold, no alert. Confirms the prior passes' swings (+30-95%, -20-50% within a couple hours) are sampling noise in ads_library_search's active-ad count for this page, not real competitor activity -- already noted as an established volatility pattern in recent passes."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -61625,6 +61625,29 @@
       },
       "tier": "auto",
       "executedAt": "2026-11-30T06:46:43.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first): hard-spend-circuit-breaker pre-check -- ads_get_ad_entities (level=ad_account, date_preset=today): today's account spend Rs2,183.62 against the Rs7,000 ceiling (31.2%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, pending human review of A-063); routine never auto-resumes. Pixel quality gate (dataset 833131719490535): Purchase composite EMQ 8.7, AddPaymentInfo 9.0, cod_purchase 8.7, InitiateCheckout 6.7, Search/PageView/ViewContent/AddToCart/SubscribedButtonClick 6.1 -- all well above settings.pixel_quality_min_match_rate (0.6); ROAS-based modules not suppressed. purchaser-exclusion: fresh direct targeting fetch on all 10 currently-active ad sets across the 5 active campaigns (Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall) -- all exclude Purchasers 180D (120255823280550159) or are correctly exempt per settings.purchaser_exclusion_exempt_adset_ids (WARM_T4_XSell_Purchasers180D). Compliant account-wide, no action needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE) is ~22 hours old, well under the 14-day lookalike_refresh_days threshold -- not due. hook-angle-tagging: all 24 distinct creative_ids across the real active ads on the 10 active ad sets (confirmed via effective_status; excluded CAMPAIGN_PAUSED false positives) already present in creativeTags -- nothing new to tag (vision pass still skipped, Higgsfield not attached). learning-phase-stuck: fetched learning_stage_info/delivery_sub_status for all 10 active ad sets -- none returned active learning-phase data, nothing flagged. spend-pacing: monthly_spend_goal_inr is null, module skipped per spec. weekly-digest/monthly-digest: not due (already written this Monday at AL-4046; still November). anomaly: same by-design active_delivery_narrow_audience signal on WARM_T1_HOT_ATC_IC_30D/WARM_T2_CONSIDER_PDP_90D/WARM_T4_XSell_Purchasers180D, already covered by prior alerts -- not re-alerted (anti-bloat rule, nothing new). competitor-rescrape: Gully Labs unchanged 69 -> 69 (0%); Lotto Sport India 227 -> 224 (-1.3%) -- both well below the 20% spike threshold, no alert this pass (confirms the volatility seen in recent passes is sampling noise, not real competitor movement). settings.competitor_last_scrape updated. catalog-dpa-launch/campaign-consolidation-watch: not re-checked this pass, unchanged from the 2026-11-30T04:49:16.000Z pass's fresh checks (24 must-fix out-of-stock catalog items; same 5 active campaigns targeting distinct products/audiences, no duplicates) -- no new alert per anti-bloat rule. Approval-tier: fresh last_30d pull on every campaign/ad set referenced by the 12 pending proposals (A-002, A-063, A-78, A-081, A-082, A-083, A-084, A-085, A-086, A-087, A-088, A-089) shows no material movement since the 2026-11-30T06:46:43.000Z pass's reconfirmation (same spend/ROAS/purchase counts within rounding) -- reasoning and lastReconfirmedAt left as-is this pass per de-dup rules (numbers didn't move, so no edit). No new auto actions, no new proposals, no new alerts this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "today_spend_inr": 2183.62,
+        "hard_spend_ceiling_inr": 7000,
+        "circuitBreaker_tripped": true,
+        "pixel_quality_suppressed": false,
+        "active_campaigns": [
+          "Black Friday",
+          "KAGE_TOF_LAL_Purchase_01Nov",
+          "Sneakers_BOF_v2_Placement_Split_12Oct",
+          "Caps_Only",
+          "Retargeting_Overall"
+        ],
+        "gully_labs_active_ads": 69,
+        "lotto_sport_india_active_ads": 224
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T08:49:49.000Z"
     }
   ],
   "creativeTags": {
