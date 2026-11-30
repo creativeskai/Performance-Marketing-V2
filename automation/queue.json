@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:51:00.000Z",
+  "generatedAt": "2026-11-30T02:55:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -31,10 +31,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 69,
-      "lotto_sport_india_active_ads": 233,
-      "scraped_at": "2026-11-30T00:51:00.000Z",
-      "note": "2026-11-30T00:51:00.000Z pass: Gully Labs 67 -> 69 (+3.0%); Lotto Sport India 155 -> 233 (+50.3%) vs the 2026-11-29T21:05:00.000Z scrape -- Lotto Sport India crossed the 20% spike threshold, Gully Labs did not."
+      "gully_labs_active_ads": 53,
+      "lotto_sport_india_active_ads": 156,
+      "scraped_at": "2026-11-30T02:55:00.000Z",
+      "note": "2026-11-30T02:55:00.000Z pass: Gully Labs 69 -> 53 (-23.2%); Lotto Sport India 233 -> 156 (-33.0%) vs the 2026-11-30T00:51:00.000Z scrape -- both crossed the 20% move threshold (drop direction). See AL-4047."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1857,6 +1857,30 @@
       "createdAt": "2026-11-28T20:55:00.000Z",
       "resolvedAt": null,
       "lastReconfirmedAt": "2026-11-29T21:05:00.000Z"
+    },
+    {
+      "id": "A-089",
+      "module": "placement-optimization",
+      "tier": "approval",
+      "title": "Restrict BOF2_FeedStories (Sneakers_BOF_v2_Placement_Split_12Oct) away from Facebook Reels -- 0 attributed purchases on real spend",
+      "reasoning": "Fresh last_30d publisher_platform/platform_position breakdown (2026-11-30T02:55Z) on campaign Sneakers_BOF_v2_Placement_Split_12Oct's active, non-exempt ad sets: Facebook Reels placement shows 0 attributed purchases across all of them -- BOF2_FeedStories (120256322973880159) Rs932.44 spend/0 purchases, WARM_T1_HOT_ATC_IC_30D Rs296.28/0, WARM_T2_CONSIDER_PDP_90D Rs316.14/0, WARM_T3_RT_Viewers_NoBuyers Rs587.69 at a weak 2.21x -- roughly Rs2,132 of last-30d spend with essentially no return, versus the same ad sets' Instagram Reels placement at 4.02x-10.21x and Instagram/Facebook Feed at 8.21x-25.30x in the same window. BOF2_FeedStories is the single largest Facebook Reels spender of the group with zero purchases, so it's the clearest candidate to start with. Confirmed via BOF2_FeedStories' live targeting fetch: placements on this ad set are controlled via the raw `page_types` field (contains `mobile-fb-reels` for Facebook Reels), not `facebook_positions` -- Advantage+ Audience (targeting_automation.advantage_audience=1) is on and untouched by this change.",
+      "actionSummary": "Removes `mobile-fb-reels` (Facebook Reels) from BOF2_FeedStories' `page_types` placement list, stopping delivery into that specific placement while leaving every other placement, audience, and budget setting on the ad set unchanged.",
+      "metaAction": {
+        "tool": "ads_update_entity",
+        "params": {
+          "ad_account_id": "704523148804803",
+          "entity_id": "120256322973880159",
+          "entity_type": "ad_set",
+          "field": "targeting"
+        }
+      },
+      "targetingDelta": {
+        "remove_page_types": [
+          "mobile-fb-reels"
+        ]
+      },
+      "status": "pending",
+      "createdAt": "2026-11-30T02:55:00.000Z"
     }
   ],
   "alerts": [
@@ -38406,6 +38430,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-11-30T00:51:00.000Z"
+    },
+    {
+      "id": "AL-4047",
+      "module": "competitor-spike",
+      "title": "Both tracked competitors drop >=20% active-ad count this pass -- Gully Labs -23.2%, Lotto Sport India -33.0%",
+      "detail": "ads_library_search (countries=IN, ad_active_status=ACTIVE) this pass: Gully Labs 53 active ads (was 69 at the 2026-11-30T00:51Z scrape, -23.2%); Lotto Sport India 156 active ads (was 233, -33.0%). Both crossed the 20% move threshold since the last recorded scrape, in the same direction. Likely a normal post-Black-Friday ad rotation pullback on their end, not an account-side issue -- informational only, no action taken.",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-11-30T02:55:00.000Z"
     }
   ],
   "log": [
@@ -61458,6 +61491,94 @@
       },
       "tier": "auto",
       "executedAt": "2026-11-30T00:51:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "purchaser-exclusion -- fresh direct targeting fetch on all 10 currently-active ad sets across the 5 currently-active campaigns (Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall): all 8 non-exempt ad sets already exclude 'Purchasers 180D' (the 2 exempt ad sets -- WARM_T4_XSell_Purchasers180D and Retargeting_Overall's own ad set -- correctly left untouched per settings.purchaser_exclusion_exempt_adset_ids). No targeting changes needed this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "active_adsets_checked": 10,
+        "non_exempt_checked": 8,
+        "already_compliant": 8,
+        "updated": 0
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T02:55:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "lookalike-refresh -- current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE) is ~16.1 hours old (built 2026-11-29T10:49:22Z), well under the 14-day lookalike_refresh_days threshold. Source audience 'Purchasers 180D' (120255823280550159) unchanged. No refresh needed this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "current_lal_id": "120257136903750159",
+        "age_hours": 16.1,
+        "refresh_threshold_days": 14
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T02:55:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging -- checked all 26 distinct creative_ids across the active ads on the 10 currently-active ad sets against queue.json.creativeTags: all already have entries, nothing new to tag this pass. Higgsfield vision connection not attached to this run (per EXECUTION POLICY E) -- tagging remains text-only (primary text/headline via Meta Ads MCP), the vision pass over image/video content was skipped.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "distinct_active_creatives_checked": 26,
+        "missing_tags": 0
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T02:55:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hard-spend-circuit-breaker pre-check (safety infrastructure) -- ads_get_ad_entities (level=ad_account, date_preset=today): today's account spend Rs909.30 against the Rs7,000 ceiling (settings.hard_spend_ceiling_inr), 13.0% -- no breach. circuitBreaker.tripped stays true (unresolved since 2026-10-10, pending A-063); the 5 campaigns it paused then remain paused. The 5 currently-active campaigns (Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall) are unrelated campaigns running outside the breaker's scope.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "today_spend_inr": 909.3,
+        "ceiling_inr": 7000,
+        "pct_of_ceiling": 13.0
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T02:55:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "anomaly -- ads_insights_anomaly_signal: same active_delivery_narrow_audience signal as recent passes, flagged on WARM_T2_CONSIDER_PDP_90D (120256667271960159) and WARM_T4_XSell_Purchasers180D (120256667272700159) -- expected for narrow, intentionally-scoped retargeting segments, not a new condition. No new alert.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "warning_type": "active_delivery_narrow_audience"
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T02:55:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "pixel-quality-gate check (safety infrastructure) -- dataset 833131719490535 EMQ composite scores: Purchase 8.7, AddPaymentInfo 9.0, InitiateCheckout 6.7, ViewContent/PageView/AddToCart/Search 6.1. Purchase composite (0.87 on a 0-1 basis) stays well above settings.pixel_quality_min_match_rate (0.6) -- ROAS-driven modules are NOT suppressed this pass. No new pixel-health alert (unchanged from recent passes).",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "purchase_emq": 8.7,
+        "min_match_rate_threshold": 0.6
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T02:55:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "catalog-dpa-launch -- fresh ads_catalog_get_diagnostics (catalog 1149969713295773): still 24 must-fix PRODUCT_OUT_OF_STOCK items (unchanged from AL-4032), plus 9 UNMATCHED_EVENTS and 48 not_enough_images opportunity-level items. Zero active DPA/catalog-backed campaigns currently running (Sneakers_Catalog_Retargeting remains PAUSED). Still blocks a confident DPA launch recommendation -- no change from the existing standing position, no new alert.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "must_fix_out_of_stock": 24,
+        "unmatched_events": 9,
+        "not_enough_images": 48
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T02:55:00.000Z"
     }
   ],
   "creativeTags": {
