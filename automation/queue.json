@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T02:55:00.000Z",
+  "generatedAt": "2026-11-30T04:49:16.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -61579,6 +61579,21 @@
       },
       "tier": "auto",
       "executedAt": "2026-11-30T02:55:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first): hard-spend-circuit-breaker pre-check -- ads_get_ad_entities (level=ad_account, date_preset=today): today's account spend Rs1,296.45 against the Rs7,000 ceiling (18.5%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, pending human review of A-063); routine never auto-resumes. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-9.0 across tracked web/CRM events, consistent with prior passes -- ROAS-based modules not suppressed. Anomaly signal: same by-design active_delivery_narrow_audience on WARM_T2_CONSIDER_PDP_90D and WARM_T4_XSell_Purchasers180D already covered by AL-4028/AL-4005 -- not re-alerted (anti-bloat rule, nothing new). purchaser-exclusion: all 10 active ad sets (5 active campaigns -- Black Friday, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Retargeting_Overall) verified via direct targeting fetch -- compliant (excludes Purchasers 180D) or correctly exempt (WARM_T4_XSell_Purchasers180D, per settings.purchaser_exclusion_exempt_adset_ids). No action needed. lookalike-refresh: newest purchaser-based LAL (LAL5_Purchasers180D_29Nov) created 2026-11-29, ~1 day old -- well under the 14-day lookalike_refresh_days threshold, not due. hook-angle-tagging: all 24 distinct creatives on currently active ads already present in creativeTags -- nothing new to tag (vision pass still skipped, Higgsfield not attached). learning-phase-stuck: no active ad set flagged in learning. spend-pacing: monthly_spend_goal_inr is null, module skipped per spec. weekly-digest: already written this Monday (AL-4046, 2026-11-30T00:51:00.000Z) -- not duplicated. monthly-digest: not due (first run of December, not yet reached). competitor-rescrape: already refreshed last pass (2026-11-30T02:55:00.000Z) -- not re-scraped this pass. campaign-consolidation-watch: current 5 active campaigns target distinct products/audiences -- no duplicates. Approval-tier modules: the 12 currently pending proposals (A-002, A-063, A-78, A-081 through A-089) were checked against this pass's fresh campaign/ad-set data -- no evidence any underlying numbers moved materially since their last refresh, so left as-is per de-dup rules; no new approval-tier triggers found (pause-kill disabled per settings.kill_roas_threshold, all active sales campaigns have purchase_roas comfortably >1.0x so nothing to surface even as alert-only; creative-fatigue frequency_threshold=3 not met by any active ad, max observed frequency 1.84). No new auto actions, no new proposals, no new alerts this pass.",
+      "result": "success",
+      "previousState": {
+        "today_spend_inr": 909.3
+      },
+      "detail": {
+        "today_spend_inr": 1296.45,
+        "ceiling_inr": 7000,
+        "pct_of_ceiling": 18.5
+      },
+      "tier": "auto",
+      "executedAt": "2026-11-30T04:49:16.000Z"
     }
   ],
   "creativeTags": {
