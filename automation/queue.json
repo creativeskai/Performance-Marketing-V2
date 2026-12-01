@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T10:51:00.000Z",
+  "generatedAt": "2026-12-01T12:51:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -1953,7 +1953,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Caps_Only -- 8.37x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256301268690159 (Caps_Only) is now PAUSED -- went ACTIVE->PAUSED between the 2026-12-01T02:52:00.000Z pass (where it was the live destination referenced in A-082/A-092) and this pass. Fresh last_30d pull this pass: purchase_roas 8.368408x (8.37x) on Rs23,648.13 spend -- well above the 3.0x reactivate_min_historic_roas threshold on a large, real spend/volume base (one of the account's strongest performers). A-082 and A-092 (budget-reallocation, both proposing to shift budget TO Caps_Only) are now moot while it stays paused -- see their updated reasoning this pass.",
+      "reasoning": "Campaign 120256301268690159 (Caps_Only) has flipped back to ACTIVE as of this pass (effective_status/status both ACTIVE; last_14d purchase_roas 9.17x on Rs11,352.30 spend) -- reversing the PAUSED state this proposal was written against at the 06:55 pass. The proposed reactivation is now moot: there is nothing to reactivate while the campaign is already live. Likely resumed via the in-app dashboard or Ads Manager outside this routine. Left pending rather than auto-resolved (approval-tier proposals are never auto-executed or auto-closed by the routine) -- a human should reject this proposal as moot, or the routine will keep carrying it until it does if Caps_Only pauses again and the numbers still qualify.",
       "actionSummary": "Reactivates campaign 120256301268690159 (Caps_Only) via ads_activate_entity. Ad set and budget remain at their last-set values -- no budget change bundled in this proposal.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -38649,6 +38649,15 @@
       "severity": "medium",
       "dismissed": false,
       "createdAt": "2026-12-01T08:52:00.000Z"
+    },
+    {
+      "id": "AL-4062",
+      "module": "self-audit-check",
+      "title": "Caps_Only flipped PAUSED->ACTIVE again this pass, stales pending A-093",
+      "detail": "Campaign 120256301268690159 (Caps_Only) was PAUSED as of the 2026-12-01T06:55:00.000Z pass (when A-093 proposed reactivating it) but is ACTIVE again as of this pass (last_14d purchase_roas 9.17x on Rs11,352.30 spend). A-093's reasoning has been updated to flag it as moot -- the campaign doesn't need reactivating because it's already live. No other pending proposal's underlying entity state changed this pass. Today's account spend (Rs3,075.91) is well under the Rs7,000 hard_spend_ceiling_inr; no circuit-breaker concern. Pixel/data-quality gate: tracked event composite EMQ scores 6.1-9.0, all at/above pixel_quality_min_match_rate=0.6; ROAS-based modules not suppressed. purchaser-exclusion remains compliant account-wide (all 10 active ad sets either exclude Purchasers 180D or are on the documented exempt list). Lookalike-refresh not due: LAL5_Purchasers180D_29Nov is ~2 days old and the source audience is still ~20 members (unchanged). hook-angle-tagging found exactly one untagged active creative (1465064905075128) and tagged it this pass; see log.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-01T12:51:00.000Z"
     }
   ],
   "log": [
@@ -62049,6 +62058,26 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-01T10:51:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Tagged creative 1465064905075128 (ad KAGE_LAL_Static_1x1, adset KAGE_LAL_Stack_Purch3_Video2_IGEng2, campaign KAGE_TOF_LAL_Purchase_01Nov) with angle/hook from its real primary text + headline -- the only active ad this pass with no prior creativeTags entry. Vision pass skipped (Higgsfield not attached).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry_existed": false
+      },
+      "detail": {
+        "ads_get_creatives_response": {
+          "id": "1465064905075128",
+          "name": "KAI KAGE – Flat 30% OFF 2026-12-01-5c967abba862ba01188fb635009c23d4",
+          "object_type": "SHARE",
+          "body": "BLACK FRIDAY JUST GOT BETTER. 🖤\n\nMeet your next everyday essential — KAI KAGE.\n\nGet 30% OFF on prepaid orders and step into the KAI culture.\n\n🔥 Black Friday Sale is LIVE!\n⚡ Limited stock. Once it's gone, it's gone.\n\nHustle is a prelude to Michi no Osorezu.\n\nShop Now.",
+          "title": "KAI KAGE – Flat 30% OFF",
+          "call_to_action_type": "SHOP_NOW"
+        }
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-01T12:51:00.000Z"
     }
   ],
   "creativeTags": {
@@ -68453,6 +68482,18 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-01T06:55:00.000Z"
+    },
+    "1465064905075128": {
+      "adName": "KAGE_LAL_Static_1x1",
+      "campaign": "KAGE_TOF_LAL_Purchase_01Nov",
+      "adset": "KAGE_LAL_Stack_Purch3_Video2_IGEng2",
+      "format": "Static image (object_type SHARE)",
+      "angle": "Black Friday discount + urgency (30% off prepaid orders, limited stock) + brand/culture framing",
+      "hook": "\"BLACK FRIDAY JUST GOT BETTER. \\ud83d\\udda4 Meet your next everyday essential \\u2014 KAI KAGE. Get 30% OFF on prepaid orders and step into the KAI culture. \\ud83d\\udd25 Black Friday Sale is LIVE! \\u26a1 Limited stock. Once it's gone, it's gone. Hustle is a prelude to Michi no Osorezu. Shop Now.\" (primary text) / \"KAI KAGE \\u2013 Flat 30% OFF\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-01T12:51:00.000Z"
     }
   }
 }
