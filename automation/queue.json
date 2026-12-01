@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:54:00.000Z",
+  "generatedAt": "2026-12-01T20:58:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -32,9 +32,9 @@
     },
     "competitor_last_scrape": {
       "gully_labs_active_ads": 54,
-      "lotto_sport_india_active_ads": 100,
-      "scraped_at": "2026-12-01T18:54:00.000Z",
-      "note": "2026-12-01T18:54:00.000Z pass (page_id-filtered, countries=IN): Gully Labs 79 -> 54 (-31.6%); Lotto Sport India 197 -> 100 (-49.2%) vs the 2026-12-01T16:49:12.000Z scrape -- both crossed the 20% threshold; see AL-4064. Consistent with AL-4061/AL-4039/AL-4056 findings that this methodology is sampling noise, not real competitor activity."
+      "lotto_sport_india_active_ads": 132,
+      "scraped_at": "2026-12-01T20:58:00.000Z",
+      "note": "2026-12-01T20:58:00.000Z pass (page_id-filtered, countries=IN): Gully Labs 54 -> 54 (0%), no alert; Lotto Sport India 100 -> 132 (+32.0%) vs the 2026-12-01T18:54:00.000Z scrape -- crosses the 20% threshold; see AL-4066. Consistent with AL-4061's finding that this methodology's swings are sampling noise, not real competitor activity."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1142,7 +1142,7 @@
       "module": "resume-after-circuit-breaker",
       "tier": "approval",
       "title": "Resume the 5 campaigns down from the 2026-10-10 circuit breaker trip",
-      "reasoning": "Circuit breaker tripped 2026-10-10T16:50 UTC (spend breached the then-Rs6,000 ceiling, now Rs7,000); all 5 campaigns active at that moment were paused: Sora_BOF_Test_5Oct, Tsuchi_BOF_Test_5Oct, Prospecting_JP_Purchase_5-9Oct, Sneakers_BOF_30Sep-5Oct, Caps + Kage_26 Sept. Reconfirmed this pass (~52 days unresolved): today's account spend Rs2,834.99/Rs7,000 ceiling (40.5%) -- comfortably under the ceiling, no new breach. circuitBreaker.tripped remains true; still pending human review -- routine never auto-resumes.",
+      "reasoning": "Circuit breaker tripped 2026-10-10T16:50 UTC (spend breached the then-Rs6,000 ceiling, now Rs7,000); all 5 campaigns active at that moment were paused: Sora_BOF_Test_5Oct, Tsuchi_BOF_Test_5Oct, Prospecting_JP_Purchase_5-9Oct, Sneakers_BOF_30Sep-5Oct, Caps + Kage_26 Sept. Reconfirmed this pass (~52 days unresolved): today's account spend Rs411.02/Rs7,000 ceiling (5.9%) -- comfortably under the ceiling. circuitBreaker.tripped stays true; routine never auto-resumes; a human must review and approve this proposal once today's spend profile looks sane.",
       "actionSummary": "Activates all 5 campaigns now paused from the 2026-10-10 circuit breaker trip (Sora_BOF_Test_5Oct, Tsuchi_BOF_Test_5Oct, Prospecting_JP_Purchase_5-9Oct, Caps + Kage_26 Sept, Sneakers_BOF_30Sep-5Oct) via ads_activate_entity.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1599,7 +1599,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Sneakers_HOT_Pool_Tiers_12Oct -- 4.93x ROAS (last_30d), above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256323097130159 (Sneakers_HOT_Pool_Tiers_12Oct) PAUSED. Fresh last_30d pull 2026-11-29T21:05Z: purchase_roas 24.11x on Rs207.33 spend (2 purchases) -- far above the 3.0x reactivate threshold, but on very thin volume (Rs207 total, 2 conversions), so the ratio is noisy and swings hard pass to pass (was 4.93x at an earlier pull, 24.11x at the last two). Directionally still above threshold; treat the headline multiple with caution given the small sample.",
+      "reasoning": "Campaign 120256323097130159 (Sneakers_HOT_Pool_Tiers_12Oct) PAUSED. Fresh last_30d pull this pass: amount_spent has rolled down to Rs0.01 with purchase_roas unavailable -- the thin-volume activity this proposal was based on (24.11x on Rs207.33, 2 purchases) has now rolled entirely out of the last_30d window. There is no current meaningful-volume evidence this campaign still clears the 3.0x reactivate threshold; recommend human review of lifetime/historical numbers before approving, rather than relying on this stale premise.",
       "actionSummary": "Reactivates campaign 120256323097130159 (Sneakers_HOT_Pool_Tiers_12Oct) via ads_activate_entity. Its two ad sets (CONSIDER_PDP_90D_Engaged, HOT_0-30D) and their ads remain at their last-set budgets/targeting -- no budget change bundled in this proposal since spend history is thin (Rs1,014.98 total); review and set an appropriate budget before/after activating if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1696,7 +1696,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs100/day from Fudoshin_MOF_BOF_Carousel_16Nov (0.98x) to Caps_Only (8.16x)",
-      "reasoning": "Fudoshin_MOF_BOF_Carousel_16Nov remains PAUSED at 1.04x lifetime ROAS (Rs4,707.02 spend) -- source side already moot. NEW this pass: the destination, Caps_Only, is now ALSO PAUSED (8.37x last_30d ROAS, Rs23,648.13 spend) -- went ACTIVE->PAUSED since the 2026-12-01T02:52:00.000Z pass; see A-093 (reactivate-winner). Both legs of this reallocation are currently paused, so this proposal is fully moot until one or both campaigns are reactivated.",
+      "reasoning": "Fudoshin_MOF_BOF_Carousel_16Nov remains PAUSED at 1.04x last_30d ROAS (Rs4,707.02 spend) -- source side still moot (zero current spend to reallocate away from). UPDATE this pass: the destination, Caps_Only, has flipped back ACTIVE (8.22x last_30d ROAS, Rs24,096.63 spend) -- see A-093. Destination is live again, but the source campaign is paused with nothing to shift, so this proposal remains effectively moot until a human decides whether to reallocate from a different active source instead.",
       "actionSummary": "Reduces FUD_TierI_Cool_MOF_BOF_Men22-44 ad set daily budget from Rs200 to Rs100, and increases Caps_Only campaign daily budget from Rs900 to Rs1,000, via two ads_update_entity calls.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1756,7 +1756,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Fudoshin -- 7.05x last_30d ROAS on real spend/volume, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256520320990159 ('Fudoshin', distinct from the now-paused Fudoshin_MOF_BOF_Carousel_16Nov) remains PAUSED. Fresh last_30d pull this pass: purchase_roas 8.14x on Rs4,703.07 spend -- still well above the 3.0x reactivate_min_historic_roas threshold on real volume, essentially unchanged in direction from the prior pull (8.05x/Rs5,130.02; the rolling 30d window moved forward).",
+      "reasoning": "Campaign 120256520320990159 ('Fudoshin', distinct from the now-paused Fudoshin_MOF_BOF_Carousel_16Nov) remains PAUSED. Fresh last_30d pull this pass: purchase_roas 8.42x on Rs4,365.99 spend -- still well above the 3.0x reactivate_min_historic_roas threshold on real volume, direction unchanged as the rolling 30d window moved forward (previously 8.14x/Rs4,703.07).",
       "actionSummary": "Reactivates campaign 120256520320990159 (Fudoshin) via ads_activate_entity. No budget change bundled -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1776,7 +1776,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Prospecting_JP2_Placement_Split_12Oct -- 3.73x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct) remains PAUSED. Fresh last_30d pull this pass: purchase_roas 3.72x on Rs21,805.71 spend -- still above the 3.0x reactivate threshold on a large, meaningful spend base (numbers shifted slightly from the prior pull, 3.90x/Rs23,409.04, as the rolling last_30d window moved forward; direction unchanged).",
+      "reasoning": "Campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct) remains PAUSED. Fresh last_30d pull this pass: purchase_roas 3.40x on Rs20,796.87 spend -- still above the 3.0x reactivate threshold on a large, meaningful spend base (previously 3.73x/Rs21,805.71 as the rolling last_30d window moved forward; direction unchanged, margin above threshold narrowing).",
       "actionSummary": "Reactivates campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct) via ads_activate_entity. No budget change bundled in this proposal -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1843,7 +1843,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Prospecting_LAL1_Purchasers_14Oct -- 5.01x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct) is PAUSED. Fresh last_30d pull this pass: purchase_roas 5.44x on Rs5,758.27 spend -- above the 3.0x reactivate_min_historic_roas threshold on a meaningful spend base, essentially unchanged from the prior pull (5.20x/Rs6,026.49).",
+      "reasoning": "Campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct) is PAUSED. Fresh last_30d pull this pass: purchase_roas 5.68x on Rs5,513.62 spend -- above the 3.0x reactivate_min_historic_roas threshold on a meaningful spend base, essentially unchanged from the prior pull (5.44x/Rs5,758.27).",
       "actionSummary": "Reactivates campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct) via ads_activate_entity. No budget change bundled -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1906,7 +1906,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Retargeting_Overall -- 11.15x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall) is PAUSED. Fresh last_30d pull this pass: purchase_roas 11.15x on Rs6,578.70 spend -- well above the 3.0x reactivate_min_historic_roas threshold on a meaningful spend base. This campaign is already referenced as valuable context in A-002 (high-intent-retargeting), A-081 (device-targeting, itself now moot since this campaign is paused) and A-083 (budget-reallocation, which proposes shifting budget to this campaign but flags it's paused) -- while paused, the account currently has NO live coverage of the ATC/checkout-non-purchaser retargeting segment this campaign served. Reactivating it directly addresses that gap without waiting on A-002's from-scratch 4-step chain.",
+      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall) is PAUSED. Fresh last_30d pull this pass: purchase_roas 11.15x on Rs5,976.18 spend -- well above the 3.0x reactivate_min_historic_roas threshold on a meaningful spend base (previously 11.15x/Rs6,578.70 as the rolling window moved forward). Already referenced as valuable context in A-002 (high-intent-retargeting), A-081 (device-targeting, itself moot while this campaign is paused) and A-083 (budget-reallocation).",
       "actionSummary": "Reactivates campaign 120255851467340159 (Retargeting_Overall) via ads_activate_entity. Ad set and budget remain at their last-set values -- no budget change bundled in this proposal.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1924,7 +1924,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs100/day from KAGE_TOF_LAL_Purchase_01Nov (1.87x) to Caps_Only (8.37x)",
-      "reasoning": "KAGE_TOF_LAL_Purchase_01Nov (120256662646110159) remains ACTIVE at 1.87x last_30d ROAS (Rs8,731.61 spend). UPDATE this pass: the proposed destination, Caps_Only (120256301268690159, 8.37x last_30d ROAS, Rs23,648.13 spend), has gone ACTIVE->PAUSED since the 2026-12-01T02:52:00.000Z pass that created this proposal -- see A-093 (reactivate-winner). This reallocation would now have no effect until Caps_Only is reactivated.",
+      "reasoning": "KAGE_TOF_LAL_Purchase_01Nov (120256662646110159) remains ACTIVE at 1.82x last_30d ROAS (Rs8,950.79 spend). UPDATE this pass: the proposed destination, Caps_Only (120256301268690159), is ACTIVE again this pass (8.22x last_30d ROAS, Rs24,096.63 spend) -- both legs of this reallocation are now live, so the proposal is actionable again pending human approval.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs285, and increases Caps_Only campaign daily budget from Rs810 to Rs910, via two ads_update_entity calls.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -38685,6 +38685,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-01T18:54:00.000Z"
+    },
+    {
+      "id": "AL-4066",
+      "module": "competitor-spike",
+      "title": "Lotto Sport India active-ad count swings +32.0% this pass (Gully Labs unchanged)",
+      "detail": "ads_library_search (page_id-filtered, countries=IN, ad_active_status=ACTIVE): Lotto Sport India (426015150606378) 100 -> 132 (+32.0%) vs the 2026-12-01T18:54:00.000Z scrape, crossing the 20% threshold; Gully Labs (107479854297817) unchanged at 54 (0%). Per AL-4061/AL-4064, this methodology swings almost every pass and is sampling noise rather than real competitor activity -- informational only, no action recommended.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-01T20:58:00.000Z"
     }
   ],
   "log": [
@@ -62112,6 +62121,13 @@
       "result": "success",
       "tier": "auto",
       "executedAt": "2026-12-01T18:54:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first): hard-spend-circuit-breaker pre-check -- ads_get_ad_entities (level=ad_account, date_preset=today): today's account spend Rs411.02 against the Rs7,000 ceiling (5.9%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~52 days, pending human review of A-063); routine never auto-resumes. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-8.8 across tracked web/CRM events, all at/above settings.pixel_quality_min_match_rate (0.6, i.e. composite >= 6.0/10) -- ROAS-based modules not suppressed. Anomaly signal: same by-design active_delivery_narrow_audience symptom on WARM_T4_XSell_Purchasers180D/RT2_ATC_IC_30D/RT1_PDP_Viewers_30D -- not re-alerted (anti-bloat rule, nothing new). purchaser-exclusion: fresh direct targeting fetch on all 10 currently-active ad sets across the 5 active campaigns (Fudoshin_BF25_30Nov, RT_Clean_PDP_ATC-IC_30Nov, KAGE_TOF_LAL_Purchase_01Nov, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only) -- all exclude Purchasers 180D (120255823280550159) directly except WARM_T4_XSell_Purchasers180D, correctly exempt per settings.purchaser_exclusion_exempt_adset_ids. Compliant account-wide, no action needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29) confirmed via ads_get_custom_audience -- ~2.75 days old, well under the 14-day threshold; source audience unchanged -- not due. hook-angle-tagging: checked all 32 distinct creative_ids across the 37 active ads on the 10 active ad sets against queue.json.creativeTags -- found 1 new creative_id with no prior entry, 2642099359950819 (ad F_Warm_YINYANG_NewImages_2499_20Oct, adset BOF2_FeedStories) -- tagged from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached to this run, per EXECUTION POLICY E). creativeTags now has 579 entries (was 578). learning-phase-stuck: learning_stage_info null for all 10 active ad sets -- none flagged. spend-pacing: monthly_spend_goal_inr is null, module skipped per spec. weekly-digest/monthly-digest: already written this week/month -- not due. competitor-rescrape: ads_library_search (page_id-filtered, countries=IN, ad_active_status=ACTIVE): Gully Labs 54 -> 54 (0%), no alert; Lotto Sport India 100 -> 132 (+32.0%) -- crosses the 20% threshold, new alert AL-4066 (consistent with AL-4061's sampling-noise finding). settings.competitor_last_scrape updated. catalog-dpa-launch: not re-checked this pass; carrying forward the last confirmed state (24 must-fix PRODUCT_OUT_OF_STOCK items, zero DPA/catalog campaigns running) rather than guessing. campaign-consolidation-watch: same 5 active campaigns as last pass, same known RT1_PDP_Viewers_30D/WARM_T2_CONSIDER_PDP_90D overlap (AL-4052) -- not re-alerted. self-audit-check: campaign composition unchanged from the 18:54 pass (same 5 active campaigns) -- no new drift worth flagging. threshold-alerts: no established per-campaign historical-norm baseline in settings.metric_baselines for any current active-campaign name -- no alert. pause-kill: the 2 campaigns flagged in AL-4063 (this same pass window) unchanged -- not re-alerted. age-gender-auto-shift: AL-4065 (this same pass window) unchanged -- not re-alerted. Approval-tier: refreshed fresh last_30d ROAS/spend on all PAUSED campaigns referenced by pending reactivate-winner proposals -- A-78's premise (Sneakers_HOT_Pool_Tiers_12Oct) has gone stale as its last_30d spend rolled down to Rs0.01 (reasoning updated to flag this); A-84/A-85/A-88/A-91 reconfirmed above threshold with refreshed numbers (reasoning updated). A-082 and A-092 (budget-reallocation) updated: Caps_Only is ACTIVE again this pass (8.22x/Rs24,096.63) -- A-092's reallocation is actionable again (both legs active); A-082's source (Fudoshin_MOF_BOF_Carousel_16Nov) remains paused with no spend, still effectively moot. A-090/A-093/A-002/A-083/A-081/A-086/A-087/A-089 left unchanged -- numbers within rounding of their last reconfirmed state or needing breakdowns not pulled this pass, per the no-fabrication rule. No proposal executed this pass; all 16 pending proposals remain pending for human approval, per EXECUTION POLICY C/D. No new auto mutations this pass (purchaser-exclusion and lookalike-refresh both found full compliance, nothing to mutate; circuit breaker not breached); 1 new alert (AL-4066), 1 new creativeTags entry, 7 proposal reasoning refreshes written this pass.",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-01T20:58:00.000Z"
     }
   ],
   "creativeTags": {
@@ -68528,6 +68544,17 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-01T12:51:00.000Z"
+    },
+    "2642099359950819": {
+      "adName": "F_Warm_YINYANG_NewImages_2499_20Oct",
+      "campaign": "Sneakers_BOF_v2_Placement_Split_12Oct / BOF2_FeedStories",
+      "format": "Single image/video (object_type not fetched this pass)",
+      "angle": "Black Friday sitewide discount (promo-led, 25% off)",
+      "hook": "\"Meet In-Yo, the new KAI sneaker. Black Friday at KAI: 25% off sitewide.\" (primary text) / \"Black Friday: 25% Off Sitewide\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image/video content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-01T20:58:00.000Z"
     }
   }
 }
