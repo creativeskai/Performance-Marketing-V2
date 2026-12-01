@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T22:47:00.000Z",
+  "generatedAt": "2026-12-01T00:52:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -31,10 +31,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 90,
-      "lotto_sport_india_active_ads": 216,
-      "scraped_at": "2026-11-30T22:47:00.000Z",
-      "note": "2026-11-30T22:47:00.000Z pass (page_id-filtered): Gully Labs 57 -> 90 (+57.9%); Lotto Sport India 124 -> 216 (+74.2%) vs the 2026-11-30T19:05:00.000Z scrape -- both crossed the 20% threshold. Consistent with the established volatility pattern across recent passes (likely sampling noise in ads_library_search's active-ad count for these pages, not confirmed real competitor activity)."
+      "gully_labs_active_ads": 57,
+      "lotto_sport_india_active_ads": 124,
+      "scraped_at": "2026-12-01T00:52:00.000Z",
+      "note": "2026-12-01T00:52:00.000Z pass (page_id-filtered): Gully Labs 90 -> 57 (-36.7%); Lotto Sport India 216 -> 124 (-42.6%) vs the 2026-11-30T22:47:00.000Z scrape -- both crossed the 20% threshold. Consistent with the established volatility pattern across recent passes (likely sampling noise in ads_library_search's active-ad count for these pages, not confirmed real competitor activity)."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1882,6 +1882,42 @@
       "status": "pending",
       "createdAt": "2026-11-30T02:55:00.000Z",
       "lastReconfirmedAt": "2026-11-30T19:05:00.000Z"
+    },
+    {
+      "id": "A-090",
+      "module": "reactivate-winner",
+      "tier": "approval",
+      "title": "Reactivate Black Friday -- 4.69x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
+      "reasoning": "Campaign 120257112383430159 ('Black Friday') is PAUSED (went ACTIVE->PAUSED between the 2026-11-28 and 2026-11-30 passes, cf. AL-4039/AL-4051). Fresh last_30d pull this pass: purchase_roas 4.69x on Rs2,019.85 spend -- above the 3.0x reactivate_min_historic_roas threshold on a real (if modest) spend base. Caveat: this was a time-boxed Black Friday promotional campaign; Black Friday has passed, so reactivating it may not fit the current promotional calendar even though its historic ROAS clears the bar -- a human should confirm whether the offer/creative is still valid before approving, or treat this as a signal to replicate the offer structure in a new campaign rather than literally reactivating this one.",
+      "actionSummary": "Reactivates campaign 120257112383430159 (Black Friday) via ads_activate_entity. Ad sets and budgets remain at their last-set values -- no budget change bundled in this proposal; review whether the Black Friday offer/creative is still current before activating.",
+      "metaAction": {
+        "tool": "ads_activate_entity",
+        "params": {
+          "ad_account_id": "704523148804803",
+          "entity_id": "120257112383430159",
+          "entity_type": "campaign"
+        }
+      },
+      "status": "pending",
+      "createdAt": "2026-12-01T00:52:00.000Z"
+    },
+    {
+      "id": "A-091",
+      "module": "reactivate-winner",
+      "tier": "approval",
+      "title": "Reactivate Retargeting_Overall -- 11.15x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
+      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall) is PAUSED. Fresh last_30d pull this pass: purchase_roas 11.15x on Rs6,578.70 spend -- well above the 3.0x reactivate_min_historic_roas threshold on a meaningful spend base. This campaign is already referenced as valuable context in A-002 (high-intent-retargeting), A-081 (device-targeting, itself now moot since this campaign is paused) and A-083 (budget-reallocation, which proposes shifting budget to this campaign but flags it's paused) -- while paused, the account currently has NO live coverage of the ATC/checkout-non-purchaser retargeting segment this campaign served. Reactivating it directly addresses that gap without waiting on A-002's from-scratch 4-step chain.",
+      "actionSummary": "Reactivates campaign 120255851467340159 (Retargeting_Overall) via ads_activate_entity. Ad set and budget remain at their last-set values -- no budget change bundled in this proposal.",
+      "metaAction": {
+        "tool": "ads_activate_entity",
+        "params": {
+          "ad_account_id": "704523148804803",
+          "entity_id": "120255851467340159",
+          "entity_type": "campaign"
+        }
+      },
+      "status": "pending",
+      "createdAt": "2026-12-01T00:52:00.000Z"
     }
   ],
   "alerts": [
@@ -38346,7 +38382,7 @@
       "id": "AL-4037",
       "module": "age-gender-auto-shift",
       "title": "Sneakers_BOF_v2_Placement_Split_12Oct: 45-54 male cell underperforms at meaningful spend",
-      "detail": "last_30d age/gender breakdown on campaign 120256322972180159: the 45-54 male cell shows purchase_roas 1.117x on Rs2,324.96 spend (2 purchases), well below every other age/gender cell on this campaign (18-24 male 6.107x/Rs18,663.97; 25-34 male 7.270x/Rs36,595.81; 35-44 male 4.008x/Rs10,509.30). This is a campaign-level breakdown; the campaign has 5 active ad sets (WARM_T1-T4 engagement tiers + BOF2_FeedStories) and the breakdown doesn't attribute the spend to one of them, so this is informational only -- not written as a proposal since a targeting edit needs a specific ad set, not a campaign. A human reviewing the dashboard can narrow this down by ad set before deciding whether to exclude 45-54 males. Reconfirmed 2026-11-28T22:50:00.000Z (numbers drifted slightly from the 2026-11-26 pull, same underlying pattern).",
+      "detail": "last_30d age/gender breakdown on campaign 120256322972180159: the 45-54 male cell shows purchase_roas 1.117x on Rs2,324.96 spend (2 purchases), well below every other age/gender cell on this campaign (18-24 male 6.107x/Rs18,663.97; 25-34 male 7.270x/Rs36,595.81; 35-44 male 4.008x/Rs10,509.30). This is a campaign-level breakdown; the campaign has 5 active ad sets (WARM_T1-T4 engagement tiers + BOF2_FeedStories) and the breakdown doesn't attribute the spend to one of them, so this is informational only -- not written as a proposal since a targeting edit needs a specific ad set, not a campaign. A human reviewing the dashboard can narrow this down by ad set before deciding whether to exclude 45-54 males. Reconfirmed 2026-11-28T22:50:00.000Z (numbers drifted slightly from the 2026-11-26 pull, same underlying pattern). Reconfirmed 2026-12-01T00:52:00.000Z pass: the 45-54 male cell on this campaign now shows Rs2,403.35 spend with 0 attributed purchases (purchase_roas unavailable) over last_30d -- same underlying pattern, now with zero rather than 2 purchases; still campaign-level only (5 active ad sets: WARM_T1-T4 + BOF2_FeedStories, all using Advantage+ Audience with no manual age segmentation), so still informational pending ad-set-level attribution before a targeting edit could be scoped. Two prior proposals narrowing specific underperforming age cells (A-067, A-079) were rejected by the user, so no new proposal written this pass either.",
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-11-26T06:51:22.000Z"
@@ -38521,6 +38557,24 @@
       "severity": "medium",
       "dismissed": false,
       "createdAt": "2026-11-30T22:47:00.000Z"
+    },
+    {
+      "id": "AL-4057",
+      "module": "competitor-spike",
+      "title": "Both tracked competitors drop >=20% active-ad count this pass",
+      "detail": "ads_library_search (page_id-filtered, ad_active_status=ACTIVE, countries=IN): Gully Labs (107479854297817) 90 -> 57 active ads (-36.7%); Lotto Sport India (426015150606378) 216 -> 124 active ads (-42.6%) vs the 2026-11-30T22:47:00.000Z scrape. Both cross the 20% move threshold. Consistent with the established sampling-noise volatility pattern noted across recent passes (cf. AL-4039/AL-4056) -- not confirmed as real competitor activity.",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-12-01T00:52:00.000Z"
+    },
+    {
+      "id": "AL-4058",
+      "module": "monthly-digest",
+      "title": "Monthly digest -- November 2026",
+      "detail": "First run of December 2026. November 2026 account totals (date_preset=last_month): spend Rs167,042.57, blended website_purchase_roas 5.35x. Circuit breaker tripped once during the month (2026-10-10, carried over from October, still unresolved pending A-063). Account composition rotated heavily through the month (Black Friday push late Nov, Sneakers_BOF_v2_Placement_Split_12Oct and Caps_Only the most consistent active performers at 5-8x ROAS). Pixel quality gate held throughout (composite EMQ 6.1-9.0 range, at/above the 0.6 threshold). 12 proposals pending human review as of this pass.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-01T00:52:00.000Z"
     }
   ],
   "log": [
