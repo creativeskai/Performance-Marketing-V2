@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:52:00.000Z",
+  "generatedAt": "2026-12-01T02:52:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -31,10 +31,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 57,
-      "lotto_sport_india_active_ads": 124,
-      "scraped_at": "2026-12-01T00:52:00.000Z",
-      "note": "2026-12-01T00:52:00.000Z pass (page_id-filtered): Gully Labs 90 -> 57 (-36.7%); Lotto Sport India 216 -> 124 (-42.6%) vs the 2026-11-30T22:47:00.000Z scrape -- both crossed the 20% threshold. Consistent with the established volatility pattern across recent passes (likely sampling noise in ads_library_search's active-ad count for these pages, not confirmed real competitor activity)."
+      "gully_labs_active_ads": 81,
+      "lotto_sport_india_active_ads": 196,
+      "scraped_at": "2026-12-01T02:52:00.000Z",
+      "note": "2026-12-01T02:52:00.000Z pass (page_id-filtered): Gully Labs 57 -> 81 (+42.1%); Lotto Sport India 124 -> 196 (+58.1%) vs the 2026-12-01T00:52:00.000Z scrape -- both crossed the 20% threshold. Consistent with the established volatility pattern across recent passes (likely sampling noise in ads_library_search's active-ad count for these pages, not confirmed real competitor activity)."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1918,6 +1918,34 @@
       },
       "status": "pending",
       "createdAt": "2026-12-01T00:52:00.000Z"
+    },
+    {
+      "id": "A-092",
+      "module": "budget-reallocation",
+      "tier": "approval",
+      "title": "Shift Rs100/day from KAGE_TOF_LAL_Purchase_01Nov (1.87x) to Caps_Only (8.37x)",
+      "reasoning": "KAGE_TOF_LAL_Purchase_01Nov (120256662646110159) is ACTIVE at 1.87x last_30d ROAS (Rs8,731.61 spend, 7 purchases, Rs385/day). Caps_Only (120256301268690159) is ACTIVE at 8.37x last_30d ROAS (Rs23,648.13 spend, 209 purchases, Rs810/day) -- a ~4.5x gap, well above settings.budget_reallocation_min_roas_gap (1.5x+). Unlike A-083 (same source campaign, proposed destination Retargeting_Overall, which is currently PAUSED and moot), this destination is live and actively spending now, so the shift would take effect immediately if approved.",
+      "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs285, and increases Caps_Only campaign daily budget from Rs810 to Rs910, via two ads_update_entity calls.",
+      "metaAction": {
+        "tool": "ads_update_entity",
+        "params": {
+          "ad_account_id": "704523148804803",
+          "entity_id": "120256662646110159",
+          "entity_type": "campaign",
+          "fields": "{\"daily_budget\":28500}"
+        },
+        "followUp": {
+          "tool": "ads_update_entity",
+          "params": {
+            "ad_account_id": "704523148804803",
+            "entity_id": "120256301268690159",
+            "entity_type": "campaign",
+            "fields": "{\"daily_budget\":91000}"
+          }
+        }
+      },
+      "status": "pending",
+      "createdAt": "2026-12-01T02:52:00.000Z"
     }
   ],
   "alerts": [
@@ -38575,6 +38603,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-01T00:52:00.000Z"
+    },
+    {
+      "id": "AL-4059",
+      "module": "competitor-spike",
+      "title": "Both tracked competitors spike >=20% active-ad count this pass (Gully Labs +42.1%, Lotto Sport India +58.1%)",
+      "detail": "ads_library_search (page_id-filtered, ad_active_status=ACTIVE): Gully Labs (107479854297817) 57 -> 81 (+42.1%); Lotto Sport India (426015150606378) 124 -> 196 (+58.1%) vs the 2026-12-01T00:52:00.000Z scrape -- both crossed the 20% threshold, consistent with the established sampling-noise volatility pattern seen across recent passes (not confirmed real competitor activity).",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-12-01T02:52:00.000Z"
     }
   ],
   "log": [
