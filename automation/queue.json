@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T06:55:00.000Z",
+  "generatedAt": "2026-12-01T08:52:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -31,10 +31,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 81,
-      "lotto_sport_india_active_ads": 194,
-      "scraped_at": "2026-12-01T06:55:00.000Z",
-      "note": "2026-12-01T06:55:00.000Z pass (page_id-filtered): Gully Labs 81 -> 81 (0%); Lotto Sport India 196 -> 194 (-1.0%) vs the 2026-12-01T02:52:00.000Z scrape -- both well below the 20% threshold, confirming the volatility seen in recent passes is sampling noise, not real competitor activity."
+      "gully_labs_active_ads": 82,
+      "lotto_sport_india_active_ads": 175,
+      "scraped_at": "2026-12-01T08:52:00.000Z",
+      "note": "2026-12-01T08:52:00.000Z pass (page_id-filtered): Gully Labs 81 -> 82 (+1.2%); Lotto Sport India 194 -> 175 (-9.8%) vs the 2026-12-01T06:55:00.000Z scrape -- both well below the 20% threshold. See AL-4061: this pass's stable reading confirms the real-world counts move far less than the alert history implies; the volatility is in the scrape sampling, not real competitor activity."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -38640,6 +38640,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-01T06:55:00.000Z"
+    },
+    {
+      "id": "AL-4061",
+      "module": "self-audit-check",
+      "title": "competitor-spike fires almost every pass -- methodology looks unreliable, not actionable",
+      "detail": "competitor-rescrape (module 7) fired a new competitor-spike alert in roughly 15 of the last 20 passes since 2026-11-28 (AL-4041 through AL-4059), with Gully Labs and Lotto Sport India active-ad counts swinging both up and down by 20-95% within a 2-4 hour window. Nearly every one of those passes' own reasoning independently concluded the swing was \"consistent with established sampling-noise volatility pattern, not real competitor activity\" -- yet the alert still gets written every time the raw swing crosses 20%, which is effectively every pass. This is the same alert-bloat pattern the 2026-11-26 anti-bloat correction targeted, just shifted from log entries onto this one alert module instead. This pass's own rescrape (Gully Labs 81 -> 82, +1.2%; Lotto Sport India 194 -> 175, -9.8%) stayed well under the 20% threshold, which confirms the real-world counts are far more stable than 4,000+ alerts' worth of history suggests -- the volatility lives in the ads_library_search sampling/pagination, not in the competitors' actual ad counts. Recommend a human revisit this module's methodology before it fires again: require the swing to hold across 2+ consecutive passes, raise the threshold materially, or average several pulls instead of comparing two single raw counts. Continuing to alert on every raw swing gives no one actionable signal and is the main reason automation/queue.json has regrown to 6MB+ / 4,000+ alerts despite the prior anti-bloat fix.",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-12-01T08:52:00.000Z"
     }
   ],
   "log": [
