@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T16:49:30.000Z",
+  "generatedAt": "2026-12-02T18:50:28.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -62265,6 +62265,34 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-02T16:49:30.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first): hard-spend-circuit-breaker pre-check -- ads_get_ad_entities (level=ad_account, date_preset=today): today account spend Rs52.08 against the Rs7,000 ceiling (0.7%) -- no breach this pass (IST day just rolled over). circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~53 days, pending human review of A-063); routine never auto-resumes. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-8.8 across tracked web/CRM events, all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. 4 campaigns ACTIVE, same composition as the prior pass (Fudoshin_BF25_30Nov, RT_Clean_PDP_ATC-IC_30Nov, KAGE_TOF_LAL_Purchase_01Nov 1.84x/30d, Sneakers_BOF_v2_Placement_Split_12Oct 5.98x/30d). purchaser-exclusion: fresh direct targeting fetch on all 9 currently-active ad sets across these 4 campaigns -- all exclude Purchasers 180D (120255823280550159) directly except WARM_T4_XSell_Purchasers180D, correctly exempt per settings.purchaser_exclusion_exempt_adset_ids (deliberate cross-sell inclusion). Compliant account-wide, no action needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29) confirmed via ads_get_custom_audience -- ~3.6 days old, well under the 14-day lookalike_refresh_days threshold; source audience Purchasers 180D unchanged at ~20 members -- no refresh due on either ground. hook-angle-tagging: all 31 distinct creative IDs behind the 35 currently-active ads already have creativeTags entries -- nothing new to tag this pass. No ad set in a learning stage (learning_stage_info null on all 9 active ad sets). Anomaly signal: same 5 ad sets flagged as active_delivery_narrow_audience (WARM_T1_HOT_ATC_IC_30D, WARM_T2_CONSIDER_PDP_90D, WARM_T4_XSell_Purchasers180D, RT2_ATC_IC_30D, RT1_PDP_Viewers_30D) -- expected for narrow high-intent retargeting audiences by design, not a new finding. campaign-consolidation-watch: AL-4052s audience overlap (RT1_PDP_Viewers_30D and WARM_T2_CONSIDER_PDP_90D both targeting PDP_Viewers_30D) still present, already flagged, nothing new. 16 pending approval-tier proposals (A-002, A-063, A-78, A-081 through A-093) reviewed against fresh last_30d pulls where fetched this pass -- ROAS/spend figures for the reactivate-winner and budget-reallocation proposals are within a few tenths of a point of the numbers already recorded in their reasoning from the prior pass (16:49:30Z, ~minutes ago) -- no material drift, so per the anti-bloat de-duplication rule nothing was rewritten. No new proposal or alert triggers found this pass.",
+      "result": "success",
+      "previousState": {
+        "circuitBreaker.tripped": true,
+        "activeCampaignCount": 4
+      },
+      "detail": {
+        "today_spend_inr": 52.08,
+        "hard_spend_ceiling_inr": 7000,
+        "pixel_emq_range": [
+          6.1,
+          8.8
+        ],
+        "active_campaigns": [
+          "Fudoshin_BF25_30Nov",
+          "RT_Clean_PDP_ATC-IC_30Nov",
+          "KAGE_TOF_LAL_Purchase_01Nov",
+          "Sneakers_BOF_v2_Placement_Split_12Oct"
+        ],
+        "lookalike_baseline": "LAL5_Purchasers180D_29Nov",
+        "lookalike_age_days": 3.6,
+        "source_audience_size": 20
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-02T18:50:28.000Z"
     }
   ],
   "creativeTags": {
