@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:53:16.000Z",
+  "generatedAt": "2026-12-03T13:00:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after \u20b9500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is \u20b91,500, not \u20b9500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -31,10 +31,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 54,
-      "lotto_sport_india_active_ads": 144,
-      "scraped_at": "2026-12-03T08:53:16.000Z",
-      "note": "2026-12-03T08:53:16.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 54 -> 54 (0%), no alert; Lotto Sport India 140 -> 144 (+2.9%), no alert -- both well under the 20% threshold."
+      "gully_labs_active_ads": 53,
+      "lotto_sport_india_active_ads": 149,
+      "scraped_at": "2026-12-03T13:00:00.000Z",
+      "note": "2026-12-03T13:00:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 54 -> 53 (-1.9%), no alert; Lotto Sport India 144 -> 149 (+3.5%), no alert -- both well under the 20% threshold."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -62375,6 +62375,80 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-03T08:53:16.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Tagged creative 1190050680034803 ('Amazon_Carousel_Sneakers_BF_3Dec' ad, new campaign KAI_Amazon_Carousel_BF_Sneakers_3Dec launched today) with angle/hook derived from its real primary text/headline -- no Meta API mutation, wrote to queue.json.creativeTags only.",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry_existed": false
+      },
+      "detail": {
+        "creative_id": "1190050680034803",
+        "body": "Black Friday Sale is Live. KAI Lifestyle now on Amazon. Range starts at \u20b92,199 plus extra Amazon offers.",
+        "title": "KAI",
+        "vision_pass_skipped": true
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-03T13:00:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Tagged creative 2143059763014767 ('LAL1_KAGE_2499_PAC_Static_03Dec' ad, new campaign LAL_Customers_BOF_Expansion_03Dec launched today) with angle/hook derived from its real asset_feed_spec body/title variants -- no Meta API mutation, wrote to queue.json.creativeTags only.",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry_existed": false
+      },
+      "detail": {
+        "creative_id": "2143059763014767",
+        "body_variant_1": "\u5f71 KAGE \u2014 shadow, refined.\nThe cleanest black sneaker \u2014 now \u20b92,499 on prepaid orders (was \u20b93,299) + FREE SHIPPING.\nSave \u20b9800.",
+        "title_variant_1": "KAGE at \u20b92,499 \u2014 Prepaid",
+        "vision_pass_skipped": true
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-03T13:00:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first): hard-spend-circuit-breaker pre-check -- ads_get_ad_entities (level=ad_account, date_preset=today): today's account spend Rs2,289.73 against the Rs7,000 ceiling (32.7%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~54 days, pending human review of A-063); routine never auto-resumes. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-8.9 across tracked web events (PageView/ViewContent/AddToCart/Search/SubscribedButtonClick at 6.1, InitiateCheckout 6.9, prepaid_purchase 8.2, cod_purchase 8.5, Purchase 8.3, AddPaymentInfo 8.9), all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. 6 campaigns ACTIVE now (up from 4 last pass): 2 brand-new launches today (LAL_Customers_BOF_Expansion_03Dec 120257209317990159, zero spend so far; KAI_Amazon_Carousel_BF_Sneakers_3Dec 120257206866550159, OUTCOME_TRAFFIC, zero spend so far, links out to KAI's Amazon storefront rather than the Shopify site) alongside the 4 already-active from the prior pass (Fudoshin_BF25_30Nov, RT_Clean_PDP_ATC-IC_30Nov 3.81x/30d, KAGE_TOF_LAL_Purchase_01Nov 1.84x/30d, Sneakers_BOF_v2_Placement_Split_12Oct 5.98x/30d); Caps_Only still PAUSED (no new flip; AL-4067 stands). purchaser-exclusion: fresh direct targeting fetch on all active ad sets across all 6 campaigns, including the 2 brand-new ones -- all exclude Purchasers 180D (120255823280550159) directly except WARM_T4_XSell_Purchasers180D, correctly exempt per settings.purchaser_exclusion_exempt_adset_ids (deliberate cross-sell inclusion). Compliant account-wide, no action needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29T10:49:22Z) confirmed via ads_get_custom_audience -- ~4.1 days old, well under the 14-day lookalike_refresh_days threshold; source audience 'Purchasers 180D' confirmed unchanged at 20 members -- not due on either age or growth grounds. hook-angle-tagging: checked all distinct creative_ids across the active ads against queue.json.creativeTags -- 2 new creatives from today's 2 new campaigns had no entry yet (1190050680034803 'Amazon_Carousel_Sneakers_BF_3Dec', 2143059763014767 'LAL1_KAGE_2499_PAC_Static_03Dec'); both tagged this pass from their real primary text/headline (vision/Higgsfield pass skipped -- connection not attached to this run, per EXECUTION POLICY E); all other active creatives already had entries, nothing further to tag. anomaly: active_delivery_narrow_audience fired on 3 ad sets this pass (WARM_T2_CONSIDER_PDP_90D, WARM_T4_XSell_Purchasers180D, RT2_ATC_IC_30D) -- a narrower subset of the same by-design narrow-retargeting-audience symptom already covered by AL-4054, not re-alerted (anti-bloat rule). competitor-rescrape: Gully Labs 54 -> 53 (-1.9%), Lotto Sport India 144 -> 149 (+3.5%) vs the prior scrape -- both well under the 20% threshold, no alert this pass. settings.competitor_last_scrape updated. campaign-consolidation-watch: the known RT1_PDP_Viewers_30D / WARM_T2_CONSIDER_PDP_90D audience overlap (AL-4052) is applicable again this pass -- already covered by the standing alert, not re-raised. pause-kill: disabled since 2026-10-05 (alert-only); no active sales campaign newly crosses the former 1.0x/Rs500 reference point beyond what AL-4063/AL-4065 already cover -- not re-alerted. age-gender-auto-shift: no new cell beyond AL-4065 (<3 days old). self-audit-check: no new drift found this pass beyond what AL-4067 already covers (Caps_Only still PAUSED, consistent with the documented oscillation pattern); no new alert written (anti-bloat rule). Reviewed the 16 pending approval-tier proposals (A-002, A-063, A-78, A-081 through A-093) against fresh last_30d/today pulls -- ROAS/spend figures remain within a few tenths of a point of what's already recorded in their reasoning (e.g. Fudoshin 8.12x this pass vs 8.42x recorded 2026-11-30; Caps_Only 8.18x vs 8.22x; Retargeting_Overall 11.55x vs 11.15x; Black Friday 4.69x matches exactly), all moot-or-stale flags (A-78 stale since 2026-11-13; A-082/A-083/A-092 moot with Caps_Only/Retargeting_Overall paused) unchanged -- no material drift, nothing rewritten per the de-duplication rule. No new proposal triggers found this pass; 2 hook-angle-tagging creativeTags entries added (auto tier, logged above); no Meta-mutating auto-tier action required (purchaser-exclusion compliant, lookalike not due, circuit breaker not breached).",
+      "result": "success",
+      "previousState": {
+        "circuitBreaker.tripped": true,
+        "activeCampaignCount": 4,
+        "competitor_last_scrape": {
+          "gully_labs_active_ads": 54,
+          "lotto_sport_india_active_ads": 144
+        }
+      },
+      "detail": {
+        "today_spend_inr": 2289.73,
+        "hard_spend_ceiling_inr": 7000,
+        "pixel_emq_range": [
+          6.1,
+          8.9
+        ],
+        "active_campaigns": [
+          "LAL_Customers_BOF_Expansion_03Dec",
+          "KAI_Amazon_Carousel_BF_Sneakers_3Dec",
+          "Fudoshin_BF25_30Nov",
+          "RT_Clean_PDP_ATC-IC_30Nov",
+          "KAGE_TOF_LAL_Purchase_01Nov",
+          "Sneakers_BOF_v2_Placement_Split_12Oct"
+        ],
+        "lookalike_baseline": "LAL5_Purchasers180D_29Nov",
+        "lookalike_age_days": 4.1,
+        "source_audience_size": 20,
+        "competitor_scrape": {
+          "gully_labs_active_ads": 53,
+          "lotto_sport_india_active_ads": 149
+        },
+        "new_creative_tags": [
+          "1190050680034803",
+          "2143059763014767"
+        ]
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-03T13:00:00.000Z"
     }
   ],
   "creativeTags": {
@@ -68802,6 +68876,28 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image/video content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-01T20:58:00.000Z"
+    },
+    "1190050680034803": {
+      "adName": "Amazon_Carousel_Sneakers_BF_3Dec",
+      "campaign": "KAI_Amazon_Carousel_BF_Sneakers_3Dec",
+      "format": "Single image (link ad to Amazon store)",
+      "angle": "Black Friday sale awareness, driving traffic to KAI's Amazon storefront rather than the Shopify site",
+      "hook": "\"Black Friday Sale is Live. KAI Lifestyle now on Amazon. Range starts at \u20b92,199 plus extra Amazon offers.\" (primary text) / \"KAI\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-03T13:00:00.000Z"
+    },
+    "2143059763014767": {
+      "adName": "LAL1_KAGE_2499_PAC_Static_03Dec",
+      "campaign": "LAL_Customers_BOF_Expansion_03Dec",
+      "format": "Static image, placement-customized (asset_feed_spec, Advantage+ placements: feed / story+reels / default)",
+      "angle": "Discount-led prepaid offer on KAGE, cross-sell to a lookalike-of-purchasers audience",
+      "hook": "\"\u5f71 KAGE \u2014 shadow, refined. The cleanest black sneaker \u2014 now \u20b92,499 on prepaid orders (was \u20b93,299) + FREE SHIPPING. Save \u20b9800.\" (primary text, placement_asset_1) / \"KAGE at \u20b92,499 \u2014 Prepaid\" (headline, placement_asset_1) -- 4 body variants and 4 title variants supplied across placements, all on the same prepaid-discount angle",
+      "taggedFrom": "asset_feed_spec bodies/titles (primary text + headline variants), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-03T13:00:00.000Z"
     }
   }
 }
