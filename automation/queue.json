@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T13:05:00.000Z",
+  "generatedAt": "2026-12-09T15:10:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -1970,6 +1970,24 @@
       "status": "pending",
       "createdAt": "2026-12-01T06:55:00.000Z",
       "updatedAt": "2026-12-09T08:50:00.000Z"
+    },
+    {
+      "id": "A-094",
+      "module": "reactivate-winner",
+      "tier": "approval",
+      "title": "Reactivate RT_Clean_PDP_ATC-IC_30Nov -- 3.38x lifetime ROAS, above the 3.0x reactivate threshold",
+      "reasoning": "Campaign 120257151104820159 (RT_Clean_PDP_ATC-IC_30Nov) is PAUSED. Fresh pull this pass: lifetime (date_preset=maximum) amount_spent Rs3,306.73, purchase_roas 3.377258x -- matches its last_30d figures exactly (same numbers), so this is real, non-thin-volume delivery, not a short hot streak rolling out of a window. 3.38x clears settings.reactivate_min_historic_roas (>=3.0x). Checked for an existing proposal on this campaign first -- none found (not A-002/A-063/A-78/A-081..A-093); this is a new candidate surfaced by this pass's fresh campaign-level pull.",
+      "actionSummary": "Reactivates campaign 120257151104820159 (RT_Clean_PDP_ATC-IC_30Nov) via ads_activate_entity. No budget change bundled -- ad set(s) (incl. RT1_PDP_Viewers_30D) resume at their last-set budget/targeting; review and adjust budget separately if scaling beyond its prior Rs3,306.73 lifetime spend.",
+      "metaAction": {
+        "tool": "ads_activate_entity",
+        "params": {
+          "ad_account_id": "704523148804803",
+          "entity_id": "120257151104820159",
+          "entity_type": "campaign"
+        }
+      },
+      "status": "pending",
+      "createdAt": "2026-12-09T15:10:00.000Z"
     }
   ],
   "alerts": [
@@ -62710,6 +62728,17 @@
       "detail": null,
       "tier": "auto",
       "executedAt": "2026-12-09T13:05:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first) -- ~2h after the 2026-12-09T13:05:00.000Z pass. hard-spend-circuit-breaker pre-check: today's account spend Rs1,712.90 vs the Rs7,000 ceiling (24.5%) -- no breach, circuitBreaker.tripped remains true only from the pre-existing 2026-10-10 trip (A-063 still pending human review, never auto-resumed). pixel-health gate: dataset 833131719490535 composite EMQ scores 6.1-9.0 across all tracked events, at/above pixel_quality_min_match_rate=0.6 -- ROAS-based modules not suppressed. 3 campaigns ACTIVE (unchanged from the 13:05 pass): Season End Sales - Sweatshirts (Rs744.58/14d, 2.15x), Season End Sales - Sneakers (Rs829.50/14d, 14.03x), Sneakers_BOF_v2_Placement_Split_12Oct (Rs32,176.56/14d, 5.36x). purchaser-exclusion: all 11 active ad sets compliant -- 10 exclude Purchasers 180D (120255823280550159) directly, SW_Loyal_CustomerList+LAL1pct_DCO (120257273879020159) is on the exempt list by design (loyalty/cross-sell to past customers). lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov is ~10 days old (built 2026-11-29), under the 14-day threshold -- not due; source audience size unchanged (~20). hook-angle-tagging: all 20 active ads' creatives already have creativeTags entries -- nothing new to tag. anomaly: active_delivery_narrow_audience still firing on WARM_T2_CONSIDER_PDP_90D -- same recurring, already-documented deliberate engagement-tier-segmentation signal (see 2026-11-25/26 anomaly-root-cause alerts), not re-alerted per the anti-bloat rule. learning-phase-stuck: all 11 active ad sets show learning_stage_info=None (not stuck). weekly-digest (written 2026-12-09T08:50) and monthly-digest (written 2026-12-01) both current, not due. competitor-rescrape: last scraped this same day (2026-12-09T13:05) -- skipped re-scraping this pass. reactivate-winner: checked 2 paused campaigns with no existing proposal that showed last_30d ROAS >= 3.0x -- RT_Clean_PDP_ATC-IC_30Nov confirmed via lifetime pull (3.38x on real Rs3,306.73 spend, matches 30d exactly) and written as new proposal A-094; Prospecting_MATCHA_Purchase_27Oct's last_30d snapshot (3.13x) did NOT hold up against its lifetime ROAS (1.48x) -- a short recent hot streak, not sustained performance -- so no proposal written for it. Existing pending reactivate-winner proposal A-78 (Sneakers_HOT_Pool_Tiers_12Oct) reconfirmed: lifetime 4.92x on Rs1,014.99 matches its already-noted thin-volume reasoning, no update needed. Pending budget-reallocation/device-targeting/placement proposals A-081/A-082/A-083/A-086/A-087/A-092 remain targeted at now-PAUSED campaigns -- already flagged as stale in prior self-audit-check alerts (2026-11-28 onward), not re-alerted this pass (no change since last flag). No new alerts written this pass -- nothing new or changed beyond A-094.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "note": "No Meta API mutations executed this pass -- no auto-tier module triggered an action (circuit breaker not tripped, purchaser-exclusion already compliant, lookalike not due, hook-angle-tagging had nothing new). Only a new approval-tier proposal (A-094) was written."
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-09T15:10:00.000Z"
     }
   ],
   "creativeTags": {
