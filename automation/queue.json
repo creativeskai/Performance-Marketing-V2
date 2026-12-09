@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:46:38.000Z",
+  "generatedAt": "2026-12-09T06:50:33.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -13,7 +13,8 @@
       "120256091378350159": "BOF_3_CrossSell_Purchasers180D (campaign Sneakers_BOF_30Sep-5Oct) -- includes Purchasers 180D by design",
       "120255851467360159": "Retargeting_Overall (campaign Retargeting_Overall). CORRECTED 2026-11-15T00:21 IST pass: a live targeting fetch shows this ad set actually EXCLUDES Purchasers 180D, Prepaid_Purchasers and COD_purchasers (it retargets ATC/checkout/search/pageview non-buyers, not past purchasers) -- the prior note here describing it as including Purchasers 180D 'by design' was inaccurate. Kept in this exempt list regardless, since it is not a prospecting ad set and purchaser-exclusion already finds it compliant (exclusion present) either way; no automation action was ever taken incorrectly on this ad set. Documentation fix only, no targeting change made.",
       "120256662470710159": "CrossSell_Purchasers180D_FeedStoriesReels (campaign CrossSell_Purchasers_01Nov) -- added 2026-11-01. Verified via direct targeting fetch: custom_audiences INCLUDES 'Purchasers 180D' (120255823280550159) as a deliberate inclusion target (ad name 'XSell_KAGE_Cap_3198' cross-sells to past purchasers), analogous to BOF_3_CrossSell_Purchasers180D and Retargeting_Overall above. Not a prospecting campaign -- purchaser-exclusion must not add this audience to its exclusions (would break the intended targeting and force-pause the live ad set).",
-      "120256667272700159": "WARM_T4_XSell_Purchasers180D (campaign Sneakers_BOF_v2_Placement_Split_12Oct) -- added 2026-11-01 (this pass). Verified via direct targeting fetch: custom_audiences INCLUDES 'Purchasers 180D' (120255823280550159) as a deliberate inclusion target (name 'XSell' = cross-sell to past purchasers within the WARM T1-T4 engagement-tier split), analogous to BOF_3_CrossSell_Purchasers180D and CrossSell_Purchasers180D_FeedStoriesReels above. Not a prospecting ad set -- purchaser-exclusion must not add this audience to its exclusions."
+      "120256667272700159": "WARM_T4_XSell_Purchasers180D (campaign Sneakers_BOF_v2_Placement_Split_12Oct) -- added 2026-11-01 (this pass). Verified via direct targeting fetch: custom_audiences INCLUDES 'Purchasers 180D' (120255823280550159) as a deliberate inclusion target (name 'XSell' = cross-sell to past purchasers within the WARM T1-T4 engagement-tier split), analogous to BOF_3_CrossSell_Purchasers180D and CrossSell_Purchasers180D_FeedStoriesReels above. Not a prospecting ad set -- purchaser-exclusion must not add this audience to its exclusions.",
+      "120257273879020159": "SW_Loyal_CustomerList+LAL1pct_DCO (campaign Season End Sales - Sweatshirts, launched 2026-12-07) -- deliberately targets existing/value-based customers for loyalty/cross-sell: custom_audiences includes 'KAI_Customers_ValueBased_16Nov' (a genuine past-customer list, distinct from 'Purchasers 180D') and its 1% lookalike; excluded_custom_audiences is empty by design, analogous to BOF_3_CrossSell_Purchasers180D and WARM_T4_XSell_Purchasers180D above. purchaser-exclusion must not add Purchasers 180D to this ad set's exclusions -- it is not a prospecting ad set, and doing so would risk force-pausing a brand-new live ad set for no real compliance gain."
     },
     "max_auto_actions_per_entity_per_day": 1,
     "lookalike_refresh_days": 14,
@@ -31,10 +32,10 @@
       }
     },
     "competitor_last_scrape": {
-      "gully_labs_active_ads": 55,
-      "lotto_sport_india_active_ads": 195,
-      "scraped_at": "2026-12-05T16:46:38.000Z",
-      "note": "2026-12-05T16:46:38.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 55 -> 55 (0%), no alert; Lotto Sport India 189 -> 195 (+3.2%), well under the 20% threshold -- no alert this pass (AL-4070 from the prior pass stands, not re-raised)."
+      "gully_labs_active_ads": 44,
+      "lotto_sport_india_active_ads": 136,
+      "scraped_at": "2026-12-09T06:50:33.000Z",
+      "note": "2026-12-09T06:50:33.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 55 -> 44 (-20.0%, at threshold, see AL-4073); Lotto Sport India 195 -> 136 (-30.3%, over threshold, see AL-4073)."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1756,7 +1757,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Fudoshin -- 7.05x last_30d ROAS on real spend/volume, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256520320990159 ('Fudoshin', distinct from the now-paused Fudoshin_MOF_BOF_Carousel_16Nov) remains PAUSED. Fresh last_30d pull this pass: purchase_roas 8.33x on Rs3,368.46 spend -- still well above the 3.0x reactivate_min_historic_roas threshold on real volume, direction unchanged as the rolling 30d window moved forward (previously 8.42x/Rs4,365.99).",
+      "reasoning": "Campaign 120256520320990159 ('Fudoshin', distinct from the now-paused Fudoshin_MOF_BOF_Carousel_16Nov) remains PAUSED. Fresh last_30d pull this pass: purchase_roas 3.20x on Rs2,290.33 spend -- down sharply from the prior pull (8.33x/Rs3,368.46 on 2026-11-30) as the rolling 30-day window rolled off its stronger days. Still technically above the 3.0x reactivate_min_historic_roas threshold, but the margin has narrowed to almost nothing -- flagging for human attention; another pass or two of this trend would put it under threshold and this proposal should be reconsidered rather than approved as-is.",
       "actionSummary": "Reactivates campaign 120256520320990159 (Fudoshin) via ads_activate_entity. No budget change bundled -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1768,7 +1769,7 @@
       },
       "status": "pending",
       "createdAt": "2026-11-23T16:54:05.000Z",
-      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z",
+      "lastReconfirmedAt": "2026-12-09T06:50:33.000Z",
       "updatedAt": "2026-11-24T02:53:00.000Z"
     },
     {
@@ -1843,7 +1844,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Prospecting_LAL1_Purchasers_14Oct -- 5.01x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct) is PAUSED. Fresh last_30d pull this pass: purchase_roas 3.47x on Rs4,508.96 spend -- down materially from the prior pull (5.68x/Rs5,513.62) as higher-ROAS days rolled out of the 30d window. Still above the 3.0x reactivate_min_historic_roas threshold, but the margin has narrowed a lot -- flagging for human attention before approving, since another pass or two of this trend would put it under threshold.",
+      "reasoning": "Campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct) is PAUSED. Fresh last_30d pull this pass: purchase_roas 4.41x on Rs3,548.01 spend -- up from the prior pull (3.47x/Rs4,508.96 on 2026-11-30), reversing the narrowing trend flagged last time. Comfortably above the 3.0x reactivate_min_historic_roas threshold again.",
       "actionSummary": "Reactivates campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct) via ads_activate_entity. No budget change bundled -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1856,7 +1857,7 @@
       "status": "pending",
       "createdAt": "2026-11-28T20:55:00.000Z",
       "resolvedAt": null,
-      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z"
+      "lastReconfirmedAt": "2026-12-09T06:50:33.000Z"
     },
     {
       "id": "A-089",
@@ -1906,7 +1907,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Retargeting_Overall -- 11.15x last_30d ROAS on real spend, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall) is PAUSED. Fresh last_30d pull this pass: purchase_roas 10.42x on Rs5,434.76 spend -- well above the 3.0x reactivate_min_historic_roas threshold on a meaningful spend base (previously 11.15x/Rs5,976.18 as the rolling window moved forward). Already referenced as valuable context in A-002 (high-intent-retargeting), A-081 (device-targeting, itself moot while this campaign is paused) and A-083 (budget-reallocation, also moot this pass -- see AL-4069).",
+      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall) is PAUSED. Fresh last_30d pull this pass: purchase_roas 9.30x on Rs4,814.82 spend -- continuing a gradual decline as the rolling window moves forward (11.55x on 2026-12-03, 10.42x/Rs5,434.76 on 2026-11-30), still very well above the 3.0x reactivate_min_historic_roas threshold on a meaningful spend base. Already referenced as valuable context in A-002 (high-intent-retargeting), A-081 (device-targeting, itself moot while this campaign is paused) and A-083 (budget-reallocation, also moot this pass -- see AL-4069).",
       "actionSummary": "Reactivates campaign 120255851467340159 (Retargeting_Overall) via ads_activate_entity. Ad set and budget remain at their last-set values -- no budget change bundled in this proposal.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1917,7 +1918,8 @@
         }
       },
       "status": "pending",
-      "createdAt": "2026-12-01T00:52:00.000Z"
+      "createdAt": "2026-12-01T00:52:00.000Z",
+      "lastReconfirmedAt": "2026-12-09T06:50:33.000Z"
     },
     {
       "id": "A-092",
@@ -38739,6 +38741,24 @@
       "severity": "medium",
       "dismissed": false,
       "createdAt": "2026-12-05T16:46:38.000Z"
+    },
+    {
+      "id": "AL-4072",
+      "module": "self-audit-check",
+      "title": "Account composition changed materially over the ~4-day gap since the last run: 2 new campaigns active, Fudoshin_BF25_30Nov paused",
+      "detail": "Last scheduled pass was 2026-12-05T16:46:38.000Z; this pass runs 2026-12-09T06:50:33.000Z, a ~4 day gap. In that time, 2 brand-new campaigns went ACTIVE on 2026-12-07: 'Season End Sales - Sweatshirts' (120257273824290159, Rs744.58/30d spend, 2.15x purchase_roas) and 'Season End Sales - Sneakers' (120257273820740159, Rs829.50/30d spend, 14.03x purchase_roas), both OUTCOME_SALES objective with dynamic-creative (DCO) ad sets split by funnel stage (Loyal/Warm/Consider/Attention for sweatshirts; Desire/Action/Interest/Attention for sneakers). Fudoshin_BF25_30Nov, which was ACTIVE at the last pass, is now PAUSED. 3 campaigns are ACTIVE account-wide now: the 2 new ones plus the long-running Sneakers_BOF_v2_Placement_Split_12Oct (Rs72,237.07/30d, 6.16x purchase_roas). Not an automation action -- no module in this run changed any of this; recorded for awareness given the multi-day gap since the last scheduled run.",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-12-09T06:50:33.000Z"
+    },
+    {
+      "id": "AL-4073",
+      "module": "competitor-spike",
+      "title": "Both tracked competitors drop >=20% active-ad count this pass (Gully Labs -20.0%, Lotto Sport India -30.3%)",
+      "detail": "page_id-filtered recount vs the 2026-12-05T14:52:00.000Z scrape: Gully Labs 55 -> 44 (-20.0%, exactly at the 20% threshold); Lotto Sport India 195 -> 136 (-30.3%, well over threshold). Consistent with the noisy pattern already flagged in AL-4061 (this module fires almost every pass and its swings have not shown an actionable pattern) -- recorded for the trendline, not independently actionable.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-09T06:50:33.000Z"
     }
   ],
   "log": [
@@ -62596,6 +62616,34 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-05T16:46:38.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Tagged creative 1006863392013832 ('SN_Desire_Ad' ad, new campaign Season End Sales - Sneakers launched 2026-12-07) with angle/hook derived from its real asset_feed_spec body/title variants -- no Meta API mutation, wrote to queue.json.creativeTags only.",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-09T06:50:33.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Tagged creative 2586840181840795 ('SW_Warm_Ad' ad, new campaign Season End Sales - Sweatshirts launched 2026-12-07) with angle/hook derived from its real asset_feed_spec body/title variants -- no Meta API mutation, wrote to queue.json.creativeTags only.",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-09T06:50:33.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Tagged creative 1134596059190351 ('SW_Loyal_Ad' ad, new campaign Season End Sales - Sweatshirts launched 2026-12-07, carousel format) with angle/hook derived from its real asset_feed_spec body/title variants -- no Meta API mutation, wrote to queue.json.creativeTags only.",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-09T06:50:33.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first) -- first run after a ~4-day gap since the last scheduled pass (2026-12-05T16:46:38.000Z). hard-spend-circuit-breaker pre-check: ads_get_ad_entities (level=ad_account, date_preset=today) shows today's account spend Rs746.01 against the Rs7,000 ceiling (10.7%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~60 days, pending human review of A-063); routine never auto-resumes, object left untouched. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-8.9 across tracked web/offline events, all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. Account composition changed materially over the gap: 2 brand-new campaigns went ACTIVE 2026-12-07 ('Season End Sales - Sweatshirts' 120257273824290159, 'Season End Sales - Sneakers' 120257273820740159, both OUTCOME_SALES with DCO ad sets split by funnel stage), and Fudoshin_BF25_30Nov (active at the last pass) is now PAUSED -- 3 campaigns ACTIVE account-wide now, alongside the long-running Sneakers_BOF_v2_Placement_Split_12Oct; new alert AL-4072 written (self-audit-check). purchaser-exclusion: fresh direct targeting fetch on all 9 currently-active ad sets across the 3 active campaigns -- 8 exclude Purchasers 180D (120255823280550159) directly; the 9th, SW_Loyal_CustomerList+LAL1pct_DCO (120257273879020159, new), deliberately targets a distinct past-customer list (KAI_Customers_ValueBased_16Nov) and its 1% lookalike for loyalty/cross-sell rather than prospecting -- added to settings.purchaser_exclusion_exempt_adset_ids rather than edited, matching the precedent set for BOF_3_CrossSell_Purchasers180D and WARM_T4_XSell_Purchasers180D (an edit would force-pause this brand-new live ad set for no compliance gain). Compliant account-wide, no Meta mutation needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29) confirmed via the account's custom-audience listing -- ~10 days old, still under the 14-day lookalike_refresh_days threshold; not due. hook-angle-tagging: 3 new creatives from the 2 new campaigns had no creativeTags entry yet (1006863392013832 'SN_Desire_Ad', 2586840181840795 'SW_Warm_Ad', 1134596059190351 'SW_Loyal_Ad'); all tagged this pass from their real asset_feed_spec primary-text/headline variants (vision/Higgsfield pass skipped -- connection not attached to this run, per EXECUTION POLICY E); all other active creatives already had entries. anomaly: active_delivery_narrow_audience fired on the new SW_Loyal_CustomerList+LAL1pct_DCO ad set (estimated audience 1,100-1,200, by design given its small seed custom audience) -- same by-design narrow-retargeting-audience symptom already covered by AL-4054, not re-alerted (anti-bloat rule). competitor-rescrape: page_id-filtered recount -- Gully Labs 55 -> 44 (-20.0%) and Lotto Sport India 195 -> 136 (-30.3%) vs the 2026-12-05T14:52:00.000Z scrape, both at/over the 20% threshold; new alert AL-4073 written (competitor-spike), noting the pattern AL-4061 already flagged as noisy/not independently actionable. settings.competitor_last_scrape updated. campaign-consolidation-watch: the 2 new Season End Sales campaigns' BOF-stage audiences (e.g. SN_Desire_Viewers-NoBuyers_DCO) have some thematic overlap with Sneakers_BOF_v2_Placement_Split_12Oct's always-on BOF audiences, but both appear to be an intentional time-boxed seasonal sale layered on top of always-on BOF with distinct messaging (season-end pricing vs evergreen) -- not flagged as a duplicate-targeting issue this pass; worth watching if it persists past the sale window. pause-kill: disabled since 2026-10-05 (alert-only); all 3 active campaigns' ROAS (2.15x, 14.03x, 6.16x) are well above any kill-floor reference point -- nothing new. Reviewed all 16 pending approval-tier proposals (A-002, A-063, A-78, A-081 through A-093) against fresh pulls: material ROAS drift found and reasoning refreshed on A-084 (Fudoshin, 8.33x->3.20x, now barely above the 3.0x threshold -- flagged for attention), A-088 (Prospecting_LAL1_Purchasers_14Oct, 3.47x->4.41x, margin recovered) and A-091 (Retargeting_Overall, 10.42x->9.30x, continuing gradual decline, still comfortably above threshold); A-089 (BOF2_FeedStories placement-optimization, still-active entity) re-verified with fresh publisher_platform/platform_position breakdown -- Facebook Reels still Rs912.03 spend / 0 attributed purchases, trigger condition unchanged, not rewritten. A-78, A-081, A-082, A-083, A-085, A-086, A-087, A-090, A-092, A-093, A-002, A-063 unchanged -- no material drift beyond what's already recorded. No new proposal triggers found this pass; 3 hook-angle-tagging creativeTags entries added and 1 purchaser-exclusion exempt-list documentation entry added (both auto tier, logged above/in settings); no Meta-mutating auto-tier action required this pass (purchaser-exclusion compliant via exemption, lookalike not due, circuit breaker not breached).",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-09T06:50:33.000Z"
     }
   ],
   "creativeTags": {
@@ -69078,6 +69126,39 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-05T14:52:00.000Z"
+    },
+    "1006863392013832": {
+      "adName": "SN_Desire_Ad",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Dynamic Creative (DCO), Single Image, multiple text variants",
+      "angle": "Season-end sale pricing on sneakers, discount-led with a prepaid incentive and urgency deadline",
+      "hook": "\"Your next everyday sneaker, at season-end prices. Kage & Matcha ₹2,474, Mori, Sakura & Sora ₹2,351, In-Yō ₹2,249. 5% extra off on prepaid orders. Sale ends 31 Dec.\" (primary text variant) / \"Season End Sale · Ends 31 Dec\" (headline variant)",
+      "taggedFrom": "ad asset_feed_spec body/title variants, via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-09T06:50:33.000Z"
+    },
+    "2586840181840795": {
+      "adName": "SW_Warm_Ad",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Dynamic Creative (DCO), Single Image, multiple text variants",
+      "angle": "Season-end sale pricing on hoodies/sweatshirts, discount-led with a prepaid incentive and urgency deadline",
+      "hook": "\"Season End Sale is live. Hoodies ₹1,537, sweatshirts ₹1,499. Extra 5% off on prepaid orders. Ends 31 Dec.\" (primary text variant) / \"Season End Sale · Ends 31 Dec\" (headline variant)",
+      "taggedFrom": "ad asset_feed_spec body/title variants, via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-09T06:50:33.000Z"
+    },
+    "1134596059190351": {
+      "adName": "SW_Loyal_Ad",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Dynamic Creative (DCO), Carousel Image, multiple text variants",
+      "angle": "Season-end sale pricing on hoodies/sweatshirts aimed at a loyal/past-customer list, discount-led with a prepaid incentive",
+      "hook": "\"Season End Sale is live. Hoodies ₹1,537, sweatshirts ₹1,499. Extra 5% off on prepaid orders. Ends 31 Dec.\" (primary text variant) / \"Season End Sale · Ends 31 Dec\" (headline variant)",
+      "taggedFrom": "ad asset_feed_spec body/title variants, via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-09T06:50:33.000Z"
     }
   }
 }
