@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T10:56:00.000Z",
+  "generatedAt": "2026-12-09T13:05:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -33,9 +33,9 @@
     },
     "competitor_last_scrape": {
       "gully_labs_active_ads": 44,
-      "lotto_sport_india_active_ads": 125,
-      "scraped_at": "2026-12-09T10:56:00.000Z",
-      "note": "2026-12-09T10:56:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 135 -> 125 (-7.4%, negligible). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
+      "lotto_sport_india_active_ads": 124,
+      "scraped_at": "2026-12-09T13:05:00.000Z",
+      "note": "2026-12-09T13:05:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 125 -> 124 (-0.8%, negligible). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1727,7 +1727,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs150/day from KAGE_TOF_LAL_Purchase_01Nov (1.81x/30d, 11.48x/7d) to Retargeting_Overall -- SEE AL-3972 before approving",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov flipped ACTIVE->PAUSED today (2026-12-05, part of a 3-campaign batch pause -- see AL-4069) -- it is at 1.77x last_30d ROAS (Rs9,200.66 spend, refreshed from 1.82x/Rs8,950.79 while still active). The proposed destination, Retargeting_Overall, also remains PAUSED (10.42x last_30d ROAS on Rs5,434.76 spend, refreshed from 11.15x/Rs5,976.18). Both source and destination are now paused -- this proposal is fully moot until a human reactivates one side or the other. See AL-4069, A-063/A-091 family before approving.",
+      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED (flipped ACTIVE->PAUSED 2026-12-05, part of a 3-campaign batch pause -- see AL-4069) -- now at 2.04x last_30d ROAS (Rs7,982.25 spend, up from 1.77x/Rs9,200.66 last pass as the rolling 30d window drops out older active-period spend). The proposed destination, Retargeting_Overall, also remains PAUSED (9.30x last_30d ROAS on Rs4,814.82 spend, down from 10.42x/Rs5,434.76). Both source and destination are now paused -- this proposal is fully moot until a human reactivates one side or the other. See AL-4069, A-063/A-091 family before approving.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs235, and increases Retargeting_Overall campaign daily budget from Rs250 to Rs400, via two ads_update_entity calls (both campaign-level, CBO).",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1927,7 +1927,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs100/day from KAGE_TOF_LAL_Purchase_01Nov (1.87x) to Caps_Only (8.37x)",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED (1.77x last_30d ROAS, Rs9,200.66 spend, unchanged from prior pull). The proposed destination, Caps_Only (120256301268690159), remains PAUSED (9.00x last_30d ROAS, Rs18,406.56 spend, refreshed from 8.51x/Rs21,722.82). Both source and destination are paused, so this budget shift has no live effect either way; recommend human review.",
+      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED, now at 2.04x last_30d ROAS (Rs7,982.25 spend, up from 1.77x/Rs9,200.66 last pass as the rolling 30d window drops out older active-period spend). The proposed destination, Caps_Only (120256301268690159), remains PAUSED (9.00x last_30d ROAS, Rs18,406.56 spend, essentially unchanged). Both source and destination are paused, so this budget shift has no live effect either way; recommend human review.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs285, and increases Caps_Only campaign daily budget from Rs810 to Rs910, via two ads_update_entity calls.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -62679,6 +62679,37 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-09T10:56:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged 3 new creatives from the Season End Sales campaigns -- 2418679978987765 (ad 'SN_Interest_Ad', 120257273882050159, ad set SN_Interest_IGEngagers_30-90D_DCO, campaign Season End Sales - Sneakers), 1159205029989380 (ad 'SN_Attention_Ad', 120257273881120159, ad set SN_Attention_Men25-44_IN_DCO, campaign Season End Sales - Sneakers), and 2236107020666677 (ad 'SW_Consider_Ad', 120257273885230159, ad set SW_Consider_CollectionViewers+IGVisitors_DCO, campaign Season End Sales - Sweatshirts) -- angle/hook tagged from real asset_feed_spec primary-text/headline variants via ads_get_creatives; Higgsfield vision pass skipped (not attached this run). No Meta mutation.",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry_existed": false
+      },
+      "detail": {
+        "creative_ids": [
+          "2418679978987765",
+          "1159205029989380",
+          "2236107020666677"
+        ],
+        "ad_ids": [
+          "120257273882050159",
+          "120257273881120159",
+          "120257273885230159"
+        ]
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-09T13:05:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first) -- ~2h10m after the 2026-12-09T10:56:00.000Z pass. hard-spend-circuit-breaker pre-check: ads_get_ad_entities (level=ad_account, date_preset=today) shows today's account spend Rs1,407.32 against the Rs7,000 ceiling (20.1%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~60 days, pending human review of A-063); routine never auto-resumes, object left untouched. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-9.0 across tracked web events, all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. Account composition unchanged from the last pass: 3 campaigns ACTIVE (Season End Sales - Sweatshirts 2.15x/30d, Season End Sales - Sneakers 14.03x/30d, Sneakers_BOF_v2_Placement_Split_12Oct 6.16x/30d). purchaser-exclusion: fresh direct targeting fetch on all 11 currently-active ad sets across the 3 active campaigns -- 10 exclude Purchasers 180D (120255823280550159) directly; the 11th, SW_Loyal_CustomerList+LAL1pct_DCO (120257273879020159), remains on settings.purchaser_exclusion_exempt_adset_ids (deliberately targets KAI_Customers_ValueBased_16Nov + its 1% lookalike for loyalty/cross-sell). Compliant account-wide, no Meta mutation needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29T10:49:22Z) confirmed via ads_get_custom_audience -- ~10 days old, still under the 14-day lookalike_refresh_days threshold; source audience 'Purchasers 180D' confirmed unchanged at 20 members -- not due on either age or growth grounds. hook-angle-tagging: 3 new creatives from the 3 active campaigns' live ads had no creativeTags entry yet (2418679978987765 SN_Interest_Ad, 1159205029989380 SN_Attention_Ad, 2236107020666677 SW_Consider_Ad); all tagged this pass from their real asset_feed_spec primary-text/headline variants (vision/Higgsfield pass skipped -- connection not attached to this run, per EXECUTION POLICY E); all other active creatives already had entries. anomaly: active_delivery_narrow_audience re-fired on WARM_T2_CONSIDER_PDP_90D (120256667271960159, audience ~16.8k-19.8k) -- already traced to deliberate segmentation and covered by AL-4054; not re-alerted (anti-bloat rule). competitor-rescrape: page_id-filtered recount -- Gully Labs 44 -> 44 (0.0%) and Lotto Sport India 125 -> 124 (-0.8%) vs the 2026-12-09T10:56:00.000Z scrape, both well under the 20% threshold -- no competitor-spike alert this pass; settings.competitor_last_scrape updated. weekly-digest: not due (week of 2026-12-01 to 2026-12-07 already written this pass-cycle, AL-4074; next due week ending 2026-12-14). monthly-digest: not due (November digest already written, AL-4058). pause-kill: disabled since 2026-10-05 (alert-only); all 3 active campaigns' ROAS well above any kill-floor reference point -- nothing new. Reviewed all 16 pending approval-tier proposals (A-002, A-063, A-78, A-081 through A-093) against fresh pulls: KAGE_TOF_LAL_Purchase_01Nov (referenced by A-083, A-087, A-092) moved from 1.77x/Rs9,200.66 to 2.04x/Rs7,982.25 last_30d ROAS as the rolling window dropped older active-period spend -- reasoning refreshed on A-083 and A-092 (A-087's cited numbers are a frozen last-live-data snapshot, unaffected). All other pending proposals' entities (campaign and ad set level) re-pulled and found materially unchanged from the 08:50 pass -- no further edits. No auto-tier mutation was eligible or executed this pass beyond hook-angle-tagging (purchaser-exclusion and lookalike-refresh both found fully compliant/not-due; hard-spend-circuit-breaker did not trip).",
+      "result": "success",
+      "previousState": null,
+      "detail": null,
+      "tier": "auto",
+      "executedAt": "2026-12-09T13:05:00.000Z"
     }
   ],
   "creativeTags": {
@@ -69206,6 +69237,39 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-09T10:56:00.000Z"
+    },
+    "2418679978987765": {
+      "adName": "SN_Interest_Ad",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Dynamic Creative (DCO), Single Image, multiple text variants",
+      "angle": "Season-end sale pricing on sneakers, discount-led with a prepaid incentive and urgency deadline, aimed at the interest/consider stage (IG engagers 30-90D)",
+      "hook": "\"Your next everyday sneaker, at season-end prices. Kage & Matcha ₹2,474, Mori, Sakura & Sora ₹2,351, In-Yō ₹2,249. 5% extra off on prepaid orders. Sale ends 31 Dec.\" (primary text variant) / \"Season End Sale · Ends 31 Dec\" (headline variant)",
+      "taggedFrom": "ad asset_feed_spec body/title variants, via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-09T13:05:00.000Z"
+    },
+    "1159205029989380": {
+      "adName": "SN_Attention_Ad",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Dynamic Creative (DCO), Automatic Format (multi-video), multiple text variants",
+      "angle": "Season-end sale pricing on sneakers, discount-led with a prepaid incentive and urgency deadline, aimed at the attention/prospecting stage (men 25-44, India)",
+      "hook": "\"Your next everyday sneaker, at season-end prices. Kage & Matcha ₹2,474, Mori, Sakura & Sora ₹2,351, In-Yō ₹2,249. 5% extra off on prepaid orders. Sale ends 31 Dec.\" (primary text variant) / \"Season End Sale · Ends 31 Dec\" (headline variant)",
+      "taggedFrom": "ad asset_feed_spec body/title variants, via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-09T13:05:00.000Z"
+    },
+    "2236107020666677": {
+      "adName": "SW_Consider_Ad",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Dynamic Creative (DCO), Single Image, multiple text variants",
+      "angle": "Season-end sale pricing on hoodies/sweatshirts, discount-led with a prepaid incentive and urgency deadline, aimed at the consider stage (collection viewers / IG visitors)",
+      "hook": "\"Season End Sale is live. Hoodies ₹1,537, sweatshirts ₹1,499. Extra 5% off on prepaid orders. Ends 31 Dec.\" (primary text variant) / \"Season End Sale · Ends 31 Dec\" (headline variant)",
+      "taggedFrom": "ad asset_feed_spec body/title variants, via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-09T13:05:00.000Z"
     }
   }
 }
