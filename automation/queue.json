@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T20:46:44.000Z",
+  "generatedAt": "2026-12-09T22:55:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -1143,7 +1143,7 @@
       "module": "resume-after-circuit-breaker",
       "tier": "approval",
       "title": "Resume the 5 campaigns down from the 2026-10-10 circuit breaker trip",
-      "reasoning": "Circuit breaker tripped 2026-10-10T16:50:00.000Z (account spend breached the then-ceiling) and paused 5 campaigns (Sora_BOF_Test_5Oct, Tsuchi_BOF_Test_5Oct, Prospecting_JP_Purchase_5-9Oct, Sneakers_BOF_30Sep-5Oct, Caps + Kage_26 Sept). Still unresolved as of this pass (2026-12-09T20:46:44.000Z, ~61 days) -- circuitBreaker.tripped remains true pending human review. Fresh check this pass: today's account spend Rs211.49 against the Rs7,000 ceiling (3.0%), no new breach. Per ROUTINE.md the routine never auto-resumes; approving this proposal is the only way to reactivate the 5 paused campaigns.",
+      "reasoning": "Circuit breaker tripped 2026-10-10T16:50:00.000Z (account spend breached the then-ceiling) and paused 5 campaigns (Sora_BOF_Test_5Oct, Tsuchi_BOF_Test_5Oct, Prospecting_JP_Purchase_5-9Oct, Sneakers_BOF_30Sep-5Oct, Caps + Kage_26 Sept). Still unresolved as of this pass (2026-12-09T22:55:00.000Z, ~61 days) -- circuitBreaker.tripped remains true pending human review. Fresh check this pass: today's account spend Rs249.27 against the Rs7,000 ceiling (3.6%), no new breach. Per ROUTINE.md the routine never auto-resumes; approving this proposal is the only way to reactivate the 5 paused campaigns.",
       "actionSummary": "Activates all 5 campaigns now paused from the 2026-10-10 circuit breaker trip (Sora_BOF_Test_5Oct, Tsuchi_BOF_Test_5Oct, Prospecting_JP_Purchase_5-9Oct, Caps + Kage_26 Sept, Sneakers_BOF_30Sep-5Oct) via ads_activate_entity.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1161,7 +1161,7 @@
       },
       "status": "pending",
       "createdAt": "2026-10-11T12:50:00.000Z",
-      "lastReconfirmedAt": "2026-12-09T20:46:44.000Z",
+      "lastReconfirmedAt": "2026-12-09T22:55:00.000Z",
       "resolvedAt": null,
       "lastRefreshedAt": "2026-11-16T06:50:00.000Z"
     },
@@ -1988,6 +1988,24 @@
       },
       "status": "pending",
       "createdAt": "2026-12-09T15:10:00.000Z"
+    },
+    {
+      "id": "A-095",
+      "module": "reactivate-winner",
+      "tier": "approval",
+      "title": "Reactivate Fudoshin_BF25_30Nov -- 3.41x last_30d/lifetime ROAS, above the 3.0x reactivate threshold",
+      "reasoning": "Campaign 120257151462020159 (Fudoshin_BF25_30Nov) is PAUSED. Fresh pull this pass: last_30d amount_spent Rs2,770.65, purchase_roas 3.406356x; lifetime (date_preset=maximum) pull shows the exact same figures (Rs2,770.65 / 3.406356x), confirming this is the campaign's entire real delivery history (launched ~30 Nov, well within the 30d window) rather than a short hot streak diluted out of a longer lifetime average. 3.41x clears settings.reactivate_min_historic_roas (>=3.0x) on real spend. Checked for an existing proposal on this campaign first -- none found (distinct from A-084 'Fudoshin' 120256520320990159 and A-082/A-086 'Fudoshin_MOF_BOF_Carousel_16Nov' 120256919246040159); this is a new candidate surfaced by this pass's fresh campaign-level pull of paused campaigns with no existing proposal.",
+      "actionSummary": "Reactivates campaign 120257151462020159 (Fudoshin_BF25_30Nov) via ads_activate_entity. No budget change bundled -- resumes at its last-set daily_budget (Rs495/day); review and adjust separately if scaling beyond its prior Rs2,770.65 lifetime spend.",
+      "metaAction": {
+        "tool": "ads_activate_entity",
+        "params": {
+          "ad_account_id": "704523148804803",
+          "entity_id": "120257151462020159",
+          "entity_type": "campaign"
+        }
+      },
+      "status": "pending",
+      "createdAt": "2026-12-09T22:55:00.000Z"
     }
   ],
   "alerts": [
@@ -62772,6 +62790,17 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-09T20:46:44.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first) -- ~2h9m after the 2026-12-09T20:46:44.000Z pass. hard-spend-circuit-breaker pre-check: ads_get_ad_entities (level=ad_account, date_preset=today) shows today's account spend Rs249.27 against the Rs7,000 ceiling (3.6%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~61 days, pending human review of A-063, whose reasoning was refreshed this pass with today's spend figure); routine never auto-resumes, object left untouched. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-9.0 across tracked web events, all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. Account composition unchanged: 3 campaigns ACTIVE (Season End Sales - Sweatshirts Rs1,587.57/14d 1.01x, Season End Sales - Sneakers Rs1,609.34/14d 11.55x, Sneakers_BOF_v2_Placement_Split_12Oct Rs30,212.94/14d 5.76x). purchaser-exclusion: fresh direct targeting fetch on all 11 currently-active ad sets across the 3 active campaigns -- 10 exclude Purchasers 180D (120255823280550159) directly (including the newly-live SW_Attention_Men22-44_IN_Solo ad set, 120257312261610159, which excludes both ATC_30D and Purchasers 180D); the 11th, SW_Loyal_CustomerList+LAL1pct_DCO (120257273879020159), remains on settings.purchaser_exclusion_exempt_adset_ids by design. Compliant account-wide, no Meta mutation needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29) confirmed via ads_get_custom_audience -- ~10.8 days old, still under the 14-day lookalike_refresh_days threshold; source audience 'Purchasers 180D' confirmed unchanged at 20 members -- not due on either age or growth grounds. hook-angle-tagging: checked all 23 distinct active creative_ids across the 3 active campaigns' 24 live ads against queue.json.creativeTags -- all already have entries, nothing new to tag this pass. anomaly: active_delivery_narrow_audience still firing on WARM_T2_CONSIDER_PDP_90D (audience ~16.8k-19.7k) -- same recurring, already-documented deliberate engagement-tier-segmentation signal (AL-4054), not re-alerted per the anti-bloat rule. competitor-rescrape: last scraped this same day (2026-12-09T13:05); not due again. weekly-digest (written 2026-12-09T08:50, week ending 2026-12-07) and monthly-digest (written 2026-12-01) both current, not due. pause-kill: disabled since 2026-10-05 (alert-only); Season End Sales - Sweatshirts' 1.01x ROAS is still marginally above even the old 1.0x kill-floor reference point on Rs1,587.57 spend -- not alert-worthy. reactivate-winner: swept paused campaigns with no existing proposal -- most (LAL_Customers_BOF_Expansion_03Dec, KAI_Amazon_Carousel_BF_Sneakers_3Dec, MATCHA_TOF_LAL_Purchase_01Nov, Sneakers_Cold_Nov, CrossSell_Purchasers_01Nov, IG90_CreativeTest_LAL1_28Oct, Prospecting_YinYang_Sales_28Oct) show null purchase_roas or zero spend (too early/no purchases); InYo_TOF_MOF_BOF_16Nov's 2.19x last_30d ROAS does not clear the 3.0x threshold. Fudoshin_BF25_30Nov DOES clear it: 3.41x on Rs2,770.65 last_30d spend, confirmed identical on a lifetime pull (its entire delivery history sits inside the 30d window, so this is real sustained performance, not a rolling-off hot streak) -- written as new proposal A-095 (distinct from A-084 'Fudoshin' and A-082/A-086 'Fudoshin_MOF_BOF_Carousel_16Nov', different campaigns entirely). Existing pending reactivate-winner proposals (A-78, A-84, A-85, A-88, A-90, A-91, A-93, A-94) reconfirmed against this pass's PAUSED-list pull -- all 8 target campaigns remain PAUSED, no status drift. Pending budget-reallocation/device-targeting/placement proposals (A-081, A-082, A-083, A-086, A-087, A-089, A-092) remain targeted at now-PAUSED campaigns -- already flagged as stale in prior self-audit-check alerts (2026-11-28 onward), not re-alerted this pass (no change since last flag). No new alerts written this pass -- nothing new or changed beyond A-095 and the A-063 reasoning refresh. No auto-tier mutation was eligible or executed this pass (purchaser-exclusion already compliant, lookalike not due, hard-spend-circuit-breaker did not trip, hook-angle-tagging had nothing new).",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "note": "No Meta API mutations executed this pass. Only a local queue.json write (new proposal A-095, A-063 reasoning refresh, generatedAt)."
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-09T22:55:00.000Z"
     }
   ],
   "creativeTags": {
