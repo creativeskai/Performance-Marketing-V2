@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:50:00.000Z",
+  "generatedAt": "2026-12-09T10:56:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -33,9 +33,9 @@
     },
     "competitor_last_scrape": {
       "gully_labs_active_ads": 44,
-      "lotto_sport_india_active_ads": 135,
-      "scraped_at": "2026-12-09T08:50:00.000Z",
-      "note": "2026-12-09T08:50:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 136 -> 135 (-0.7%, negligible). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
+      "lotto_sport_india_active_ads": 125,
+      "scraped_at": "2026-12-09T10:56:00.000Z",
+      "note": "2026-12-09T10:56:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 135 -> 125 (-7.4%, negligible). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -62665,6 +62665,20 @@
       "detail": null,
       "tier": "auto",
       "executedAt": "2026-12-09T08:50:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1504456848266624 (ad 'SW_Attention_Ad - Copy', 120257312264150159, ad set SW_Attention_Men22-44_7Metros_DCO, campaign Season End Sales - Sweatshirts) -- angle/hook tagged from real primary text/headline via ads_get_creatives; Higgsfield vision pass skipped (not attached this run). No Meta mutation.",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry_existed": false
+      },
+      "detail": {
+        "creative_id": "1504456848266624",
+        "ad_id": "120257312264150159"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-09T10:56:00.000Z"
     }
   ],
   "creativeTags": {
@@ -69180,6 +69194,18 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-09T06:50:33.000Z"
+    },
+    "1504456848266624": {
+      "adName": "SW_Attention_Ad - Copy",
+      "campaign": "Season End Sales - Sweatshirts",
+      "adset": "SW_Attention_Men22-44_7Metros_DCO",
+      "format": "Single image",
+      "angle": "Season-end sale pricing on hoodies/sweatshirts, discount-led with a prepaid incentive and urgency deadline",
+      "hook": "\"Season End Sale is live. Hoodies ₹1,537, sweatshirts ₹1,499. Extra 5% off on prepaid orders. Ends 31 Dec.\" (primary text) / \"Season End Sale · Ends 31 Dec\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-09T10:56:00.000Z"
     }
   }
 }
