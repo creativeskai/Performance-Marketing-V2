@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:48:00.000Z",
+  "generatedAt": "2026-12-10T06:51:05.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -33,9 +33,9 @@
     },
     "competitor_last_scrape": {
       "gully_labs_active_ads": 44,
-      "lotto_sport_india_active_ads": 125,
-      "scraped_at": "2026-12-10T04:48:00.000Z",
-      "note": "2026-12-10T04:48:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 125 -> 125 (0.0%, no change). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
+      "lotto_sport_india_active_ads": 127,
+      "scraped_at": "2026-12-10T06:51:05.000Z",
+      "note": "2026-12-10T06:51:05.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 125 -> 127 (+1.6%, no change). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -62853,6 +62853,15 @@
       "detail": null,
       "tier": "auto",
       "executedAt": "2026-12-10T04:48:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first) -- ~2h3m after the 2026-12-10T04:48:00.000Z pass. hard-spend-circuit-breaker pre-check: today's account spend Rs1,114.49 against the Rs7,000 ceiling (15.9%) -- no breach. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~61 days, pending human review of A-063); routine never auto-resumes, object left untouched. Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-9.1 across tracked web events, all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. Account composition unchanged: same 3 campaigns ACTIVE (Season End Sales - Sweatshirts Rs1,587.57/7d 1.01x, Season End Sales - Sneakers Rs1,609.81/7d 11.54x, Sneakers_BOF_v2_Placement_Split_12Oct Rs11,077.36/7d 6.29x). purchaser-exclusion: fresh direct targeting fetch on all 11 currently-active ad sets across the 3 active campaigns -- 10 exclude Purchasers 180D (120255823280550159) directly; the 11th, SW_Loyal_CustomerList+LAL1pct_DCO (120257273879020159), remains on settings.purchaser_exclusion_exempt_adset_ids by design. Compliant account-wide, no Meta mutation needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29) confirmed via ads_get_custom_audience -- ~11 days old, still under the 14-day threshold; source audience 'Purchasers 180D' confirmed unchanged at 20 members -- not due on either age or growth grounds. hook-angle-tagging: checked all 19 distinct active creative_ids across the 3 active campaigns' live ads against queue.json.creativeTags -- all already have entries, nothing new to tag this pass (Higgsfield vision pass remains skipped -- not attached this run; tagging drawn from real primary-text/headline only). anomaly: active_delivery_narrow_audience still firing on WARM_T2_CONSIDER_PDP_90D (120256667271960159) -- same recurring, already-documented deliberate engagement-tier-segmentation signal (AL-4054), not re-alerted per the anti-bloat rule. competitor-rescrape: page_id-filtered recount -- Gully Labs 44 -> 44 (0.0%), Lotto Sport India 125 -> 127 (+1.6%), neither crosses the 20% threshold -- no competitor-spike alert; settings.competitor_last_scrape timestamp and counts refreshed. weekly-digest (written 2026-12-09, week ending 2026-12-07) not due again until week ending 2026-12-14; monthly-digest (written 2026-12-01) not due. pause-kill: disabled since 2026-10-05 (alert-only); Season End Sales - Sweatshirts' 1.01x ROAS remains marginally above the old 1.0x kill-floor reference point -- not alert-worthy. reactivate-winner: re-pulled last_30d ROAS for A-088 (Prospecting_LAL1_Purchasers_14Oct, 2.41x) and A-084 (Fudoshin, 3.77x) -- both unchanged from the prior pass's fresh pull, no reasoning edit needed. All other pending reactivate-winner/budget-reallocation/device-targeting/placement-optimization/high-intent-retargeting proposals (A-002, A-063, A-78, A-081, A-082, A-083, A-085 through A-087, A-089 through A-096 excluding A-084/A-088) left untouched per the anti-bloat rule -- no fresh pull this pass surfaced material drift beyond normal rolling-window noise. No new reactivate-winner candidate found among paused campaigns without an existing proposal. budget-reallocation: the two active Season End Sales campaigns still show a wide ROAS gap (Sweatshirts 1.01x vs Sneakers 11.54x) but remain brand-new (launched 2026-12-07) on thin spend -- consistent with early-ramp noise already noted, not a new trigger. No auto-tier mutation was eligible or executed this pass (purchaser-exclusion already compliant, lookalike not due, hard-spend-circuit-breaker did not trip, hook-angle-tagging had nothing new).",
+      "result": "success",
+      "previousState": null,
+      "detail": null,
+      "tier": "auto",
+      "executedAt": "2026-12-10T06:51:05.000Z"
     }
   ],
   "creativeTags": {
