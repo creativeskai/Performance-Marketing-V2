@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:58:00.000Z",
+  "generatedAt": "2026-12-10T10:52:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38836,6 +38836,24 @@
       "severity": "medium",
       "dismissed": false,
       "createdAt": "2026-12-10T04:48:00.000Z"
+    },
+    {
+      "id": "AL-4076",
+      "module": "campaign-consolidation-watch",
+      "title": "Audience overlap: Season End Sales - Sneakers' SN_Desire_Viewers-NoBuyers_DCO and Sneakers_BOF_v2's BOF2_FeedStories/WARM_T2_CONSIDER_PDP_90D",
+      "detail": "Fresh targeting fetch this pass (2026-12-10T10:52Z): SN_Desire_Viewers-NoBuyers_DCO (under the new, active 'Season End Sales - Sneakers', launched 2026-12-07) includes custom audiences IG_Visitors_365, Website_100D and PDP_Viewers_30D. The older, still-active 'Sneakers_BOF_v2_Placement_Split_12Oct' campaign includes the same IG_Visitors_365 and Website_100D audiences in BOF2_FeedStories, and the same PDP_Viewers_30D audience in WARM_T2_CONSIDER_PDP_90D. Both campaigns are OUTCOME_SALES, both sneaker-specific, both targeting warm viewers-who-haven't-bought -- this is the same product+audience combination the module watches for. This module had not fired since 2026-11-30 (before Season End Sales launched 2026-12-07), so the overlap was never evaluated against the new campaign. Informational flag only, per module 11 -- no pause triggered here; module 34 (campaign-consolidation, approval-tier) would need a human to confirm this is a true duplicate worth consolidating (precedent from the 2026-11-30T12:49Z alert on a similar overlap treated it the same way: flag, don't auto-escalate).",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-12-10T10:52:00.000Z"
+    },
+    {
+      "id": "AL-4077",
+      "module": "self-audit-check",
+      "title": "queue.json bloat is recurring: 298 near-duplicate campaign-consolidation-watch alerts and 1,468+ generic 'Full module sweep' log entries",
+      "detail": "automation/queue.json is 6.3MB on disk this pass (4,075 alerts, 1,578 log entries) -- past the ~6MB/4,000-alert/1,400-log-entry size that AL-3963 flagged on 2026-11-26, which led to the anti-bloat correction in ROUTINE.md ('a module that finds nothing new and nothing changed writes nothing'). Two concrete patterns are still violating that rule: (1) campaign-consolidation-watch (module 11) has written 'No duplicate campaign targeting detected' as a fresh alert on effectively every pass -- 298 occurrences total, none dismissed, almost all saying the same thing; (2) the `log` array has 1,468+ non-mutation entries titled 'Full module sweep this pass (all 35 modules evaluated per ROUTINE.md...)' with result:success and no proposalId/module-specific detail -- this is the same per-pass run-summary pattern the correction banned for alerts, just happening in `log` instead. This pass intentionally did not add either kind of entry. Recommend: (a) a one-time cleanup pass that deletes the 'No duplicate campaign targeting detected' alerts and the 'Full module sweep this pass' log entries (or archives them outside queue.json), and (b) tightening ROUTINE.md step 5/6 to explicitly cover `log`, not just `alerts`/`proposals`, so routine passes stop writing a no-op record of having run.",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-12-10T10:52:00.000Z"
     }
   ],
   "log": [
@@ -62869,6 +62887,76 @@
       "result": "success",
       "tier": "auto",
       "executedAt": "2026-12-10T08:58:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1733155358466516 (ad 'SW_Consider_Ad', adset SW_Consider_CollectionViewers+IGVisitors_DCO, campaign Season End Sales - Sweatshirts) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1733155358466516"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T10:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1200041295689521 (ad 'SW_Attention_Ad - Copy', adset SW_Attention_Men22-44_IN_Solo, campaign Season End Sales - Sweatshirts) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1200041295689521"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T10:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 40383555671292586 (ad 'SW_Action_Essentials_Carousel_Metros', adset SW_Action_ATC-IC_NoPurchase_3Creatives, campaign Season End Sales - Sweatshirts) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "40383555671292586"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T10:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 2593329157824646 (ad 'SW_Action_Essentials_Carousel_Warm', adset SW_Action_ATC-IC_NoPurchase_3Creatives, campaign Season End Sales - Sweatshirts) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "2593329157824646"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T10:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1877676826593445 (ad 'SW_Action_Essentials_Hoodie', adset SW_Action_ATC-IC_NoPurchase_3Creatives, campaign Season End Sales - Sweatshirts) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1877676826593445"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T10:52:00.000Z"
     }
   ],
   "creativeTags": {
@@ -69496,6 +69584,61 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-10T08:58:00.000Z"
+    },
+    "1733155358466516": {
+      "adName": "SW_Consider_Ad",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Dynamic Creative (DCO), Single Image, multiple text variants",
+      "angle": "Season-end sale pricing on hoodies/sweatshirts, discount-led with a prepaid incentive and urgency deadline, aimed at the consider stage (collection viewers + IG visitors)",
+      "hook": "\"Season End Sale is live. Hoodies ₹1,537, sweatshirts ₹1,499. Extra 5% off on prepaid orders. Ends 31 Dec.\" (primary text variant) / \"Season End Sale · Ends 31 Dec\" (headline variant)",
+      "taggedFrom": "ad asset_feed_spec body/title variants, via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T10:52:00.000Z"
+    },
+    "1200041295689521": {
+      "adName": "SW_Attention_Ad - Copy",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Boosted page post (SHARE object)",
+      "angle": "Season-end sale pricing on hoodies/sweatshirts, discount-led with a prepaid incentive and urgency deadline, aimed at the attention/prospecting stage (Men 22-44, solo interest)",
+      "hook": "\"Season End Sale is live. Hoodies ₹1,537, sweatshirts ₹1,499. Extra 5% off on prepaid orders. Ends 31 Dec.\" (primary text) / \"Season End Sale · Ends 31 Dec\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented. This ad's creative was swapped since the 2026-12-09T10:56Z pass (which tagged a different creative_id, 1504456848266624, under the same ad name) -- the old tag is now orphaned to a retired creative; this is the live replacement.",
+      "taggedAt": "2026-12-10T10:52:00.000Z"
+    },
+    "40383555671292586": {
+      "adName": "SW_Action_Essentials_Carousel_Metros",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Carousel / Single Image (SHARE object)",
+      "angle": "KAI Essentials price-anchor promo (hoodies/sweatshirts from ₹1,499) with season-end + prepaid discount framing, action/BOF stage (ATC-IC no-purchase, metros)",
+      "hook": "\"KAI Essentials start at ₹1,499. Season-end prices on hoodies and sweatshirts, plus an extra 5% off on prepaid orders. Sale ends 31 Dec.\" (primary text) / \"KAI\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T10:52:00.000Z"
+    },
+    "2593329157824646": {
+      "adName": "SW_Action_Essentials_Carousel_Warm",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Carousel / Single Image (SHARE object)",
+      "angle": "KAI Essentials price-anchor promo (hoodies/sweatshirts from ₹1,499) with season-end + prepaid discount framing, action/BOF stage (ATC-IC no-purchase, warm audience)",
+      "hook": "\"KAI Essentials start at ₹1,499. Season-end prices on hoodies and sweatshirts, plus an extra 5% off on prepaid orders. Sale ends 31 Dec.\" (primary text) / \"KAI\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T10:52:00.000Z"
+    },
+    "1877676826593445": {
+      "adName": "SW_Action_Essentials_Hoodie",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Single Image (SHARE object)",
+      "angle": "KAI Essentials price-anchor promo, hoodie-specific headline, season-end + prepaid discount framing, action/BOF stage (ATC-IC no-purchase)",
+      "hook": "\"KAI Essentials start at ₹1,499. Season-end prices on hoodies and sweatshirts, plus an extra 5% off on prepaid orders. Sale ends 31 Dec.\" (primary text) / \"KAI Essentials from ₹1,499\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T10:52:00.000Z"
     }
   }
 }
