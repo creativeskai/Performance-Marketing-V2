@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:50:00.000Z",
+  "generatedAt": "2026-12-10T02:52:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -34,8 +34,8 @@
     "competitor_last_scrape": {
       "gully_labs_active_ads": 44,
       "lotto_sport_india_active_ads": 125,
-      "scraped_at": "2026-12-10T00:50:00.000Z",
-      "note": "2026-12-10T00:50:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 124 -> 125 (+0.8%, negligible). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
+      "scraped_at": "2026-12-10T02:52:00.000Z",
+      "note": "2026-12-10T02:52:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 125 -> 125 (0.0%, no change). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -62828,6 +62828,13 @@
       "result": "success",
       "tier": "auto",
       "executedAt": "2026-12-10T00:50:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first) -- ~2h after the 2026-12-10T00:50:00.000Z pass. hard-spend-circuit-breaker pre-check: today's account spend ₹298.86 against the ₹7,000 ceiling (4.3%) -- no breach. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, pending A-063); object left untouched, no reasoning refresh needed this pass (same spend-headroom picture as last pass). Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-9.1 across tracked web events, unchanged from last pass, all at/above settings.pixel_quality_min_match_rate -- ROAS-based modules not suppressed. Account composition unchanged: same 3 campaigns ACTIVE (Season End Sales - Sweatshirts ₹1,587.57/14d 1.01x, Season End Sales - Sneakers ₹1,609.54/14d 11.54x, Sneakers_BOF_v2_Placement_Split_12Oct ₹30,212.94/14d 5.76x) -- figures essentially identical to last pass, no self-audit-check alert needed. purchaser-exclusion: fresh direct targeting fetch on all 11 active ad sets -- 10 exclude Purchasers 180D (120255823280550159) directly, the 11th (SW_Loyal_CustomerList+LAL1pct_DCO, 120257273879020159) remains on settings.purchaser_exclusion_exempt_adset_ids by design. Compliant account-wide, no Meta mutation needed. lookalike-refresh: LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE) confirmed ~11 days old, still under the 14-day threshold; source audience 'Purchasers 180D' unchanged at 20 members -- not due. hook-angle-tagging: all 20 distinct active creative_ids across the 3 active campaigns already have creativeTags entries -- nothing new to tag. anomaly: ads_insights_anomaly_signal returned clean this pass (no auction overlap/fatigue/narrow-audience issues), including the WARM_T2_CONSIDER_PDP_90D narrow-audience signal noted in prior passes -- cleared, not re-alerted (a clearing isn't alert-worthy). competitor-rescrape: Gully Labs 44 -> 44 (0.0%), Lotto Sport India 125 -> 125 (0.0%), neither crosses the 20% threshold -- no competitor-spike alert; settings.competitor_last_scrape timestamp refreshed. pause-kill: disabled since 2026-10-05 (alert-only), no new sub-floor campaigns. reactivate-winner/budget-reallocation/device-targeting/placement pending proposals: no change in paused-campaign list since last pass's reconfirmation -- not re-swept. No new alerts or proposals this pass; no auto-tier mutation was eligible or executed (purchaser-exclusion already compliant, lookalike not due, circuit breaker did not newly trip, hook-angle-tagging had nothing new).",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-10T02:52:00.000Z"
     }
   ],
   "creativeTags": {
