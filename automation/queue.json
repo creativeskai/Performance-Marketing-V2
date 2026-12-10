@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T06:51:05.000Z",
+  "generatedAt": "2026-12-10T08:58:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -34,8 +34,8 @@
     "competitor_last_scrape": {
       "gully_labs_active_ads": 44,
       "lotto_sport_india_active_ads": 127,
-      "scraped_at": "2026-12-10T06:51:05.000Z",
-      "note": "2026-12-10T06:51:05.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 125 -> 127 (+1.6%, no change). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
+      "scraped_at": "2026-12-10T08:58:00.000Z",
+      "note": "2026-12-10T08:58:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 44 (0.0%, no change); Lotto Sport India 127 -> 127 (0.0%, no change). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -62862,6 +62862,13 @@
       "detail": null,
       "tier": "auto",
       "executedAt": "2026-12-10T06:51:05.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first) -- ~2h7m after the 2026-12-10T06:51:05.000Z pass. hard-spend-circuit-breaker pre-check: ads_get_ad_entities (level=ad_account, date_preset=today) shows today's account spend ₹1,716.22 against the ₹7,000 ceiling (24.5%) -- no breach this pass. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~61 days, pending human review of A-063); routine never auto-resumes, object left untouched (no reasoning refresh needed -- same spend-headroom picture as the last pass). Pixel quality gate (dataset 833131719490535): composite EMQ scores 6.1-9.1 across tracked web events, all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. Account composition unchanged: same 3 campaigns ACTIVE (Season End Sales - Sweatshirts ₹1,587.57/30d 1.01x, Season End Sales - Sneakers ₹1,609.81/30d 11.54x, Sneakers_BOF_v2_Placement_Split_12Oct ₹70,300.69/30d 5.85x). purchaser-exclusion: fresh direct targeting fetch on all 11 currently-active ad sets across the 3 active campaigns -- 10 exclude Purchasers 180D (120255823280550159) directly; the 11th, SW_Loyal_CustomerList+LAL1pct_DCO (120257273879020159), remains on settings.purchaser_exclusion_exempt_adset_ids by design (loyalty/cross-sell to KAI_Customers_ValueBased_16Nov + its 1% lookalike). Compliant account-wide, no Meta mutation needed. lookalike-refresh: current baseline LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, built 2026-11-29T10:49:22Z) confirmed via ads_get_custom_audience -- ~10.9 days old, still under the 14-day lookalike_refresh_days threshold; source audience 'Purchasers 180D' confirmed unchanged at 20 members -- not due on either age or growth grounds. hook-angle-tagging: 5 new creatives from Season End Sales - Sneakers had no creativeTags entry yet (1021451230421455 SN_SORA_From2351_Prepaid5pct, 997886679669557 SN_MATCHA_From2474_Prepaid5pct, 1845921156622550 SN_INYO_From2249_Prepaid5pct, 1516550079995600 SN_KAGE_From2474_Prepaid5pct, 2280561982507359 SN_TSUCHI_From2351_Prepaid5pct) -- all tagged this pass from their real body/title text via ads_get_creatives (Higgsfield vision pass skipped, connection not attached to this run, per EXECUTION POLICY E); all other 23 distinct active creatives already had entries. learning-phase-stuck: all 11 active ad sets show learning_stage_info=None (not stuck). anomaly: active_delivery_narrow_audience still firing on WARM_T2_CONSIDER_PDP_90D (120256667271960159, audience ~16.5k-19.5k) -- same recurring, already-documented deliberate engagement-tier-segmentation signal (AL-4054), not re-alerted per the anti-bloat rule. competitor-rescrape: page_id-filtered recount -- Gully Labs 44 -> 44 (0.0%), Lotto Sport India 127 -> 127 (0.0%), neither crosses the 20% threshold -- no competitor-spike alert; settings.competitor_last_scrape timestamp refreshed. weekly-digest (written 2026-12-09, week ending 2026-12-07) not due again until week ending 2026-12-14; monthly-digest (written 2026-12-01) not due. pause-kill: disabled since 2026-10-05 (alert-only); Season End Sales - Sweatshirts' 1.01x ROAS remains marginally above the old 1.0x kill-floor reference point -- not alert-worthy. reactivate-winner: re-pulled last_30d ROAS for all 9 pending reactivate-winner target campaigns (A-78, A-84, A-85, A-88, A-90, A-91, A-93, A-94, A-95) plus A-96's caution-flagged candidate against this pass's fresh campaign-level data -- every figure matched the last pass's stored reasoning exactly or moved by less than normal rolling-30d-window noise (e.g. Caps_Only 9.00x->9.06x, Retargeting_Overall 9.30x->9.67x, KAGE_TOF_LAL_Purchase_01Nov 2.04x->2.15x) -- no reasoning edits made per the anti-bloat rule. Swept the full paused-campaign list (82 campaigns) for a new reactivate-winner candidate without an existing proposal -- none found; every campaign at/above the 3.0x threshold already has a pending proposal, and the rest show null purchase_roas, zero spend, or below-threshold ROAS (InYo_TOF_MOF_BOF_16Nov 2.19x, Fudoshin_MOF_BOF_Carousel_16Nov 1.04x, KAGE_TOF_LAL_Purchase_01Nov 2.15x). budget-reallocation: the 2 active Season End Sales campaigns still show a wide ROAS gap (Sweatshirts 1.01x vs Sneakers 11.54x) but remain brand-new (launched 2026-12-07) on thin spend -- consistent with early-ramp noise already noted, not a new trigger. placement-optimization: A-089 (BOF2_FeedStories vs Facebook Reels) left unchanged -- no fresh breakdown pulled this pass, no change flagged since the last self-audit-check note. All other pending proposals (A-002, A-063, A-081, A-082, A-083, A-086, A-087, A-089, A-092, A-096) re-checked, no material drift beyond normal noise -- left untouched. No new proposal or alert triggers found this pass; the only change is the 5 hook-angle-tagging creativeTags entries above (no Meta API mutation -- purchaser-exclusion already compliant via exemption, lookalike not due, hard-spend-circuit-breaker did not trip).",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-10T08:58:00.000Z"
     }
   ],
   "creativeTags": {
@@ -69434,6 +69441,61 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-09T16:50:00.000Z"
+    },
+    "1021451230421455": {
+      "adName": "SN_SORA_From2351_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Single image",
+      "angle": "Season-end sale pricing on a specific sneaker model (SORA), discount-led with a prepaid incentive, cross-sell style callout referencing the full 6-model KAI sneaker sale",
+      "hook": "\"Six KAI sneakers, one sale. SORA from ₹2,351 onwards, plus an extra 5% off on prepaid orders.\" (primary text) / \"SORA from ₹2,351\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T08:58:00.000Z"
+    },
+    "997886679669557": {
+      "adName": "SN_MATCHA_From2474_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Single image",
+      "angle": "Season-end sale pricing on a specific sneaker model (MATCHA), discount-led with a prepaid incentive, cross-sell style callout referencing the full 6-model KAI sneaker sale",
+      "hook": "\"Six KAI sneakers, one sale. MATCHA from ₹2,474 onwards, plus an extra 5% off on prepaid orders.\" (primary text) / \"MATCHA from ₹2,474\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T08:58:00.000Z"
+    },
+    "1845921156622550": {
+      "adName": "SN_INYO_From2249_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Single image",
+      "angle": "Season-end sale pricing on a specific sneaker model (In-Yō), discount-led with a prepaid incentive, cross-sell style callout referencing the full 6-model KAI sneaker sale",
+      "hook": "\"Six KAI sneakers, one sale. In-Yō from ₹2,249 onwards, plus an extra 5% off on prepaid orders.\" (primary text) / \"In-Yō from ₹2,249\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T08:58:00.000Z"
+    },
+    "1516550079995600": {
+      "adName": "SN_KAGE_From2474_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Single image",
+      "angle": "Season-end sale pricing on a specific sneaker model (KAGE), discount-led with a prepaid incentive, cross-sell style callout referencing the full 6-model KAI sneaker sale",
+      "hook": "\"Six KAI sneakers, one sale. KAGE from ₹2,474 onwards, plus an extra 5% off on prepaid orders.\" (primary text) / \"KAGE from ₹2,474\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T08:58:00.000Z"
+    },
+    "2280561982507359": {
+      "adName": "SN_TSUCHI_From2351_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Single image",
+      "angle": "Season-end sale pricing on a specific sneaker model (TSUCHI), discount-led with a prepaid incentive, cross-sell style callout referencing the full 6-model KAI sneaker sale",
+      "hook": "\"Six KAI sneakers, one sale. TSUCHI from ₹2,351 onwards, plus an extra 5% off on prepaid orders.\" (primary text) / \"TSUCHI from ₹2,351\" (headline)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T08:58:00.000Z"
     }
   }
 }
