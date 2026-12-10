@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:50:58.000Z",
+  "generatedAt": "2026-12-10T20:56:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38854,6 +38854,15 @@
       "severity": "medium",
       "dismissed": false,
       "createdAt": "2026-12-10T10:52:00.000Z"
+    },
+    {
+      "id": "AL-4078",
+      "module": "anomaly",
+      "title": "Narrow-audience signal on 3 ad sets under the new Season End Sales campaigns",
+      "detail": "ads_insights_anomaly_signal (active_delivery_narrow_audience): SW_Action_ATC-IC_NoPurchase_3Creatives (120257330318060159, audience ~1,100-1,200) and SN_Action_ATC-IC_NoPurchase_5Models_DCO (120257330056450159, audience ~1,000-1,100), both under Season End Sales campaigns launched 2026-12-07/created today, plus the recurring WARM_T2_CONSIDER_PDP_90D (120256667271960159, audience ~16,400-19,300) already noted in prior passes. The two new ad sets are deliberate narrow retargeting/creative-test cells (ATC/IC non-purchasers) on brand-new, low-spend ad sets -- consistent with the account's existing engagement-tier segmentation pattern, not a delivery problem. No action needed.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-10T20:55:00.000Z"
     }
   ],
   "log": [
@@ -63041,6 +63050,76 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-10T12:51:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1504818595100749 (ad 'SN_KAGE_From2474_Prepaid5pct', campaign Season End Sales - Sneakers) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1504818595100749"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T20:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1871628514079664 (ad 'SN_TSUCHI_From2351_Prepaid5pct', campaign Season End Sales - Sneakers) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1871628514079664"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T20:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1725097132561944 (ad 'SW_Action_Essentials_Hoodie', campaign Season End Sales - Sweatshirts) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1725097132561944"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T20:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1693224242470096 (ad 'SN_Attention_Ad - Copy', campaign Season End Sales - Sneakers) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1693224242470096"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T20:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "hook-angle-tagging: tagged new creative 1815061223060033 (ad 'SN_MATCHA_From2474_Prepaid5pct', campaign Season End Sales - Sneakers) with angle/hook derived from its real primary text/headline via Meta Ads MCP ads_get_creatives. Vision pass skipped (Higgsfield not attached this run).",
+      "result": "success",
+      "previousState": {
+        "creativeTags_entry": null
+      },
+      "detail": {
+        "tool": "ads_get_creatives",
+        "creative_id": "1815061223060033"
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-10T20:52:00.000Z"
     }
   ],
   "creativeTags": {
@@ -69783,6 +69862,61 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-10T12:51:00.000Z"
+    },
+    "1504818595100749": {
+      "adName": "SN_KAGE_From2474_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Not determined this pass (asset type not fetched, only creative text)",
+      "angle": "Season-end discount offer, prepaid incentive",
+      "hook": "\"KAGE from ₹2,474\" (headline) / \"Six KAI sneakers, one sale. KAGE from ₹2,474 onwards, plus an extra 5% off on prepaid orders.\" (primary text)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image/video content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T20:52:00.000Z"
+    },
+    "1871628514079664": {
+      "adName": "SN_TSUCHI_From2351_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Not determined this pass (asset type not fetched, only creative text)",
+      "angle": "Season-end discount offer, prepaid incentive",
+      "hook": "\"TSUCHI from ₹2,351\" (headline) / \"Six KAI sneakers, one sale. TSUCHI from ₹2,351 onwards, plus an extra 5% off on prepaid orders.\" (primary text)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image/video content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T20:52:00.000Z"
+    },
+    "1725097132561944": {
+      "adName": "SW_Action_Essentials_Hoodie",
+      "campaign": "Season End Sales - Sweatshirts",
+      "format": "Not determined this pass (asset type not fetched, only creative text)",
+      "angle": "Season-end discount offer on essentials (hoodies/sweatshirts), prepaid incentive, deadline urgency",
+      "hook": "\"KAI Essentials from ₹1,499\" (headline) / \"KAI Essentials start at ₹1,499. Season-end prices on hoodies and sweatshirts, plus an extra 5% off on prepaid orders. Sale ends 31 Dec.\" (primary text)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image/video content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T20:52:00.000Z"
+    },
+    "1693224242470096": {
+      "adName": "SN_Attention_Ad - Copy",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Not determined this pass (asset type not fetched, only creative text)",
+      "angle": "Attention/awareness, price-led (range starting price), no explicit discount framing",
+      "hook": "\"Range starts from 2,249\" (headline) / \"KAI End of Season Sneaker Sale\" (primary text)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image/video content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T20:52:00.000Z"
+    },
+    "1815061223060033": {
+      "adName": "SN_MATCHA_From2474_Prepaid5pct",
+      "campaign": "Season End Sales - Sneakers",
+      "format": "Not determined this pass (asset type not fetched, only creative text)",
+      "angle": "Season-end discount offer, prepaid incentive",
+      "hook": "\"MATCHA from ₹2,474\" (headline) / \"Six KAI sneakers, one sale. MATCHA from ₹2,474 onwards, plus an extra 5% off on prepaid orders.\" (primary text)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image/video content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-10T20:52:00.000Z"
     }
   }
 }
