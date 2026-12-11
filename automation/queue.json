@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:50:00.000Z",
+  "generatedAt": "2026-12-11T12:51:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -1727,7 +1727,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs150/day from KAGE_TOF_LAL_Purchase_01Nov (1.81x/30d, 11.48x/7d) to Retargeting_Overall -- SEE AL-3972 before approving",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED (flipped ACTIVE->PAUSED 2026-12-05, part of a 3-campaign batch pause -- see AL-4069) -- now at 2.04x last_30d ROAS (Rs7,982.25 spend, up from 1.77x/Rs9,200.66 last pass as the rolling 30d window drops out older active-period spend). The proposed destination, Retargeting_Overall, also remains PAUSED (9.30x last_30d ROAS on Rs4,814.82 spend, down from 10.42x/Rs5,434.76). Both source and destination are now paused -- this proposal is fully moot until a human reactivates one side or the other. See AL-4069, A-063/A-091 family before approving.",
+      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED -- now at 2.25x last_30d ROAS (₹7,250.13 spend, continuing to drift up from 2.04x/₹7,982.25 as the rolling 30d window drops out older active-period spend). The proposed destination, Retargeting_Overall (campaign 120255851467340159), also remains PAUSED (7.74x last_30d ROAS on ₹4,455.25 spend, down from 9.30x/₹4,814.82 as its own window rolls). Both source and destination are still paused -- this proposal remains fully moot until a human reactivates one side or the other. See AL-4069, A-063/A-091 family before approving.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs235, and increases Retargeting_Overall campaign daily budget from Rs250 to Rs400, via two ads_update_entity calls (both campaign-level, CBO).",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1750,7 +1750,7 @@
       "status": "pending",
       "createdAt": "2026-11-23T10:51:00.000Z",
       "lastReconfirmedAt": "2026-11-30T19:05:00.000Z",
-      "updatedAt": "2026-11-24T02:53:00.000Z"
+      "updatedAt": "2026-12-11T12:51:00.000Z"
     },
     {
       "id": "A-084",
@@ -1865,7 +1865,7 @@
       "module": "placement-optimization",
       "tier": "approval",
       "title": "Restrict BOF2_FeedStories (Sneakers_BOF_v2_Placement_Split_12Oct) away from Facebook Reels -- 0 attributed purchases on real spend",
-      "reasoning": "Fresh last_30d publisher_platform/platform_position breakdown this pass on BOF2_FeedStories (120256322973880159, under Sneakers_BOF_v2_Placement_Split_12Oct): Facebook Reels placement shows Rs957.92 spend with 0 attributed purchases (purchase_roas unavailable), up slightly from Rs932.44/0 purchases at the prior pull -- the trigger condition is unchanged and persists. Instagram Reels (Rs29,252.83 spend) converts at 3.83x and Instagram Feed (Rs6,220.03) at 6.41x in the same window, for comparison. Confirmed via BOF2_FeedStories' live targeting fetch: placements on this ad set are controlled via the raw `page_types` field (contains `mobile-fb-reels` for Facebook Reels), not `facebook_positions` -- Advantage+ Audience (targeting_automation.advantage_audience=1) is on and untouched by this change.",
+      "reasoning": "Fresh last_30d publisher_platform/platform_position breakdown this pass on BOF2_FeedStories (120256322973880159, under Sneakers_BOF_v2_Placement_Split_12Oct, still ACTIVE): Facebook Reels placement shows ₹850.69 spend with 0 attributed purchases (purchase_roas unavailable) -- trigger condition unchanged and persists (window rolled down from ₹957.92 as older high-spend days dropped out of the 30d window, but purchase count is still zero). Instagram Reels (₹27,260.99 spend) converts at 3.40x and Instagram Feed (₹5,338.49) at 6.76x in the same window, for comparison. Placements remain controlled via the ad set's raw `page_types` field (contains `mobile-fb-reels` for Facebook Reels); Advantage+ Audience stays on and untouched.",
       "actionSummary": "Removes `mobile-fb-reels` (Facebook Reels) from BOF2_FeedStories' `page_types` placement list, stopping delivery into that specific placement while leaving every other placement, audience, and budget setting on the ad set unchanged.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1883,7 +1883,8 @@
       },
       "status": "pending",
       "createdAt": "2026-11-30T02:55:00.000Z",
-      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z"
+      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z",
+      "updatedAt": "2026-12-11T12:51:00.000Z"
     },
     {
       "id": "A-090",
@@ -1927,7 +1928,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs100/day from KAGE_TOF_LAL_Purchase_01Nov (1.87x) to Caps_Only (8.37x)",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED, now at 2.04x last_30d ROAS (Rs7,982.25 spend, up from 1.77x/Rs9,200.66 last pass as the rolling 30d window drops out older active-period spend). The proposed destination, Caps_Only (120256301268690159), remains PAUSED (9.00x last_30d ROAS, Rs18,406.56 spend, essentially unchanged). Both source and destination are paused, so this budget shift has no live effect either way; recommend human review.",
+      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED, now at 2.25x last_30d ROAS (₹7,250.13 spend, up from 2.04x/₹7,982.25 last pass). The proposed destination, Caps_Only (120256301268690159), is ACTIVE today (₹99.73 spent so far today) and now shows 8.75x last_30d ROAS on ₹16,981.50 spend (down slightly from 9.00x/₹18,406.56, within normal variance). Source remains paused so this specific budget shift has no live effect until a human reactivates it; recommend review.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs285, and increases Caps_Only campaign daily budget from Rs810 to Rs910, via two ads_update_entity calls.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1950,7 +1951,7 @@
       "status": "pending",
       "createdAt": "2026-12-01T02:52:00.000Z",
       "lastReconfirmedAt": "2026-12-01T06:55:00.000Z",
-      "updatedAt": "2026-12-09T08:50:00.000Z"
+      "updatedAt": "2026-12-11T12:51:00.000Z"
     },
     {
       "id": "A-093",
