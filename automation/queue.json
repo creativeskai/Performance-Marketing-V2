@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:51:22.000Z",
+  "generatedAt": "2026-12-11T22:54:12.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -34,8 +34,8 @@
     "competitor_last_scrape": {
       "gully_labs_active_ads": 50,
       "lotto_sport_india_active_ads": 110,
-      "scraped_at": "2026-12-11T16:51:00.000Z",
-      "note": "2026-12-11T16:51:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs 44 -> 50 (+13.6%, unchanged within threshold); Lotto Sport India 109 -> 110 (+0.9%, unchanged within threshold). Neither crosses the 20% threshold -- no competitor-spike alert this pass."
+      "scraped_at": "2026-12-11T22:54:00.000Z",
+      "note": "2026-12-11T22:54:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs unchanged at 50; Lotto Sport India unchanged at 110. Neither crosses the 20% threshold -- no competitor-spike alert this pass."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1671,7 +1671,7 @@
       "module": "device-targeting",
       "tier": "approval",
       "title": "Restrict Retargeting_Overall to Android -- iPhone ROAS less than half of Android's at meaningful spend",
-      "reasoning": "Retargeting_Overall ad set (120255851467360159) shows a persistent device-ROAS gap on its last live data. IMPORTANT CHANGE this pass: the campaign (Retargeting_Overall, 120255851467340159) is now PAUSED (confirmed via live active-campaign list this pass) -- a targeting edit on an already-paused ad set has no live effect. Last live last_30d impression_device breakdown: android_smartphone 18.08x ROAS on Rs4,117.95 spend (30 purchases); iphone 2.12x ROAS on Rs2,215.40 spend (3 purchases). Recommend reviewing whether this campaign's pause is deliberate (see A-063/A-002/A-083) before approving a targeting change on a paused entity.",
+      "reasoning": "Retargeting_Overall ad set (120255851467360159) shows a persistent device-ROAS gap on its last live data. The campaign (Retargeting_Overall, 120255851467340159) remains PAUSED (confirmed via live active-campaign list this pass) -- a targeting edit on an already-paused ad set has no live effect. Fresh last_30d impression_device breakdown this pass: android_smartphone 15.01x ROAS on Rs2,212.01 spend (down from 18.08x/Rs4,117.95 as the window ages); iphone now shows 0 attributed purchases on Rs1,039.38 spend (ROAS unavailable, down from 2.12x/Rs2,215.40) -- the device gap persists and has widened. Recommend reviewing whether this campaign's pause is deliberate (see A-063/A-002/A-083) before approving a targeting change on a paused entity.",
       "actionSummary": "Adds \"user_os\":[\"Android\"] to the Retargeting_Overall ad set's targeting, restricting delivery to Android devices only and stopping spend on the lower-ROAS iPhone segment. Per Meta API behavior, this non-trivial targeting edit on a live ad set will force-pause it; it would need to be manually reactivated after approval.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1689,7 +1689,7 @@
       "status": "pending",
       "createdAt": "2026-11-11T16:50:00.000Z",
       "lastRefreshedAt": "2026-11-16T22:53:00.000Z",
-      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
       "updatedAt": "2026-11-24T02:53:00.000Z"
     },
     {
@@ -1719,7 +1719,7 @@
       },
       "status": "pending",
       "createdAt": "2026-11-22T00:52:50.000Z",
-      "lastReconfirmedAt": "2026-12-11T20:51:22.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
       "updatedAt": "2026-12-11T20:51:22.000Z"
     },
     {
@@ -1727,7 +1727,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs150/day from KAGE_TOF_LAL_Purchase_01Nov (1.81x/30d, 11.48x/7d) to Retargeting_Overall -- SEE AL-3972 before approving",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED -- now at 2.25x last_30d ROAS (₹7,250.13 spend, continuing to drift up from 2.04x/₹7,982.25 as the rolling 30d window drops out older active-period spend). The proposed destination, Retargeting_Overall (campaign 120255851467340159), also remains PAUSED (7.74x last_30d ROAS on ₹4,455.25 spend, down from 9.30x/₹4,814.82 as its own window rolls). Both source and destination are still paused -- this proposal remains fully moot until a human reactivates one side or the other. See AL-4069, A-063/A-091 family before approving.",
+      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED -- now at 2.34x last_30d ROAS (Rs6,989.67 spend, continuing to drift as the rolling 30d window drops out older active-period spend). The proposed destination, Retargeting_Overall (campaign 120255851467340159), also remains PAUSED (7.97x last_30d ROAS on Rs4,327.04 spend). Both source and destination are still paused -- this proposal remains fully moot until a human reactivates one side or the other. See AL-4069, A-063/A-091 family before approving.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs235, and increases Retargeting_Overall campaign daily budget from Rs250 to Rs400, via two ads_update_entity calls (both campaign-level, CBO).",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1749,7 +1749,7 @@
       },
       "status": "pending",
       "createdAt": "2026-11-23T10:51:00.000Z",
-      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
       "updatedAt": "2026-12-11T12:51:00.000Z"
     },
     {
@@ -1814,14 +1814,14 @@
       },
       "status": "pending",
       "createdAt": "2026-11-25T16:52:54.000Z",
-      "lastReconfirmedAt": "2026-11-30T06:46:43.000Z"
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z"
     },
     {
       "id": "A-087",
       "module": "device-targeting",
       "tier": "approval",
       "title": "Restrict KAGE_TOF_LAL_Purchase_01Nov to Android -- iPhone has 0 purchases on meaningful spend",
-      "reasoning": "UPDATE this pass: the parent campaign, KAGE_TOF_LAL_Purchase_01Nov, flipped ACTIVE->PAUSED today (2026-12-05, part of a 3-campaign batch pause -- see AL-4069), so a targeting edit on its KAGE_LAL_Stack_Purch3_Video2_IGEng2 ad set (120256662648740159) now has no live effect. Last live last_30d impression_device breakdown before the pause: android_smartphone 2.92x ROAS on Rs5,594.30 spend; iphone still 0 attributed purchases on Rs3,068.17 spend (ROAS not available) -- same pattern as A-081/A-083 family. Recommend reviewing whether this campaign's pause is deliberate before approving a targeting change on a now-paused entity.",
+      "reasoning": "UPDATE this pass: the parent campaign, KAGE_TOF_LAL_Purchase_01Nov, remains PAUSED, so a targeting edit on its KAGE_LAL_Stack_Purch3_Video2_IGEng2 ad set (120256662648740159) still has no live effect. Fresh last_30d impression_device breakdown this pass: android_smartphone 3.68x ROAS on Rs4,436.66 spend; iphone still 0 attributed purchases on Rs2,511.18 spend (ROAS not available) -- same device gap as the A-081/A-083 family. Recommend reviewing whether this campaign's pause is deliberate before approving a targeting change on a now-paused entity.",
       "actionSummary": "Adds \"user_os\":[\"Android\"] to the KAGE_LAL_Stack_Purch3_Video2_IGEng2 ad set's targeting, restricting delivery to Android devices only. Per Meta API behavior, this non-trivial targeting edit on a live ad set will force-pause it; it would need to be manually reactivated after approval.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1838,7 +1838,7 @@
       },
       "status": "pending",
       "createdAt": "2026-11-26T06:51:22.000Z",
-      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z"
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z"
     },
     {
       "id": "A-088",
@@ -1866,7 +1866,7 @@
       "module": "placement-optimization",
       "tier": "approval",
       "title": "Restrict BOF2_FeedStories (Sneakers_BOF_v2_Placement_Split_12Oct) away from Facebook Reels -- 0 attributed purchases on real spend",
-      "reasoning": "Fresh last_30d publisher_platform/platform_position breakdown this pass on BOF2_FeedStories (120256322973880159, under Sneakers_BOF_v2_Placement_Split_12Oct, still ACTIVE): Facebook Reels placement shows ₹850.69 spend with 0 attributed purchases (purchase_roas unavailable) -- trigger condition unchanged and persists (window rolled down from ₹957.92 as older high-spend days dropped out of the 30d window, but purchase count is still zero). Instagram Reels (₹27,260.99 spend) converts at 3.40x and Instagram Feed (₹5,338.49) at 6.76x in the same window, for comparison. Placements remain controlled via the ad set's raw `page_types` field (contains `mobile-fb-reels` for Facebook Reels); Advantage+ Audience stays on and untouched.",
+      "reasoning": "Fresh last_30d publisher_platform/platform_position breakdown this pass on BOF2_FeedStories (120256322973880159, under Sneakers_BOF_v2_Placement_Split_12Oct, still ACTIVE): Facebook Reels placement shows Rs836.49 spend with 0 attributed purchases (purchase_roas unavailable) -- trigger condition unchanged and persists. Instagram Reels (Rs26,772.03 spend) converts at 3.46x and Instagram Feed (Rs5,212.56) at 6.93x in the same window, for comparison. Placements remain controlled via the ad set's raw `page_types` field (contains `mobile-fb-reels` for Facebook Reels); Advantage+ Audience stays on and untouched.",
       "actionSummary": "Removes `mobile-fb-reels` (Facebook Reels) from BOF2_FeedStories' `page_types` placement list, stopping delivery into that specific placement while leaving every other placement, audience, and budget setting on the ad set unchanged.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1884,7 +1884,7 @@
       },
       "status": "pending",
       "createdAt": "2026-11-30T02:55:00.000Z",
-      "lastReconfirmedAt": "2026-11-30T19:05:00.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
       "updatedAt": "2026-12-11T12:51:00.000Z"
     },
     {
@@ -1903,14 +1903,15 @@
         }
       },
       "status": "pending",
-      "createdAt": "2026-12-01T00:52:00.000Z"
+      "createdAt": "2026-12-01T00:52:00.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z"
     },
     {
       "id": "A-091",
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Retargeting_Overall -- 7.74x last_30d / 9.51x lifetime ROAS, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120255851467340159: last_30d purchase_roas 7.74x on Rs4,455.25 spend (down from 11.15x at proposal creation, but still well above the 3.0x threshold); lifetime purchase_roas 9.51x on Rs19,325.81 total spend.",
+      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall): last_30d purchase_roas is now 7.97x on Rs4,327.04 spend (down from 7.74x/Rs4,455.25 at the prior pass as the rolling window drops older spend, still well above the 3.0x threshold). Lifetime purchase_roas remains 9.51x on Rs19,325.81 total spend.",
       "actionSummary": "Reactivates campaign 120255851467340159 (Retargeting_Overall) via ads_activate_entity. Ad set and budget remain at their last-set values -- no budget change bundled in this proposal.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1922,14 +1923,14 @@
       },
       "status": "pending",
       "createdAt": "2026-12-01T00:52:00.000Z",
-      "lastReconfirmedAt": "2026-12-10T22:52:47.000Z"
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z"
     },
     {
       "id": "A-092",
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs100/day from KAGE_TOF_LAL_Purchase_01Nov (1.87x) to Caps_Only (8.37x)",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED, now at 2.25x last_30d ROAS (₹7,250.13 spend, up from 2.04x/₹7,982.25 last pass). The proposed destination, Caps_Only (120256301268690159), is ACTIVE today (₹99.73 spent so far today) and now shows 8.75x last_30d ROAS on ₹16,981.50 spend (down slightly from 9.00x/₹18,406.56, within normal variance). Source remains paused so this specific budget shift has no live effect until a human reactivates it; recommend review.",
+      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED, now at 2.34x last_30d ROAS (Rs6,989.67 spend). The proposed destination, Caps_Only (120256301268690159), is ACTIVE today and now shows 8.87x last_30d ROAS on Rs16,516.00 spend (consistent with sibling proposal A-082). Source remains paused so this specific budget shift has no live effect until a human reactivates it; recommend review.",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs285, and increases Caps_Only campaign daily budget from Rs810 to Rs910, via two ads_update_entity calls.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1951,7 +1952,7 @@
       },
       "status": "pending",
       "createdAt": "2026-12-01T02:52:00.000Z",
-      "lastReconfirmedAt": "2026-12-01T06:55:00.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
       "updatedAt": "2026-12-11T12:51:00.000Z"
     },
     {
@@ -1990,7 +1991,8 @@
         }
       },
       "status": "pending",
-      "createdAt": "2026-12-09T15:10:00.000Z"
+      "createdAt": "2026-12-09T15:10:00.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z"
     },
     {
       "id": "A-095",
@@ -2008,7 +2010,8 @@
         }
       },
       "status": "pending",
-      "createdAt": "2026-12-09T22:55:00.000Z"
+      "createdAt": "2026-12-09T22:55:00.000Z",
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z"
     },
     {
       "id": "A-096",
