@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:51:36.000Z",
+  "generatedAt": "2026-12-11T06:50:28.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38861,7 +38861,7 @@
       "id": "AL-4078",
       "module": "anomaly",
       "title": "Narrow-audience signal on 3 ad sets under the new Season End Sales campaigns",
-      "detail": "ads_insights_anomaly_signal (active_delivery_narrow_audience): SW_Action_ATC-IC_NoPurchase_3Creatives (120257330318060159, audience ~1,100-1,200) and SN_Action_ATC-IC_NoPurchase_5Models_DCO (120257330056450159, audience ~1,000-1,100), both under Season End Sales campaigns launched 2026-12-07/created today, plus the recurring WARM_T2_CONSIDER_PDP_90D (120256667271960159, audience ~16,400-19,300) already noted in prior passes. The two new ad sets are deliberate narrow retargeting/creative-test cells (ATC/IC non-purchasers) on brand-new, low-spend ad sets -- consistent with the account's existing engagement-tier segmentation pattern, not a delivery problem. No action needed.",
+      "detail": "ads_insights_anomaly_signal (active_delivery_narrow_audience), rechecked 2026-12-11 pass: now 2 ad sets flagged (down from 3) -- WARM_T2_CONSIDER_PDP_90D (120256667271960159, audience ~16,300-19,200, recurring) and SN_Action_ATC-IC_NoPurchase_5Models_DCO (120257330056450159, audience ~1,000-1,100). SW_Action_ATC-IC_NoPurchase_3Creatives no longer flagged (audience grew past the narrow threshold). Both remaining are deliberate narrow retargeting/creative-test cells on low-spend ad sets, consistent with the account's existing engagement-tier segmentation pattern, not a delivery problem. No action needed.",
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-10T20:55:00.000Z"
