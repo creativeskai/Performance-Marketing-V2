@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T08:51:04.000Z",
+  "generatedAt": "2026-12-13T10:52:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38909,6 +38909,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-10T20:55:00.000Z"
+    },
+    {
+      "id": "AL-4079",
+      "module": "lookalike-refresh",
+      "title": "LAL6_Purchasers180D_13Dec create failed -- duplicate-lookalike error persists even at 7%",
+      "detail": "LAL5_Purchasers180D_29Nov (120257136903750159) turned 14 days old today (built 2026-11-29), triggering a refresh per settings.lookalike_refresh_days=14; source audience 'Purchasers 180D' (120255823280550159) is still unchanged at ~20 members, so this was purely age-driven. ads_create_custom_audience (LOOKALIKE, origin Purchasers 180D, ratio 0.07) failed with error_code 2654 (duplicate lookalike -- same error that has blocked every ratio 1-6% on this source/country/size since 2026-09-15). Per policy, not retried again this pass. LAL5 remains the active baseline; no targeting changed. Next pass should try ratio 0.08 (next unused value) or a human should consider widening/resetting the source audience, since Purchasers 180D has stayed flat at ~20 members for 3 months and may be running out of viable untried ratios soon.",
+      "severity": "medium",
+      "dismissed": false,
+      "createdAt": "2026-12-13T10:52:00.000Z"
     }
   ],
   "log": [
@@ -63241,6 +63250,24 @@
       "detail": null,
       "tier": "approval",
       "executedAt": "2026-12-13T08:51:04.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "lookalike-refresh: attempted ads_create_custom_audience 'LAL6_Purchasers180D_13Dec' (LOOKALIKE, origin Purchasers 180D 120255823280550159, ratio 0.07) -- failed",
+      "result": "failed",
+      "previousState": {
+        "active_lookalike": "LAL5_Purchasers180D_29Nov (120257136903750159), built 2026-11-29, ratio 0.06, unchanged by this failed attempt",
+        "source_audience_size": "Purchasers 180D (120255823280550159): approximate_count ~20, unchanged"
+      },
+      "detail": {
+        "error_category": "VALIDATION",
+        "error_message": "Failed to create custom audience",
+        "error_code": "2654",
+        "error_subcode": null,
+        "is_retryable": false
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-13T10:52:00.000Z"
     }
   ],
   "creativeTags": {
