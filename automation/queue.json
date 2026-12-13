@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:49:23.000Z",
+  "generatedAt": "2026-12-13T06:58:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after \u20b9500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is \u20b91,500, not \u20b9500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -34,8 +34,8 @@
     "competitor_last_scrape": {
       "gully_labs_active_ads": 50,
       "lotto_sport_india_active_ads": 102,
-      "scraped_at": "2026-12-13T04:49:23.000Z",
-      "note": "2026-12-13T04:49:23.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs unchanged at 50; Lotto Sport India unchanged at 102. Neither crosses the 20% threshold -- no competitor-spike alert. Full sweep this pass: hard-spend-circuit-breaker -- today spend Rs1,304.46 vs Rs7,000 ceiling, no breach; circuitBreaker.tripped stays true/unresolved since 2026-10-10, A-063 still pending, no auto-resume. Pixel quality gate: composite EMQ 6.1-9.0 across tracked web events (dataset 833131719490535), unchanged, above pixel_quality_min_match_rate=0.6 -- ROAS modules not suppressed. purchaser-exclusion: fresh targeting fetch on all 9 active ad sets across the 4 active campaigns (Season End Sales - Sneakers x4, Sneakers_BOF_v2_Placement_Split_12Oct x2, Season End Sales - Sweatshirts x2, Caps_Only x1) -- all directly exclude Purchasers 180D (120255823280550159), compliant account-wide, no mutation needed. lookalike-refresh: LAL5_Purchasers180D_29Nov (120257136903750159) ~13.75 days old, still under the 14-day threshold; source Purchasers 180D unchanged at 20 members -- not due. hook-angle-tagging: checked all 25 active-ad creative_ids against queue.json.creativeTags -- all already have entries, nothing new to tag this pass. anomaly: same recurring active_delivery_narrow_audience signal on WARM_T2_CONSIDER_PDP_90D (AL-4054), not re-alerted. No learning-phase-stuck (learning_stage_info empty on all 9 active ad sets -- none currently in learning). No frequency fatigue (max 1.46 vs fatigue_frequency_threshold=3). Pending reactivate-winner/budget-reallocation/device/placement proposals (A-78,A-81 to A-96) reconfirmed unchanged, no status drift. No new triggers found this pass."
+      "scraped_at": "2026-12-13T06:58:00.000Z",
+      "note": "2026-12-13T06:58:00.000Z pass (page_id-filtered, page_ids=['107479854297817']/['426015150606378'], countries=IN, ad_active_status=ACTIVE): Gully Labs unchanged at 50 (capped at search limit=50, methodology still unreliable per AL-4061); Lotto Sport India unchanged at 102. Neither crosses the 20% threshold -- no competitor-spike alert. Full sweep this pass: hard-spend-circuit-breaker -- today spend Rs1,664.40 vs Rs7,000 ceiling, no breach; circuitBreaker.tripped stays true/unresolved since 2026-10-10, A-063 still pending, no auto-resume. Also recovered 4 prior passes' commits (b2e5bda..0d23964) that had been stranded on a detached HEAD and never pushed to origin/main -- fast-forwarded main and pushed before this pass's work. Pixel quality gate: composite EMQ 6.1-9.0 across tracked web events (dataset 833131719490535), unchanged, above pixel_quality_min_match_rate=0.6 -- ROAS modules not suppressed. purchaser-exclusion: fresh targeting fetch on all 9 active ad sets across the 4 active campaigns -- all exclude Purchasers 180D, compliant. lookalike-refresh: LAL5_Purchasers180D_29Nov ~13.83 days old, still under the 14-day threshold (due within hours, not this pass); source Purchasers 180D audience unchanged. hook-angle-tagging: all 25 active-ad creative_ids already tagged. learning-phase-stuck: none of the 9 active ad sets in learning. creative-fatigue: max frequency 1.57, well under threshold=3. anomaly: same recurring active_delivery_narrow_audience signal on WARM_T2_CONSIDER_PDP_90D (AL-4054), not re-alerted. budget-reallocation: found a genuinely new, currently-active ROAS gap (Season End Sales - Sweatshirts' SW_Consider ad set 2.50x/7d vs Sneakers_BOF_v2's BOF2_FeedStories ad set 6.41x/7d, budget-constrained) -- opened A-097. Closed out A-082/A-083/A-092 as moot: their source campaigns (Fudoshin_MOF_BOF_Carousel_16Nov, KAGE_TOF_LAL_Purchase_01Nov) are now PAUSED, same pattern as A-076. Other pending reactivate-winner/device/placement proposals reconfirmed unchanged, no status drift. No new triggers beyond the above."
     },
     "audience_label_corrections": {
       "120249907176770159": "ATC_180D -- NOT a purchaser audience (cart-adders, event=AddToCart, retention 180 days). Verified 2026-09-14, reconfirmed 2026-09-20. Superseded note: earlier passes said the account had NO purchaser audience at all -- that's now out of date. See the 120255823280550159 (Purchasers 180D) entry above, created 2026-09-15, which IS a genuine purchaser audience and is already in use for exclusion + lookalike.",
@@ -1697,7 +1697,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs100/day from Fudoshin_MOF_BOF_Carousel_16Nov (0.98x) to Caps_Only (8.16x)",
-      "reasoning": "Fudoshin_MOF_BOF_Carousel_16Nov remains PAUSED at 1.04x last_30d ROAS (Rs4,707.02 spend, unchanged -- a paused campaign accrues no new spend). The destination, Caps_Only, is ACTIVE and now shows 8.87x last_30d ROAS on Rs16,516.00 spend (down slightly from 9.00x/Rs18,406.56 two passes ago, in the same normal range already tracked on sibling proposal A-092). Both source and destination still differ in live/paused state from when this was written; recommend human review alongside A-092 before approving either.",
+      "reasoning": "CLOSED OUT 2026-12-13T06:58:00.000Z pass: Fudoshin_MOF_BOF_Carousel_16Nov (120256919246040159) is now PAUSED (source ad set FUD_TierI_Cool_MOF_BOF_Men22-44 (120256919304320159) is under this campaign; direct fetch shows campaign effective_status PAUSED) -- there is no live delivery to shift budget away from, same pattern as A-076. No Meta API call made; rejected as stale rather than approved or executed. See A-097 for a fresh budget-reallocation proposal against the account's current actual ROAS gap among the 4 currently-active campaigns (Season End Sales - Sweatshirts vs Sneakers_BOF_v2_Placement_Split_12Oct).",
       "actionSummary": "Reduces FUD_TierI_Cool_MOF_BOF_Men22-44 ad set daily budget from Rs200 to Rs100, and increases Caps_Only campaign daily budget from Rs900 to Rs1,000, via two ads_update_entity calls.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1717,17 +1717,18 @@
           }
         }
       },
-      "status": "pending",
+      "status": "rejected",
       "createdAt": "2026-11-22T00:52:50.000Z",
       "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
-      "updatedAt": "2026-12-11T20:51:22.000Z"
+      "updatedAt": "2026-12-11T20:51:22.000Z",
+      "resolvedAt": "2026-12-13T06:58:00.000Z"
     },
     {
       "id": "A-083",
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs150/day from KAGE_TOF_LAL_Purchase_01Nov (1.81x/30d, 11.48x/7d) to Retargeting_Overall -- SEE AL-3972 before approving",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED -- now at 2.34x last_30d ROAS (Rs6,989.67 spend, continuing to drift as the rolling 30d window drops out older active-period spend). The proposed destination, Retargeting_Overall (campaign 120255851467340159), also remains PAUSED (7.97x last_30d ROAS on Rs4,327.04 spend). Both source and destination are still paused -- this proposal remains fully moot until a human reactivates one side or the other. See AL-4069, A-063/A-091 family before approving.",
+      "reasoning": "CLOSED OUT 2026-12-13T06:58:00.000Z pass: KAGE_TOF_LAL_Purchase_01Nov (120256662646110159) is now PAUSED (direct fetch shows campaign effective_status PAUSED) -- there is no live delivery to shift budget away from, same pattern as A-076. No Meta API call made; rejected as stale rather than approved or executed. See A-097 for a fresh budget-reallocation proposal against the account's current actual ROAS gap among the 4 currently-active campaigns (Season End Sales - Sweatshirts vs Sneakers_BOF_v2_Placement_Split_12Oct).",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs235, and increases Retargeting_Overall campaign daily budget from Rs250 to Rs400, via two ads_update_entity calls (both campaign-level, CBO).",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1747,10 +1748,11 @@
           }
         }
       },
-      "status": "pending",
+      "status": "rejected",
       "createdAt": "2026-11-23T10:51:00.000Z",
       "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
-      "updatedAt": "2026-12-11T12:51:00.000Z"
+      "updatedAt": "2026-12-11T12:51:00.000Z",
+      "resolvedAt": "2026-12-13T06:58:00.000Z"
     },
     {
       "id": "A-084",
@@ -1930,7 +1932,7 @@
       "module": "budget-reallocation",
       "tier": "approval",
       "title": "Shift Rs100/day from KAGE_TOF_LAL_Purchase_01Nov (1.87x) to Caps_Only (8.37x)",
-      "reasoning": "UPDATE this pass: KAGE_TOF_LAL_Purchase_01Nov remains PAUSED, now at 2.34x last_30d ROAS (Rs6,989.67 spend). The proposed destination, Caps_Only (120256301268690159), is ACTIVE today and now shows 8.87x last_30d ROAS on Rs16,516.00 spend (consistent with sibling proposal A-082). Source remains paused so this specific budget shift has no live effect until a human reactivates it; recommend review.",
+      "reasoning": "CLOSED OUT 2026-12-13T06:58:00.000Z pass: KAGE_TOF_LAL_Purchase_01Nov (120256662646110159) is now PAUSED (direct fetch shows campaign effective_status PAUSED) -- there is no live delivery to shift budget away from, same pattern as A-076. No Meta API call made; rejected as stale rather than approved or executed. See A-097 for a fresh budget-reallocation proposal against the account's current actual ROAS gap among the 4 currently-active campaigns (Season End Sales - Sweatshirts vs Sneakers_BOF_v2_Placement_Split_12Oct).",
       "actionSummary": "Reduces KAGE_TOF_LAL_Purchase_01Nov campaign daily budget from Rs385 to Rs285, and increases Caps_Only campaign daily budget from Rs810 to Rs910, via two ads_update_entity calls.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1950,10 +1952,11 @@
           }
         }
       },
-      "status": "pending",
+      "status": "rejected",
       "createdAt": "2026-12-01T02:52:00.000Z",
       "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
-      "updatedAt": "2026-12-11T12:51:00.000Z"
+      "updatedAt": "2026-12-11T12:51:00.000Z",
+      "resolvedAt": "2026-12-13T06:58:00.000Z"
     },
     {
       "id": "A-093",
@@ -2034,6 +2037,38 @@
       "createdAt": "2026-12-10T00:50:00.000Z",
       "lastReconfirmedAt": "2026-12-11T20:51:22.000Z",
       "updatedAt": "2026-12-11T20:51:22.000Z"
+    },
+    {
+      "id": "A-097",
+      "module": "budget-reallocation",
+      "tier": "approval",
+      "title": "Shift Rs100/day from SW_Consider_CollectionViewers+IGVisitors_DCO (2.50x/7d) to BOF2_FeedStories (6.41x/7d) -- new ROAS gap among active campaigns",
+      "reasoning": "Fresh last_7d pull this pass: Season End Sales - Sweatshirts' SW_Consider_CollectionViewers+IGVisitors_DCO ad set (120257273878670159) is running 2.50x purchase_roas on Rs1,199.33/7d spend against a Rs250/day daily_budget; Sneakers_BOF_v2_Placement_Split_12Oct's BOF2_FeedStories ad set (120256322973880159) is running 6.41x on Rs4,406.55/7d spend against a Rs600/day daily_budget and is spending near that cap (budget-constrained, not demand-limited). Gap ratio ~2.56x, above budget_reallocation_min_roas_gap (1.5x+). Both ad sets belong to campaigns that are currently ACTIVE (one of only 4 active campaigns on the account right now), unlike A-082/A-083/A-092 which targeted now-PAUSED campaigns and were closed out as moot this same pass. Caps_Only (8.92x/30d, 15.69x/7d) was considered as an alternate reallocation target but is demand-limited, not budget-limited -- it spent only ~Rs82/day of its Rs300/day cap over the last 7d -- so shifting more budget there would likely not convert into extra spend or purchases; BOF2_FeedStories is the better target since it is already spending near its cap and has room to convert extra budget into results.",
+      "actionSummary": "Shift Rs100/day in daily_budget from SW_Consider_CollectionViewers+IGVisitors_DCO (Rs250->Rs150/day) to BOF2_FeedStories (Rs600->Rs700/day).",
+      "metaAction": {
+        "tool": "ads_update_entity",
+        "params": {
+          "ad_account_id": "704523148804803",
+          "entity_id": "120257273878670159",
+          "entity_type": "ad_set",
+          "fields": {
+            "daily_budget": 15000
+          }
+        },
+        "followUp": {
+          "tool": "ads_update_entity",
+          "params": {
+            "ad_account_id": "704523148804803",
+            "entity_id": "120256322973880159",
+            "entity_type": "ad_set",
+            "fields": {
+              "daily_budget": 70000
+            }
+          }
+        }
+      },
+      "status": "pending",
+      "createdAt": "2026-12-13T06:58:00.000Z"
     }
   ],
   "alerts": [
@@ -38858,8 +38893,8 @@
       "id": "AL-4077",
       "module": "self-audit-check",
       "title": "queue.json bloat is recurring: 298 near-duplicate campaign-consolidation-watch alerts and 1,468+ generic 'Full module sweep' log entries",
-      "detail": "automation/queue.json is 6.3MB on disk this pass (4,075 alerts, 1,578 log entries) -- past the ~6MB/4,000-alert/1,400-log-entry size that AL-3963 flagged on 2026-11-26, which led to the anti-bloat correction in ROUTINE.md ('a module that finds nothing new and nothing changed writes nothing'). Two concrete patterns are still violating that rule: (1) campaign-consolidation-watch (module 11) has written 'No duplicate campaign targeting detected' as a fresh alert on effectively every pass -- 298 occurrences total, none dismissed, almost all saying the same thing; (2) the `log` array has 1,468+ non-mutation entries titled 'Full module sweep this pass (all 35 modules evaluated per ROUTINE.md...)' with result:success and no proposalId/module-specific detail -- this is the same per-pass run-summary pattern the correction banned for alerts, just happening in `log` instead. This pass intentionally did not add either kind of entry. Recommend: (a) a one-time cleanup pass that deletes the 'No duplicate campaign targeting detected' alerts and the 'Full module sweep this pass' log entries (or archives them outside queue.json), and (b) tightening ROUTINE.md step 5/6 to explicitly cover `log`, not just `alerts`/`proposals`, so routine passes stop writing a no-op record of having run.",
-      "severity": "medium",
+      "detail": "UPDATE 2026-12-13T06:58:00.000Z: still unaddressed. automation/queue.json is now 6.67MB on disk (4078 alerts, 1594 log entries), up from 6.3MB/4,075 alerts/1,578 log entries when this alert was first raised 2026-12-10. The recommended one-time cleanup (delete the ~298 near-duplicate 'No duplicate campaign targeting detected' campaign-consolidation-watch alerts and the ~1,468 generic 'Full module sweep this pass' log entries with no proposalId/mutation detail) has not been done across 3+ days and roughly 36 runs since. Escalating to high: this is now large enough to risk slow reads/writes on every automation pass and in the dashboard's in-app approval flow (GitHub Contents API has file-size limits). Recommend a human approve a one-time cleanup pass (or a dedicated session) to prune these specific entry types -- this routine pass did not perform the cleanup itself since it rewrites/removes a large block of historical audit-trail entries, which this run's mandate does not clearly cover without explicit sign-off.",
+      "severity": "high",
       "dismissed": false,
       "createdAt": "2026-12-10T10:52:00.000Z"
     },
@@ -63128,6 +63163,48 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-10T20:52:00.000Z"
+    },
+    {
+      "proposalId": "A-082",
+      "action": "budget-reallocation: closed out A-082 as moot. Its source campaign Fudoshin_MOF_BOF_Carousel_16Nov (120256919246040159) is now PAUSED -- no live delivery to shift budget away from. No Meta API call made; rejected as stale rather than approved or executed.",
+      "result": "rejected",
+      "previousState": {
+        "status": "pending"
+      },
+      "detail": {
+        "campaign_status_checked": "PAUSED",
+        "campaign_id": "120256919246040159"
+      },
+      "tier": "approval",
+      "executedAt": "2026-12-13T06:58:00.000Z"
+    },
+    {
+      "proposalId": "A-083",
+      "action": "budget-reallocation: closed out A-083 as moot. Its source campaign KAGE_TOF_LAL_Purchase_01Nov (120256662646110159) is now PAUSED -- no live delivery to shift budget away from. No Meta API call made; rejected as stale rather than approved or executed.",
+      "result": "rejected",
+      "previousState": {
+        "status": "pending"
+      },
+      "detail": {
+        "campaign_status_checked": "PAUSED",
+        "campaign_id": "120256662646110159"
+      },
+      "tier": "approval",
+      "executedAt": "2026-12-13T06:58:00.000Z"
+    },
+    {
+      "proposalId": "A-092",
+      "action": "budget-reallocation: closed out A-092 as moot. Its source campaign KAGE_TOF_LAL_Purchase_01Nov (120256662646110159) is now PAUSED -- no live delivery to shift budget away from. No Meta API call made; rejected as stale rather than approved or executed.",
+      "result": "rejected",
+      "previousState": {
+        "status": "pending"
+      },
+      "detail": {
+        "campaign_status_checked": "PAUSED",
+        "campaign_id": "120256662646110159"
+      },
+      "tier": "approval",
+      "executedAt": "2026-12-13T06:58:00.000Z"
     }
   ],
   "creativeTags": {
