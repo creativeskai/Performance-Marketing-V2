@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T10:52:00.000Z",
+  "generatedAt": "2026-12-13T12:45:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38918,6 +38918,15 @@
       "severity": "medium",
       "dismissed": false,
       "createdAt": "2026-12-13T10:52:00.000Z"
+    },
+    {
+      "id": "AL-4080",
+      "module": "anomaly",
+      "title": "Narrow-audience signal returns on WARM_T2_CONSIDER_PDP_90D",
+      "detail": "ads_insights_anomaly_signal flags WARM_T2_CONSIDER_PDP_90D (120256667271960159, under active campaign Sneakers_BOF_v2_Placement_Split_12Oct) as actively delivering with a narrow estimated audience (15,700-18,500). This cleared as of the 2026-12-10T20:55 pass (AL-4078) and has now reappeared. Consistent with the account's established read on this ad set (AL-4005): deliberate engagement-tier segmentation (WARM T1-T4), not a targeting mistake. No action taken -- informational only.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-13T12:45:00.000Z"
     }
   ],
   "log": [
