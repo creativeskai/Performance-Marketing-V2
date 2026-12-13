@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T14:46:00.000Z",
+  "generatedAt": "2026-12-13T16:51:13.149Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -1759,8 +1759,8 @@
       "id": "A-084",
       "module": "reactivate-winner",
       "tier": "approval",
-      "title": "Reactivate Fudoshin -- 7.02x lifetime ROAS, but last_30d has dropped back below the 3.0x threshold (CAUTION)",
-      "reasoning": "Campaign 120256520320990159 (Fudoshin): lifetime purchase_roas 7.02x on Rs6,410.17 spend (comfortably above the 3.0x threshold, unchanged). last_30d purchase_roas is now null (zero attributed purchases) on Rs1,121.38 spend (down from 2.60x/Rs1,407.92 at the prior pass, as the rolling window continues dropping the campaign's historical active days) -- the recent window has now fully rolled off real delivery. A human reviewing this should weigh the strong lifetime number against the now-empty recent window; left pending per ROUTINE.md.",
+      "title": "Reactivate Fudoshin -- 7.02x lifetime ROAS, but last_30d has no recorded purchases (CAUTION, worsened)",
+      "reasoning": "Fresh pull this pass (2026-12-13): Fudoshin (120256520320990159) lifetime purchase_roas 7.015255 (7.02x) on Rs6,410.17 lifetime spend, above the 3.0x reactivate_min_historic_roas threshold. last_30d now shows Rs1,121.38 spend with purchase_roas null -- zero recorded purchases in the last 30 days (previously some sub-3.0x value; has worsened further). CAUTION stands: lifetime performance alone would justify reactivation, but there is no recent-period purchase signal at all to corroborate it.",
       "actionSummary": "Reactivates campaign 120256520320990159 (Fudoshin) via ads_activate_entity. No budget change bundled -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1773,14 +1773,14 @@
       "status": "pending",
       "createdAt": "2026-11-23T16:54:05.000Z",
       "lastReconfirmedAt": "2026-12-11T20:51:22.000Z",
-      "updatedAt": "2026-12-11T20:51:22.000Z"
+      "updatedAt": "2026-12-13T16:51:13.149Z"
     },
     {
       "id": "A-085",
       "module": "reactivate-winner",
       "tier": "approval",
-      "title": "Reactivate Prospecting_JP2_Placement_Split_12Oct -- 3.15x last_30d / 4.83x lifetime ROAS, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct): last_30d purchase_roas is now 3.74x on Rs6,675.12 spend (down from 3.64x/Rs8,213.01 at the prior pass as the rolling window continues dropping older spend) -- still comfortably above the 3.0x threshold. Lifetime purchase_roas 4.83x on Rs41,727.52 total spend (unchanged).",
+      "title": "Reactivate Prospecting_JP2_Placement_Split_12Oct -- 3.74x last_30d / 4.83x lifetime ROAS, above the 3.0x reactivate threshold",
+      "reasoning": "Fresh pull this pass (2026-12-13): Prospecting_JP2_Placement_Split_12Oct (120256322877970159) last_30d purchase_roas 3.735364 (3.74x, up from 3.15x) on Rs6,675.12/30d spend; lifetime purchase_roas 4.827123 (4.83x) on Rs41,727.52 lifetime spend. Both windows remain above the 3.0x reactivate_min_historic_roas threshold, and the last_30d figure has strengthened since the prior pass.",
       "actionSummary": "Reactivates campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct) via ads_activate_entity. No budget change bundled in this proposal -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1793,7 +1793,7 @@
       "status": "pending",
       "createdAt": "2026-11-24T02:53:00.000Z",
       "lastReconfirmedAt": "2026-12-11T20:51:22.000Z",
-      "updatedAt": "2026-12-11T20:51:22.000Z"
+      "updatedAt": "2026-12-13T16:51:13.149Z"
     },
     {
       "id": "A-086",
@@ -1985,8 +1985,8 @@
       "id": "A-094",
       "module": "reactivate-winner",
       "tier": "approval",
-      "title": "Reactivate RT_Clean_PDP_ATC-IC_30Nov -- 3.38x lifetime ROAS, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120257151104820159 (RT_Clean_PDP_ATC-IC_30Nov) is PAUSED. Fresh pull this pass: last_30d and lifetime (date_preset=maximum) both show Rs3,306.73 spend, purchase_roas 4.13x (up from 3.38x at the prior pass as more attributed purchases came in) -- identical figures on both windows confirms this is the campaign's entire real delivery history, not a short hot streak diluted out of a longer lifetime. 4.13x clears settings.reactivate_min_historic_roas (>=3.0x).",
+      "title": "Reactivate RT_Clean_PDP_ATC-IC_30Nov -- 4.13x lifetime ROAS, above the 3.0x reactivate threshold",
+      "reasoning": "Fresh pull this pass (2026-12-13): RT_Clean_PDP_ATC-IC_30Nov (120257151104820159) lifetime purchase_roas 4.125505 (4.13x, up from 3.38x) on Rs3,306.73 lifetime spend -- this campaign launched 30 Nov so lifetime and last_30d are the same window. Above the 3.0x reactivate_min_historic_roas threshold, and the figure has strengthened since the prior pass.",
       "actionSummary": "Reactivates campaign 120257151104820159 (RT_Clean_PDP_ATC-IC_30Nov) via ads_activate_entity. No budget change bundled -- ad set(s) (incl. RT1_PDP_Viewers_30D) resume at their last-set budget/targeting; review and adjust budget separately if scaling beyond its prior Rs3,306.73 lifetime spend.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1998,7 +1998,8 @@
       },
       "status": "pending",
       "createdAt": "2026-12-09T15:10:00.000Z",
-      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z"
+      "lastReconfirmedAt": "2026-12-11T22:54:12.000Z",
+      "updatedAt": "2026-12-13T16:51:13.149Z"
     },
     {
       "id": "A-095",
@@ -2023,8 +2024,8 @@
       "id": "A-096",
       "module": "reactivate-winner",
       "tier": "approval",
-      "title": "Reactivate Prospecting_MATCHA_Purchase_27Oct -- 4.46x last_30d ROAS crosses threshold, but lifetime ROAS is only 1.48x (CAUTION)",
-      "reasoning": "Campaign 120256577948390159 (Prospecting_MATCHA_Purchase_27Oct): last_30d purchase_roas is now 7.00x on Rs1,126.80 spend (up from 5.55x/Rs1,423.26 at the prior pass as the rolling window continues dropping older low-performing days), well above the 3.0x threshold. Lifetime purchase_roas remains a weak 1.48x on Rs5,332.29 total spend (unchanged) -- the recent-period number may still be a short-lived spike, not a durable change. Left pending per ROUTINE.md as CAUTION.",
+      "title": "Reactivate Prospecting_MATCHA_Purchase_27Oct -- 7.00x last_30d ROAS crosses threshold, but lifetime ROAS is only 1.48x (CAUTION)",
+      "reasoning": "Fresh pull this pass (2026-12-13): Prospecting_MATCHA_Purchase_27Oct (120256577948390159) last_30d purchase_roas 7.004659 (7.00x, up from 4.46x) on Rs1,126.80/30d spend, crossing the 3.0x reactivate_min_historic_roas threshold more decisively than before. Lifetime purchase_roas remains 1.480199 (1.48x) on Rs5,332.29 lifetime spend, unchanged and still well below 3.0x. CAUTION stands: the recent-period number keeps improving but the lifetime track record is weak.",
       "actionSummary": "Activates campaign Prospecting_MATCHA_Purchase_27Oct via ads_activate_entity. No budget change.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -2039,7 +2040,7 @@
       "status": "pending",
       "createdAt": "2026-12-10T00:50:00.000Z",
       "lastReconfirmedAt": "2026-12-11T20:51:22.000Z",
-      "updatedAt": "2026-12-11T20:51:22.000Z"
+      "updatedAt": "2026-12-13T16:51:13.149Z"
     },
     {
       "id": "A-097",
