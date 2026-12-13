@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T12:45:00.000Z",
+  "generatedAt": "2026-12-13T14:46:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -1760,7 +1760,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Fudoshin -- 7.02x lifetime ROAS, but last_30d has dropped back below the 3.0x threshold (CAUTION)",
-      "reasoning": "Campaign 120256520320990159 (Fudoshin): lifetime purchase_roas 7.02x on Rs6,410.17 spend (comfortably above the 3.0x threshold). last_30d purchase_roas is now 2.60x on Rs1,407.92 spend (up from 2.22x/Rs1,650.59 at the prior pass as the rolling window drops older low-performing days) -- still below the 3.0x threshold. A human reviewing this should weigh the strong lifetime number against the weaker recent-period trend before approving.",
+      "reasoning": "Campaign 120256520320990159 (Fudoshin): lifetime purchase_roas 7.02x on Rs6,410.17 spend (comfortably above the 3.0x threshold, unchanged). last_30d purchase_roas is now null (zero attributed purchases) on Rs1,121.38 spend (down from 2.60x/Rs1,407.92 at the prior pass, as the rolling window continues dropping the campaign's historical active days) -- the recent window has now fully rolled off real delivery. A human reviewing this should weigh the strong lifetime number against the now-empty recent window; left pending per ROUTINE.md.",
       "actionSummary": "Reactivates campaign 120256520320990159 (Fudoshin) via ads_activate_entity. No budget change bundled -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1780,7 +1780,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Prospecting_JP2_Placement_Split_12Oct -- 3.15x last_30d / 4.83x lifetime ROAS, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct): last_30d purchase_roas is now 3.64x on Rs8,213.01 spend (up from 3.15x/Rs9,511.97 at the prior pass as the rolling window drops older spend) -- comfortably above the 3.0x threshold. Lifetime purchase_roas 4.83x on Rs41,727.52 total spend.",
+      "reasoning": "Campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct): last_30d purchase_roas is now 3.74x on Rs6,675.12 spend (down from 3.64x/Rs8,213.01 at the prior pass as the rolling window continues dropping older spend) -- still comfortably above the 3.0x threshold. Lifetime purchase_roas 4.83x on Rs41,727.52 total spend (unchanged).",
       "actionSummary": "Reactivates campaign 120256322877970159 (Prospecting_JP2_Placement_Split_12Oct) via ads_activate_entity. No budget change bundled in this proposal -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1850,7 +1850,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Prospecting_LAL1_Purchasers_14Oct -- 4.82x lifetime ROAS, but last_30d remains below the 3.0x threshold (CAUTION)",
-      "reasoning": "Campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct): last_30d purchase_roas is now 2.81x on Rs2,761.08 spend (up slightly from 2.65x/Rs2,926.11 at the prior pass) -- still below the 3.0x threshold. Lifetime purchase_roas remains a stronger 4.82x on Rs9,597.64 total spend. Left pending per ROUTINE.md -- a human should see both numbers before approving.",
+      "reasoning": "Campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct): last_30d purchase_roas is now 2.15x on Rs2,444.66 spend (down from 2.81x/Rs2,761.08 at the prior pass as the rolling window continues dropping older spend) -- still below the 3.0x threshold. Lifetime purchase_roas remains a stronger 4.82x on Rs9,597.64 total spend (unchanged). Left pending per ROUTINE.md -- a human should see both numbers before approving.",
       "actionSummary": "Reactivates campaign 120256355048910159 (Prospecting_LAL1_Purchasers_14Oct) via ads_activate_entity. No budget change bundled -- its ad sets keep their last-set budgets/targeting; review and adjust if scaling beyond its prior spend level.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1871,7 +1871,7 @@
       "module": "placement-optimization",
       "tier": "approval",
       "title": "Restrict BOF2_FeedStories (Sneakers_BOF_v2_Placement_Split_12Oct) away from Facebook Reels -- 0 attributed purchases on real spend",
-      "reasoning": "Fresh last_30d publisher_platform/platform_position breakdown this pass on BOF2_FeedStories (120256322973880159, under Sneakers_BOF_v2_Placement_Split_12Oct, still ACTIVE): Facebook Reels placement shows Rs836.49 spend with 0 attributed purchases (purchase_roas unavailable) -- trigger condition unchanged and persists. Instagram Reels (Rs26,772.03 spend) converts at 3.46x and Instagram Feed (Rs5,212.56) at 6.93x in the same window, for comparison. Placements remain controlled via the ad set's raw `page_types` field (contains `mobile-fb-reels` for Facebook Reels); Advantage+ Audience stays on and untouched.",
+      "reasoning": "Fresh last_30d publisher_platform/platform_position breakdown this pass on BOF2_FeedStories (120256322973880159, under Sneakers_BOF_v2_Placement_Split_12Oct, still ACTIVE): Facebook Reels placement shows Rs792.05 spend with 0 attributed purchases (purchase_roas unavailable) -- trigger condition unchanged and persists. Instagram Reels (Rs25,986.54 spend) converts at 3.57x and Instagram Feed (Rs4,965.87) at 7.27x in the same window, for comparison. Placements remain controlled via the ad set's raw `page_types` field (contains `mobile-fb-reels` for Facebook Reels); Advantage+ Audience stays on and untouched.",
       "actionSummary": "Removes `mobile-fb-reels` (Facebook Reels) from BOF2_FeedStories' `page_types` placement list, stopping delivery into that specific placement while leaving every other placement, audience, and budget setting on the ad set unchanged.",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -1916,7 +1916,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Retargeting_Overall -- 7.74x last_30d / 9.51x lifetime ROAS, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall): last_30d purchase_roas is now 7.97x on Rs4,327.04 spend (down from 7.74x/Rs4,455.25 at the prior pass as the rolling window drops older spend, still well above the 3.0x threshold). Lifetime purchase_roas remains 9.51x on Rs19,325.81 total spend.",
+      "reasoning": "Campaign 120255851467340159 (Retargeting_Overall): last_30d purchase_roas is now 8.27x on Rs4,173.96 spend (up from 7.97x/Rs4,327.04 at the prior pass), still well above the 3.0x threshold. Lifetime purchase_roas remains 9.51x on Rs19,325.81 total spend (unchanged).",
       "actionSummary": "Reactivates campaign 120255851467340159 (Retargeting_Overall) via ads_activate_entity. Ad set and budget remain at their last-set values -- no budget change bundled in this proposal.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -1986,7 +1986,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate RT_Clean_PDP_ATC-IC_30Nov -- 3.38x lifetime ROAS, above the 3.0x reactivate threshold",
-      "reasoning": "Campaign 120257151104820159 (RT_Clean_PDP_ATC-IC_30Nov) is PAUSED. Fresh pull this pass: lifetime (date_preset=maximum) amount_spent Rs3,306.73, purchase_roas 3.377258x -- matches its last_30d figures exactly (same numbers), so this is real, non-thin-volume delivery, not a short hot streak rolling out of a window. 3.38x clears settings.reactivate_min_historic_roas (>=3.0x). Checked for an existing proposal on this campaign first -- none found (not A-002/A-063/A-78/A-081..A-093); this is a new candidate surfaced by this pass's fresh campaign-level pull.",
+      "reasoning": "Campaign 120257151104820159 (RT_Clean_PDP_ATC-IC_30Nov) is PAUSED. Fresh pull this pass: last_30d and lifetime (date_preset=maximum) both show Rs3,306.73 spend, purchase_roas 4.13x (up from 3.38x at the prior pass as more attributed purchases came in) -- identical figures on both windows confirms this is the campaign's entire real delivery history, not a short hot streak diluted out of a longer lifetime. 4.13x clears settings.reactivate_min_historic_roas (>=3.0x).",
       "actionSummary": "Reactivates campaign 120257151104820159 (RT_Clean_PDP_ATC-IC_30Nov) via ads_activate_entity. No budget change bundled -- ad set(s) (incl. RT1_PDP_Viewers_30D) resume at their last-set budget/targeting; review and adjust budget separately if scaling beyond its prior Rs3,306.73 lifetime spend.",
       "metaAction": {
         "tool": "ads_activate_entity",
@@ -2024,7 +2024,7 @@
       "module": "reactivate-winner",
       "tier": "approval",
       "title": "Reactivate Prospecting_MATCHA_Purchase_27Oct -- 4.46x last_30d ROAS crosses threshold, but lifetime ROAS is only 1.48x (CAUTION)",
-      "reasoning": "Campaign 120256577948390159 (Prospecting_MATCHA_Purchase_27Oct): last_30d purchase_roas is now 5.55x on Rs1,423.26 spend (up from 4.46x/Rs1,768.42 at the prior pass as the rolling window drops older low-performing days), well above the 3.0x threshold. Lifetime purchase_roas remains a weak 1.48x on Rs5,332.29 total spend -- the recent-period number may still be a short-lived spike, not a durable change. Left pending with the same caution as before.",
+      "reasoning": "Campaign 120256577948390159 (Prospecting_MATCHA_Purchase_27Oct): last_30d purchase_roas is now 7.00x on Rs1,126.80 spend (up from 5.55x/Rs1,423.26 at the prior pass as the rolling window continues dropping older low-performing days), well above the 3.0x threshold. Lifetime purchase_roas remains a weak 1.48x on Rs5,332.29 total spend (unchanged) -- the recent-period number may still be a short-lived spike, not a durable change. Left pending per ROUTINE.md as CAUTION.",
       "actionSummary": "Activates campaign Prospecting_MATCHA_Purchase_27Oct via ads_activate_entity. No budget change.",
       "metaAction": {
         "tool": "ads_activate_entity",
