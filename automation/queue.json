@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:45:00.000Z",
+  "generatedAt": "2026-12-14T04:53:47.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after \u20b9500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is \u20b91,500, not \u20b9500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38927,7 +38927,7 @@
       "title": "Narrow-audience signal returns on WARM_T2_CONSIDER_PDP_90D",
       "detail": "ads_insights_anomaly_signal flags WARM_T2_CONSIDER_PDP_90D (120256667271960159, under active campaign Sneakers_BOF_v2_Placement_Split_12Oct) as actively delivering with a narrow estimated audience (15,700-18,500). This cleared as of the 2026-12-10T20:55 pass (AL-4078) and has now reappeared. Consistent with the account's established read on this ad set (AL-4005): deliberate engagement-tier segmentation (WARM T1-T4), not a targeting mistake. No action taken -- informational only.",
       "severity": "low",
-      "dismissed": false,
+      "dismissed": true,
       "createdAt": "2026-12-13T12:45:00.000Z"
     },
     {
@@ -38947,6 +38947,24 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-14T02:45:00.000Z"
+    },
+    {
+      "id": "AL-4083",
+      "module": "hard-spend-circuit-breaker",
+      "title": "Meta Ads MCP metrics backend outage this pass -- circuit breaker could not be verified, ROAS/spend modules skipped",
+      "detail": "This pass, every ads_get_ad_entities call that requested a metric field (amount_spent, impressions, purchase_roas, or the default field set, which includes amount_spent) failed with 'An unknown error occurred' or 'Service Unavailable' -- tried at ad_account, campaign and ad level, with and without date_preset/time_range/filtering, 9+ attempts across several minutes. Pure entity-attribute calls on the same tool (id/name/effective_status/targeting/campaign_id/creative_id) succeeded every time, as did ads_get_ad_accounts, ads_get_custom_audience and ads_get_dataset_quality -- so this is a scoped outage in the metrics/insights path of the Meta Ads MCP connection, not a broader connection failure. Practical effect: today's account spend could not be read, so the hard-spend-circuit-breaker module (module 15) could NOT verify whether settings.hard_spend_ceiling_inr (Rs7,000) was breached today -- this pass does not know and is not guessing. No pause action was taken either way (neither a new breach-triggered pause nor any assumption of safety). circuitBreaker object left untouched (still tripped:true from the 2026-10-10 trip, pending A-063, per ROUTINE.md's no-auto-resume rule -- unrelated to this outage). Every ROAS/spend-driven module this pass was skipped for the same reason (threshold-alerts, spend-pacing, pause-kill, reactivate-winner, budget-reallocation, placement-optimization, age-gender-auto-shift, geo-scaling/suppression/new-geo-testing, device-targeting, frequency-capping, creative-fatigue, dayparting, bid-strategy-adjustment, anomaly-root-cause's breakdown pulls, self-audit-check's drift comparison): none were evaluated against fresh numbers, none were reconfirmed or changed, all 13 pending proposals left exactly as they were. Modules not dependent on amount_spent/metrics DID run normally this pass: purchaser-exclusion (compliant, all 9 active ad sets exclude Purchasers 180D, verified via direct targeting fetch), lookalike-refresh (LAL5_Purchasers180D_29Nov ~15 days old, source audience still ~20, last rebuild attempt still within the 24h rate-limit window from 2026-12-13T10:52Z/AL-4079, correctly skipped again), hook-angle-tagging (all 25 active creatives already tagged, nothing new), pixel-quality gate (ads_get_dataset_quality succeeded, dedupe-key coverage for Purchase/PageView/cod_purchase events looks normal, no new degradation), anomaly signal (cleared this pass, see AL-4084), account composition (same 4 campaigns ACTIVE as last pass: Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Season End Sales - Sweatshirts, Season End Sales - Sneakers). Recommend: re-run the routine shortly to retry the metrics path, and if it is still down, check whether this is a known Meta Ads MCP incident. Until it recovers, this routine cannot see spend, ROAS, CPM/CTR/CPC, or pacing -- which blocks the account's most important safety net (the hard spend circuit breaker) from detecting a new breach today.",
+      "severity": "high",
+      "dismissed": false,
+      "createdAt": "2026-12-14T04:53:47.000Z"
+    },
+    {
+      "id": "AL-4084",
+      "module": "anomaly",
+      "title": "Narrow-audience signal cleared on WARM_T2_CONSIDER_PDP_90D",
+      "detail": "ads_insights_anomaly_signal returned 'No anomaly signal issues found' this pass (checked auction overlap, creative fatigue, narrow audience) -- the active_delivery_narrow_audience signal on WARM_T2_CONSIDER_PDP_90D flagged in AL-4080 (2026-12-13T12:45Z) and persisting through every pass since has cleared. AL-4080 marked dismissed.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-14T04:53:47.000Z"
     }
   ],
   "log": [
