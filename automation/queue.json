@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:45:00.000Z",
+  "generatedAt": "2026-12-14T20:45:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -2046,8 +2046,8 @@
       "id": "A-097",
       "module": "budget-reallocation",
       "tier": "approval",
-      "title": "Shift Rs100/day from SW_Consider_CollectionViewers+IGVisitors_DCO (2.01x/7d) to BOF2_FeedStories (8.28x/7d) -- ROAS gap widened",
-      "reasoning": "Fresh last_7d pull this pass (2026-12-13T20:50 UTC): SW_Consider_CollectionViewers+IGVisitors_DCO (120257273878670159) now running 2.01x purchase_roas on Rs1,490.68/7d spend against its Rs250/day daily_budget; BOF2_FeedStories (120256322973880159) now running 8.28x on Rs3,684.95/7d spend against its Rs600/day daily_budget. Gap ratio ~4.12x (up from ~2.56x at proposal creation), still well above budget_reallocation_min_roas_gap (1.5x+) -- same conclusion, stronger case. Both ad sets remain under currently-ACTIVE campaigns. No change to the proposed action.",
+      "title": "Shift Rs100/day from SW_Consider_CollectionViewers+IGVisitors_DCO (3.50x/7d) to BOF2_FeedStories (9.13x/7d) -- ROAS gap still wide",
+      "reasoning": "Fresh last_7d pull this pass (2026-12-14T20:45 UTC): SW_Consider_CollectionViewers+IGVisitors_DCO (120257273878670159) now running 3.50x purchase_roas on Rs1,689.25/7d spend against its Rs250/day daily_budget; BOF2_FeedStories (120256322973880159) now running 9.13x on Rs3,570.87/7d spend against its Rs600/day daily_budget. Gap ratio ~2.61x (narrower than the ~4.12x at the 2026-12-13T20:50 pass, since SW_Consider's ROAS improved), still well above budget_reallocation_min_roas_gap (1.5x+) -- same conclusion holds. Both ad sets remain under currently-ACTIVE campaigns. No change to the proposed action.",
       "actionSummary": "Shift Rs100/day in daily_budget from SW_Consider_CollectionViewers+IGVisitors_DCO (Rs250->Rs150/day) to BOF2_FeedStories (Rs600->Rs700/day).",
       "metaAction": {
         "tool": "ads_update_entity",
@@ -2073,7 +2073,7 @@
       },
       "status": "pending",
       "createdAt": "2026-12-13T06:58:00.000Z",
-      "lastRefreshedAt": "2026-12-13T20:50:00.000Z"
+      "lastRefreshedAt": "2026-12-14T20:45:00.000Z"
     }
   ],
   "alerts": [
@@ -63491,6 +63491,15 @@
       "detail": null,
       "tier": "auto",
       "executedAt": "2026-12-14T18:45:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules per ROUTINE.md, auto tier first) -- scheduled auto-tier run, ~2h after the 2026-12-14T18:45:00.000Z pass. hard-spend-circuit-breaker pre-check: ads_get_ad_entities (level=ad_account, date_preset=today) shows today's account spend Rs140.40 against the Rs7,000 ceiling -- no breach. circuitBreaker.tripped stays true (unresolved since 2026-10-10T16:50:00.000Z, ~65 days, pending human review of A-063); routine never auto-resumes, object left untouched. Pixel-quality gate (dataset 833131719490535): composite EMQ scores 6.1-8.7 across tracked web/custom events (PageView 6.1, ViewContent 6.1, InitiateCheckout 6.9, AddPaymentInfo 8.6, AddToCart 6.1, Purchase 8.7, prepaid_purchase 8.6, Search 6.1, SubscribedButtonClick 6.1, cod_purchase 8.7), all at/above settings.pixel_quality_min_match_rate (0.6) -- ROAS-based modules not suppressed. Account composition unchanged from the 18:45 pass: same 5 campaigns ACTIVE (KAI - End of Season Sale - Catalogue Push, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Season End Sales - Sweatshirts, Season End Sales - Sneakers), same 10 active ad sets. purchaser-exclusion: fresh direct targeting fetch on all 10 active ad sets confirms every one excludes Purchasers 180D (120255823280550159) in excluded_custom_audiences -- compliant account-wide, no mutation needed. lookalike-refresh: LAL7_Purchasers180D_14Dec (built 12:47:57Z this same UTC day, ratio 8%) is ~8h old, still within the 24h max_auto_actions_per_entity_per_day=1 rate limit for this source entity -- rebuild skipped this pass, no new alert (not a new condition; AL-4079 already covers the prior failure). Source audience 'Purchasers 180D' confirmed still exactly 20 members (unchanged) via ads_get_custom_audience; LAL5_Purchasers180D_29Nov remains the live serving baseline (~1,000 members, ACTIVE). hook-angle-tagging: spot-checked active ads' creative_ids against queue.json.creativeTags (616 entries) -- all present, nothing new to tag. anomaly: active_delivery_narrow_audience persists on WARM_T2_CONSIDER_PDP_90D (audience size 14,100-16,500) -- already alerted (AL-4084/AL-4085), not re-alerted (dedup, no materially new numbers). learning-phase-stuck: none of the 10 active ad sets show a stuck learning_stage_info. frequency-capping/creative-fatigue: all active ad sets show last_7d frequency 1.11-1.61, well under fatigue_frequency_threshold=3 -- no alert. Active sales-campaign ROAS all healthy this pass (last_14d purchase_roas: Sneakers_BOF_v2_Placement_Split_12Oct 7.71x, Caps_Only 10.57x, Season End Sales - Sweatshirts 4.07x, Season End Sales - Sneakers 5.18x) -- no pause-kill candidates (module disabled by user instruction anyway). spend-pacing skipped (monthly_spend_goal_inr is null). competitor-rescrape not due (last page_id-filtered scrape 2026-12-14T18:45Z, ~2h old, well under 24h). weekly-digest already written this week (AL-4082) -- not due again. monthly-digest not due (not first run of a new month). campaign-consolidation-watch: the 5 active campaigns target distinct products/audiences -- no duplicates flagged. self-audit-check: noted a minor, pre-existing data quirk (5 ads under the long-PAUSED campaign 'Sneakers_PROSP_5Line_Oct', 120256313524700159, still report effective_status=ACTIVE at the ad level with Rs0 spend -- the campaign itself remains PAUSED and no delivery is occurring) -- not alert-worthy under the anti-bloat policy (no spend, no purchases, no real risk), noted here only for the record. All 13 pending approval-tier proposals (A-002, A-063, A-78, A-084, A-085, A-088, A-089, A-090, A-091, A-094, A-095, A-096, A-097) reviewed against this pass's fresh pulls: all 9 reactivate-winner-referenced campaigns confirmed still PAUSED with ROAS unchanged from stored figures; A-089's BOF2_FeedStories Facebook Reels placement spend (last_7d) is now Rs113.94, still 0 attributed purchases -- trigger condition unchanged; A-097's numbers moved (SW_Consider 2.01x->3.50x, BOF2_FeedStories 8.28x->9.13x, gap narrowed from ~4.12x to ~2.61x but still well above the 1.5x threshold) -- reasoning updated in place with fresh numbers, same conclusion, not re-created. None moot, none re-created. No new alerts or auto-executed Meta API writes this pass (anti-bloat policy -- nothing changed enough to warrant a new alert).",
+      "result": "success",
+      "previousState": null,
+      "detail": null,
+      "tier": "auto",
+      "executedAt": "2026-12-14T20:45:00.000Z"
     }
   ],
   "creativeTags": {
