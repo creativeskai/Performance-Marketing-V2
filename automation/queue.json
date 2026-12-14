@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T00:49:47.000Z",
+  "generatedAt": "2026-12-14T02:45:00.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after \u20b9500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is \u20b91,500, not \u20b9500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38938,6 +38938,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-13T20:50:00.000Z"
+    },
+    {
+      "id": "AL-4082",
+      "module": "weekly-digest",
+      "title": "Weekly digest -- week ending 2026-12-14",
+      "detail": "Account spend last 7d: Rs20,246.69. Blended purchase_roas 5.96x. 62 purchases. 4 campaigns active throughout the week (Sneakers_BOF_v2_Placement_Split_12Oct 7.79x/Rs5,719.85, Caps_Only 15.18x/Rs805.70, Season End Sales - Sweatshirts 3.84x/Rs5,650.11, Season End Sales - Sneakers 5.27x/Rs8,008.74). Today's spend Rs1,021.31 vs Rs7,000 ceiling, no breach. Pixel quality healthy (composite EMQ 6.1-9.0, all events). No new proposals or auto actions this pass.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-14T02:45:00.000Z"
     }
   ],
   "log": [
@@ -63309,6 +63318,13 @@
       "result": "success",
       "tier": "auto",
       "executedAt": "2026-12-14T00:49:47.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep (all 35 modules, auto tier first). Circuit breaker: today's spend Rs1,021.31 vs Rs7,000 ceiling (14.6%), no breach; circuitBreaker.tripped stays true (unresolved since 2026-10-10, pending human review of A-063), object untouched. Pixel gate: composite EMQ 6.1-9.0 across tracked events, at/above pixel_quality_min_match_rate -- ROAS modules not suppressed. 4 campaigns ACTIVE (Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Season End Sales - Sweatshirts, Season End Sales - Sneakers), same as last pass, last_7d ROAS 3.84x-15.18x. purchaser-exclusion: fresh targeting fetch on all 9 active ad sets -- all 9 exclude Purchasers 180D. Compliant, no mutation. lookalike-refresh: LAL5_Purchasers180D_29Nov now ~15 days old (source audience still ~20, unchanged); last rebuild attempt failed 2026-12-13T10:52Z (AL-4079) -- still within 24h rate limit, skipped again, no new alert (dedup). hook-angle-tagging: all 25 active-ad creatives already tagged -- nothing new. anomaly: active_delivery_narrow_audience persists on WARM_T2_CONSIDER_PDP_90D -- already alerted (AL-4080), not re-alerted. Weekly digest written for week ending 2026-12-14 (AL-4082, Rs20,246.69 spend, 5.96x blended ROAS, 62 purchases). A-097 (budget-reallocation) and A-089 (placement-optimization) numbers unchanged within rounding -- left as-is. 13 pending approval-tier proposals (A-002, A-063, A-78, A-084, A-085, A-088, A-089, A-090, A-091, A-094, A-095, A-096, A-097) not re-pulled -- no material change since last pass. No new proposals or auto-executed Meta API writes this pass.",
+      "result": "success",
+      "tier": "auto",
+      "executedAt": "2026-12-14T02:45:00.000Z"
     }
   ],
   "creativeTags": {
