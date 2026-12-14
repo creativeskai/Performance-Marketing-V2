@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T10:48:01.000Z",
+  "generatedAt": "2026-12-14T12:47:57.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -63411,6 +63411,48 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-14T10:48:01.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "lookalike-refresh auto-module: LAL5_Purchasers180D_29Nov (120257136903750159) confirmed ~15 days old (past the 14-day lookalike_refresh_days threshold), source audience 'Purchasers 180D' (120255823280550159) still exactly 20 members (unchanged, no growth-based trigger). Rate limit check: last rebuild attempt was 2026-12-13T10:52:00.000Z (AL-4079, LAL6 at ratio 7%, failed with Meta duplicate-lookalike error 2654/1713007) -- ~26h elapsed, past the 24h max_auto_actions_per_entity_per_day=1 window, so a retry was eligible this pass. Created LAL7_Purchasers180D_14Dec at ratio 8% (ratios 1-7% all previously taken on this source/country/size per AL-4079 and prior passes) -- succeeded this time (no duplicate-lookalike error). LAL5 remains the currently serving baseline audience; LAL7 needs to finish async modeling before it can be swapped into live ad sets (not done this pass -- ads_update_entity on live targeting is out of scope for this module, which only builds the refreshed audience).",
+      "result": "success",
+      "previousState": {
+        "currentBaselineLookalike": "LAL5_Purchasers180D_29Nov",
+        "currentBaselineAudienceId": "120257136903750159",
+        "currentBaselineAgeDays": 15,
+        "sourceAudienceSize": 20,
+        "lastRebuildAttempt": "2026-12-13T10:52:00.000Z",
+        "lastRebuildAttemptResult": "failed (duplicate-lookalike error 2654/1713007 at ratio 7%)"
+      },
+      "detail": {
+        "audience_id": "120257385181840159",
+        "name": "LAL7_Purchasers180D_14Dec",
+        "subtype": "LOOKALIKE",
+        "origin_audience_id": "120255823280550159",
+        "lookalike_ratio": 0.08
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-14T12:47:57.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first). Circuit breaker: today's account spend Rs1,060.89 vs Rs7,000 ceiling (15.2%) -- no breach; circuitBreaker object left untouched (still tripped:true from 2026-10-10, pending human review of A-063, per no-auto-resume rule). Pixel-quality gate (dataset 833131719490535): composite EMQ scores 6.1-8.7 across tracked web events, all at/above pixel_quality_min_match_rate=0.6 -- ROAS modules not suppressed. Account composition unchanged from the 10:48 pass: 5 campaigns ACTIVE (KAI - End of Season Sale - Catalogue Push, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Season End Sales - Sweatshirts, Season End Sales - Sneakers), 10 active ad sets. purchaser-exclusion: fresh direct targeting fetch on all 10 active ad sets confirms every one excludes Purchasers 180D (120255823280550159) in excluded_custom_audiences -- compliant account-wide, no mutation needed. lookalike-refresh: executed this pass, see the log entry above (LAL7_Purchasers180D_14Dec built at ratio 8%, rate limit had cleared). hook-angle-tagging: the new catalog-push ad's creative (1194581256583853, 'ESS') had no creativeTags entry -- tagged this pass from its real primary text/headline via Meta Ads MCP (vision pass skipped, Higgsfield not attached); all other 25 active ads' creatives already tagged. anomaly: active_delivery_narrow_audience persists on WARM_T2_CONSIDER_PDP_90D (audience size 15,400-18,100) -- already alerted (AL-4084/AL-4085 window), not re-alerted (dedup, no change). learning-phase-stuck: none of the 10 active ad sets show learning_stage_info flags -- none stuck. last_14d campaign ROAS strong across all 4 sales campaigns (3.84x-11.55x) -- no pause-kill candidates (module disabled by user instruction anyway); the catalog-push campaign is OUTCOME_TRAFFIC with Rs0 spend so far, not yet evaluable. spend-pacing skipped (monthly_spend_goal_inr is null). competitor-rescrape not due (last scrape 2026-12-13T18:49Z, <24h old). weekly/monthly-digest not due. campaign-consolidation-watch: no duplicates among the 5 active campaigns. self-audit-check: no drift found. All 13 pending approval-tier proposals (A-002, A-063, A-78, A-084, A-085, A-088, A-089, A-090, A-091, A-094, A-095, A-096, A-097) reviewed against this pass's fresh pull -- none moot, none re-created, left pending for human approval; no material number changes since last reconfirmation. No new alerts warranted this pass beyond the two auto-tier log entries above (anti-bloat policy).",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "activeCampaigns": [
+          "KAI - End of Season Sale - Catalogue Push (IG Feed+Stories)",
+          "Sneakers_BOF_v2_Placement_Split_12Oct",
+          "Caps_Only",
+          "Season End Sales - Sweatshirts",
+          "Season End Sales - Sneakers"
+        ],
+        "todaySpendInr": 1060.89,
+        "hardSpendCeilingInr": 7000,
+        "activeAdSetCount": 10
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-14T12:47:57.000Z"
     }
   ],
   "creativeTags": {
@@ -70230,6 +70272,17 @@
       "visionPassSkipped": true,
       "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
       "taggedAt": "2026-12-12T14:45:00.000Z"
+    },
+    "1194581256583853": {
+      "adName": "ESS",
+      "campaign": "KAI - End of Season Sale - Catalogue Push (IG Feed+Stories)",
+      "format": "Single image (SHARE)",
+      "angle": "Discount/sale-led, catalog traffic push",
+      "hook": "\"25% off on Sneakers and Winter Essentials\" (headline) / \"KAI End of Season & Reason Sale is here!\" (primary text)",
+      "taggedFrom": "ad primary text (body) + headline (title), via Meta Ads MCP ads_get_creatives",
+      "visionPassSkipped": true,
+      "note": "Higgsfield vision connection not attached to this run -- image content itself not analyzed, only real ad copy text used. No creative description invented.",
+      "taggedAt": "2026-12-14T12:47:57.000Z"
     }
   }
 }
