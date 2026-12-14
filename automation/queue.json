@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T06:52:00.000Z",
+  "generatedAt": "2026-12-14T08:50:24.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -63361,6 +63361,26 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-14T06:52:00.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first). Circuit breaker: today's spend Rs1,059.92 vs Rs7,000 ceiling (15.1%) -- same 4 campaigns ACTIVE as last pass (Sneakers_BOF_v2_Placement_Split_12Oct Rs170.37, Caps_Only Rs50.38, Season End Sales - Sweatshirts Rs139.37, Season End Sales - Sneakers Rs699.80, summing to Rs1,059.92 exactly) -- no breach; circuitBreaker object left untouched (still tripped:true from 2026-10-10, pending A-063, per no-auto-resume rule). Pixel-quality gate: composite EMQ scores 6.1-9.0 across tracked web events (AddPaymentInfo 9.0, AddToCart 6.1, InitiateCheckout 6.7, PageView 6.1, ViewContent 6.1, Search 6.1, SubscribedButtonClick 6.1, Purchase 8.6, prepaid_purchase 8.6, cod_purchase 8.6), all at/above the pixel_quality_min_match_rate=0.6 threshold -- ROAS modules not suppressed. purchaser-exclusion: all 9 active ad sets across the 4 active campaigns confirmed excluding Purchasers 180D (120255823280550159) via direct targeting fetch -- compliant account-wide, no action. lookalike-refresh: LAL5_Purchasers180D_29Nov (120257136903750159) ~15 days old (past the 14-day threshold), source audience 'Purchasers 180D' still ~20 members (unchanged); last rebuild attempt (2026-12-13T10:52Z, AL-4079, ratio 0.07, failed with Meta duplicate-lookalike error 2654/1713007) is ~22h old, still within the 24h max_auto_actions_per_entity_per_day rate limit for this entity -- skipped again, no new alert (AL-4079 already covers it, numbers unchanged). hook-angle-tagging: all 25 active ads' creatives already have creativeTags entries -- nothing new to tag. anomaly: active_delivery_narrow_audience still on WARM_T2_CONSIDER_PDP_90D (audience size 15,400-18,200) -- same as AL-4084, no change, no new alert. learning-phase-stuck: no active ad set shows learning_stage_info/delivery_sub_status flags -- none stuck. All 4 active campaigns show strong last_14d ROAS (3.84x-11.55x: Sneakers_BOF_v2_Placement_Split_12Oct 6.37x/Rs23,090 spend, Caps_Only 11.55x/Rs2,501, Season End Sales - Sweatshirts 3.84x/Rs5,650, Season End Sales - Sneakers 5.27x/Rs8,009) -- no pause-kill candidates (module disabled by user instruction anyway). This-month account spend Rs45,182.14, blended purchase_roas 5.48x. spend-pacing skipped (monthly_spend_goal_inr is null). competitor-rescrape not re-run this pass (last page_id-filtered scrape 2026-12-13T18:49Z, ~14h old, under a day, no indication a sub-12h cadence is needed). weekly-digest already written this week (AL-4082, 2026-12-14T02:45Z) -- not due again. monthly-digest not due (not first run of a new month). campaign-consolidation-watch: the 4 active campaigns target distinct products/audiences, no duplicates flagged. self-audit-check: dashboard (index.html) DATA/INSIGHTS_DATA constants are a September-2026 static fallback shown only before /api/meta live fetches resolve on page load (confirmed via index.html's own fetch('/api/meta?endpoint=...') calls) -- not a live-data drift, no alert. All 13 pending approval-tier proposals (A-002, A-063, A-78, A-084, A-085, A-088, A-089, A-090, A-091, A-094, A-095, A-096, A-097) reviewed against this pass's fresh campaign/adset pull -- none moot (every referenced campaign/ad set is still in the same paused/active state as when each was written), none re-created, left pending for human approval. No new proposals or alerts warranted this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "activeCampaigns": [
+          "Sneakers_BOF_v2_Placement_Split_12Oct",
+          "Caps_Only",
+          "Season End Sales - Sweatshirts",
+          "Season End Sales - Sneakers"
+        ],
+        "todaySpendInr": 1059.92,
+        "hardSpendCeilingInr": 7000,
+        "thisMonthSpendInr": 45182.14,
+        "thisMonthPurchaseRoas": 5.482295
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-14T08:50:24.000Z"
     }
   ],
   "creativeTags": {
