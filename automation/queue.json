@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T12:47:57.000Z",
+  "generatedAt": "2026-12-14T14:50:16.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -63453,6 +63453,26 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-14T12:47:57.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules per ROUTINE.md, auto tier first). No material change vs the 12:47:57Z pass ~2h ago. Circuit breaker: today's spend Rs1,060.89 vs Rs7,000 ceiling (15.2%) -- no breach; circuitBreaker.tripped left true (2026-10-10 trip, A-063 still pending, no auto-resume). Pixel-quality gate: composite EMQ 6.1-8.6 across tracked web events, at/above pixel_quality_min_match_rate=0.6 -- ROAS modules not suppressed. Account composition unchanged: same 5 campaigns ACTIVE (Catalogue Push, Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Season End Sales - Sweatshirts, Season End Sales - Sneakers), same 10 active ad sets. purchaser-exclusion: fresh targeting fetch on all 10 confirms every one excludes Purchasers 180D -- compliant, no mutation needed. lookalike-refresh: rate-limited (LAL7_Purchasers180D_14Dec built this same pass at 12:47:57Z, within the 24h max_auto_actions_per_entity_per_day=1 window) -- skipped, no alert (not a new condition). hook-angle-tagging: all 26 active ads' creatives already have creativeTags entries -- nothing new to tag. anomaly: active_delivery_narrow_audience persists on WARM_T2_CONSIDER_PDP_90D -- already alerted (AL-4084), not re-alerted (dedup). Active campaign ROAS all healthy (3.84x-8.99x last_30d on the 4 sales campaigns) -- no pause-kill candidates (module disabled by user instruction anyway). All 13 pending approval-tier proposals checked against fresh pulls -- reactivate-winner ROAS figures for the paused campaigns they reference (Sneakers_HOT_Pool_Tiers_12Oct, Fudoshin, Prospecting_JP2_Placement_Split_12Oct, Prospecting_LAL1_Purchasers_14Oct, Black Friday, Retargeting_Overall, RT_Clean_PDP_ATC-IC_30Nov, Fudoshin_BF25_30Nov) remain above the 3.0x reactivate threshold where previously stated; none moot, none re-created, left pending for human approval. No new alerts or proposals warranted this pass (anti-bloat policy -- nothing changed).",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "activeCampaigns": [
+          "KAI - End of Season Sale - Catalogue Push (IG Feed+Stories)",
+          "Sneakers_BOF_v2_Placement_Split_12Oct",
+          "Caps_Only",
+          "Season End Sales - Sweatshirts",
+          "Season End Sales - Sneakers"
+        ],
+        "todaySpendInr": 1060.89,
+        "hardSpendCeilingInr": 7000,
+        "activeAdSetCount": 10
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-14T14:50:16.000Z"
     }
   ],
   "creativeTags": {
