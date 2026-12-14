@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T08:50:24.000Z",
+  "generatedAt": "2026-12-14T10:48:01.000Z",
   "settings": {
     "kill_roas_threshold": "DISABLED 2026-10-05 by user instruction: the ROAS pause-kill is OFF. Module 16 (pause-kill) must NOT auto-pause any campaign for low ROAS; surface low-ROAS campaigns as alerts only. The hard spend circuit breaker is a separate mechanism and stays ON. Former rule, for reference: pause if ROAS < 1.0x after ₹500 spend on a sales-objective campaign. EXCEPTION until 2026-10-05T23:59+05:30 (user-approved 2026-09-29): for the sneaker-push campaigns 120256091369160159 (Sneakers_BOF_30Sep-5Oct), 120256091370110159 (Sneakers_Prospecting_30Sep-5Oct) and 120256088882780159 (Sneakers_Catalog_Retargeting) the spend floor is ₹1,500, not ₹500.",
     "reactivate_min_historic_roas": "surface for reactivation if a paused campaign's last active-period ROAS >= 3.0x",
@@ -38965,6 +38965,15 @@
       "severity": "low",
       "dismissed": false,
       "createdAt": "2026-12-14T04:53:47.000Z"
+    },
+    {
+      "id": "AL-4085",
+      "module": "self-audit-check",
+      "title": "Active campaign count up from 4 to 5 -- new catalog-push campaign launched",
+      "detail": "New campaign 'KAI - End of Season Sale - Catalogue Push (IG Feed+Stories)' (120257382914360159, objective OUTCOME_TRAFFIC, daily_budget ₹150) went ACTIVE since the 2026-12-14T08:50:24.000Z pass, alongside the 4 already-active sales campaigns (Sneakers_BOF_v2_Placement_Split_12Oct, Caps_Only, Season End Sales - Sweatshirts, Season End Sales - Sneakers). Its one ad set, EOSS_Catalogue_Sneakers_Sweatshirts_IG_Feed_Stories (120257382914660159), already excludes Purchasers 180D (120255823280550159) in excluded_custom_audiences -- purchaser-exclusion compliant, no Meta mutation needed. Zero spend/impressions so far (just launched) -- too early for threshold-alerts/learning-phase/fatigue checks. Not a sales-objective campaign, so no ROAS/pause-kill or budget-reallocation relevance; its catalog/DCO-push targeting doesn't overlap the 4 active sales campaigns' distinct prospecting/retargeting audiences -- no campaign-consolidation-watch concern.",
+      "severity": "low",
+      "dismissed": false,
+      "createdAt": "2026-12-14T10:48:01.000Z"
     }
   ],
   "log": [
@@ -63381,6 +63390,27 @@
       },
       "tier": "auto",
       "executedAt": "2026-12-14T08:50:24.000Z"
+    },
+    {
+      "proposalId": null,
+      "action": "Full module sweep this pass (all 35 modules evaluated per ROUTINE.md, auto tier first). Circuit breaker: today's spend ₹1,059.92 vs ₹7,000 ceiling (15.1%), unchanged from the 08:50 pass (no new spend recorded in this early-IST-morning window) -- no breach; circuitBreaker object left untouched (still tripped:true from 2026-10-10, pending A-063, per no-auto-resume rule). Pixel-quality gate (dataset 833131719490535): composite EMQ scores 6.1-9.0 across tracked web events (AddPaymentInfo 9.0, AddToCart 6.1, InitiateCheckout 6.7, PageView 6.1, ViewContent 6.1, Search 6.1, SubscribedButtonClick 6.1, Purchase 8.6, prepaid_purchase 8.6, cod_purchase 8.6), all at/above pixel_quality_min_match_rate=0.6 -- ROAS modules not suppressed. Account composition changed: 5 campaigns ACTIVE now (up from 4) -- new campaign 'KAI - End of Season Sale - Catalogue Push (IG Feed+Stories)' (120257382914360159, OUTCOME_TRAFFIC, ₹150/day) launched since the last pass; see AL-4085. 10 active ad sets total (up from 9): fresh direct targeting fetch on all 10 confirms every one excludes Purchasers 180D (120255823280550159) in excluded_custom_audiences, including the new campaign's EOSS_Catalogue_Sneakers_Sweatshirts_IG_Feed_Stories ad set -- purchaser-exclusion compliant account-wide, no mutation. lookalike-refresh: LAL5_Purchasers180D_29Nov (120257136903750159, ACTIVE, ~1,000 members) confirmed via ads_get_custom_audience, source audience 'Purchasers 180D' still exactly 20 members (unchanged); last rebuild attempt (LAL6, 2026-12-13T10:52:00.000Z, AL-4079, failed with Meta duplicate-lookalike error 2654/1713007) is ~23h56m old, still within the 24h max_auto_actions_per_entity_per_day rate limit for this entity -- skipped again, no new alert (AL-4079 already covers it, numbers unchanged). hook-angle-tagging: all active ads' creatives already have creativeTags entries -- nothing new to tag (the new catalog-push ad set has no ads with spend/impressions yet to tag). anomaly: active_delivery_narrow_audience still on WARM_T2_CONSIDER_PDP_90D (audience size 15,300-18,100) -- same as AL-4084, no change, no new alert. learning-phase-stuck: none of the 10 active ad sets show learning_stage_info/delivery_sub_status flags -- none stuck. frequency-capping/creative-fatigue: all active ad sets with delivery show last_7d frequency 1.12-1.52, well under fatigue_frequency_threshold=3 -- no alert. The 4 active sales campaigns show strong last_14d ROAS (3.84x-11.55x), no pause-kill candidates (module disabled by user instruction anyway); the new catalog-push campaign is OUTCOME_TRAFFIC with zero spend so far, not yet evaluable. spend-pacing skipped (monthly_spend_goal_inr is null). competitor-rescrape not re-run (last scrape 2026-12-13T18:49Z, ~16h old, under a day). weekly-digest already written this week (AL-4082) -- not due again. monthly-digest not due. campaign-consolidation-watch: the new catalog-push campaign's objective/audience is distinct from the 4 active sales campaigns -- no duplicate flagged. All 13 pending approval-tier proposals (A-002, A-063, A-78, A-084, A-085, A-088, A-089, A-090, A-091, A-094, A-095, A-096, A-097) reviewed against this pass's fresh campaign/adset pull -- none reference the newly-active catalog-push campaign, none moot, none re-created, left pending for human approval. One new alert this pass (AL-4085, low severity, self-audit-check). No new proposals or auto-executed Meta API writes this pass.",
+      "result": "success",
+      "previousState": null,
+      "detail": {
+        "activeCampaigns": [
+          "Sneakers_BOF_v2_Placement_Split_12Oct",
+          "Caps_Only",
+          "Season End Sales - Sweatshirts",
+          "Season End Sales - Sneakers",
+          "KAI - End of Season Sale - Catalogue Push (IG Feed+Stories)"
+        ],
+        "newCampaignId": "120257382914360159",
+        "todaySpendInr": 1059.92,
+        "hardSpendCeilingInr": 7000,
+        "activeAdSetCount": 10
+      },
+      "tier": "auto",
+      "executedAt": "2026-12-14T10:48:01.000Z"
     }
   ],
   "creativeTags": {
